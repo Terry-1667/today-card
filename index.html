@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 카드 한 장 — 무료 타로 1장 · PRO 3카드 심층 해석</title>
-<meta name="description" content="이름도 생년월일도 묻지 않아요. 버튼 한 번으로 오늘의 타로 카드 한 장과 오늘의 한 줄을 무료로. PRO에서는 3카드 스프레드로 연애운·재물운·진로 운을 깊게 풀어냅니다.">
+<meta name="description" content="이름도 생년월일도 묻지 않아요. 버튼 한 번으로 오늘의 타로 카드 한 장과 오늘의 한 줄을 무료로. PRO에서는 3카드 스프레드로 연애운·재물운·진로운을 깊게 풀어냅니다.">
 <meta property="og:title" content="오늘의 카드 한 장 — 무료 타로 1장">
 <meta property="og:description" content="3초면 충분해요. 버튼 한 번으로 오늘 당신에게 필요한 카드 한 장.">
 <meta property="og:type" content="website">
@@ -1178,7 +1178,7 @@
     var cells = [
       { pos: t.pos[0], c: c1, text: c1[theme], extra: '' },
       { pos: t.pos[1], c: c2, text: c2.shadow + ' ' + t.blocker, extra: '' },
-      { pos: t.pos[2], c: c3, text: c3.next30, extra: '이 카드의 빛 · ' + c3.light }
+      { pos: t.pos[2], c: c3, text: c3[theme] + ' ' + c3.next30, extra: '이 카드의 빛 · ' + c3.light }
     ];
     var html = '<div class="spread-grid" role="group" aria-label="' + esc(t.label) + ' 3카드 스프레드">';
     cells.forEach(function (it, idx) {
@@ -1242,7 +1242,7 @@
     return '<section class="offer premium-locked" id="premium">' +
       '<span class="tag">PRO 심층 해석</span>' +
       '<h2>카드 한 장으로는 아쉬웠다면 — 3카드로 깊게</h2>' +
-      '<p>오늘 뽑은 <b>' + esc(c.n) + '</b> 카드를 중심으로 <b>3장 스프레드</b>를 펼쳐 <b>연애운 · 재물운 · 진로 운</b>을 심층 해석해요. 지금 마음 → 걸림돌 → 앞으로 30일.</p>' +
+      '<p>오늘 뽑은 <b>' + esc(c.n) + '</b> 카드를 중심으로 <b>3장 스프레드</b>를 펼쳐 <b>연애운 · 재물운 · 진로운</b>을 심층 해석해요. 지금 마음 → 걸림돌 → 앞으로 30일.</p>' +
       '<div class="promo-hook">🔮 <b>' + esc(c.n) + '</b>이(가) 오늘 나온 이유 — 연애·재물·진로 3가지 스프레드로 이어 보세요.</div>' +
       blurCardsHtml(cardIdx) +
       '<ul class="lock-list">' +
