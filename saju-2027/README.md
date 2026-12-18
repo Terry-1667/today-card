@@ -94,17 +94,23 @@ URL을 채우면 실제 `<a>` 링크가 되며, 인스타·스레드 인앱 브�
 ## 모바일 인앱 유입 최적화 (인스타·스레드 → 사주 프로그램)
 
 - 첫 화면 훅: “내 사주 **도화살·백호살** / **2027 액운살 몇 개?**” + “**10초 무료 확인** — 생년월일만 넣으면 끝”
+- **MZ 네오 오리엔탈 히어로 비주얼**: `hero-mz.webp`(960×540, 16:9, 약 58KB) — 데스크톱에서는 히어로 2단(좌 텍스트 / 우 일러스트), 모바일에서는 히어로 훅 아래 컴팩트 배너(max-width 330px)로 들어가 첫 화면에서 바로 입력 폼이 보이도록 `.lede`·히어로 불릿을 숨김.
 - 모바일(≤640px): 헤더/히어로 축소, 히어로 불릿 숨김, 달력·성별 토글을 한 줄(2열)로, 시간·이름을 한 줄(2열)로 묶어 스크롤 없이 첫 입력 폼이 보이도록 컴팩트화. 입력 글자 16px로 iOS 자동 확대 방지. 시간 모름·자시 설명은 접이식(`<details>`).
 - 인앱 브라우저 감지(UA: Instagram·Threads·FBAN·FBAV·Line): `body.inapp` 클래스 부여, CTA는 같은 창으로 이동. `utm_source=threads|instagram`이면 “스레드에서 보고 오시네요 — 생년월일만 넣으면 10초면 끝납니다.” 안내 문구.
 - 결제 CTA: 실제 `<a>` 앵커(탭 영역 44px+), 가격 앵커, 모바일 하단 고정 CTA.
 - 공유: 결과 요약 텍스트(일간·2027 키워드·특수 기운 개수/이름·현재 URL+UTM)를 `navigator.share` 또는 클립보드 복사(구형 웹뷰 `execCommand` 폴백). 공유 링크는 기존 UTM 출처(`utm_source`)를 유지하고 `utm_medium=referral`을 붙입니다.
 - UTM과 해제 코드 공존: `?utm_source=threads&key=SAJU2027-PRO&utm_medium=social` → 해제 후 주소는 `?utm_source=threads&utm_medium=social` (UTM 순서까지 유지, `key`만 제거).
 
-## 배경 이미지·OG 이미지
+## 배경 이미지·OG·MZ 첫 이미지
 
 - `bg-saju.webp`: `images` CLI로 생성한 **깊은 먹색·남색 비단결 + 금박 천체도·사주 팔괘 문양** 배경(1344×756, WebP 약 28KB). 원본은 `dev/bg-saju-raw.png`.
 - CSS `body::before`에서 딥 인디고 오버레이(alpha .74~.90)와 함께 `center top / cover`로 깔아 가독성 유지 — 최악 픽셀 기준 텍스트(--ink #f5f0e6) 대비 **약 16.7:1** (4.5:1 이상). 오프라인 HTML 저장본에서는 배경 URL을 자동 제거.
-- `og-cover.png`(1200×630): `dev/make_og.py`로 재생성 — “내 사주 도화살·백호살, 2027 액운살 몇 개? 10초 무료 확인” + 특수 기운 뱃지 카드.
+- **MZ 첫 이미지 (2026-12-18 리디자인)** — `dev/make_mz.py`로 생성:
+  - 원본 일러스트 `dev/art-og-raw.png`(1344×756, 글자 없음)는 `images` CLI로 생성한 **네오 오리엔탈 사이버-미스틱** 아트워크 — 미드나잇 퍼플/네이비 배경에 네온 골드 팔괘 링·초승달·도화꽃·홀로그램 부적 카드, 금박 자수 후드티를 입은 MZ 캐릭터. 왼쪽은 타이포를 위한 딥 퍼플 네거티브 스페이스.
+  - 타이포는 **Black Han Sans**(OFL, `dev/fonts/`) 초대형 한국어 + 네온 그라데이션·글로우·기울인 코랄핑크 스티커 “몇 개?” + 글래스모피즘/골드 알약 배지.
+  - `og-cover.png`(1200×630): “내 사주, **도화살·백호살** **몇 개?**” + 배지 `2027 정미년`·`10초 만세력 스캔`·`무료 확인` + “생년월일만 넣으면 10초 만에 끝” + URL.
+  - `hero-mz.webp`(960×540, 16:9, **약 58KB ≤ 60KB**): 같은 디자인의 컴팩트 배너 — 페이지 히어로 비주얼(`<figure class="hero-mz">`, `width=960 height=540`, `fetchpriority="high"`).
+  - 생성: `python3 dev/make_mz.py` (hero WebP는 60KB 이하가 되도록 품질 자동 조정).
 
 ## 만세력 계산 엔진 (`engine.js`, 순수 JS · 의존성 없음)
 
@@ -126,7 +132,8 @@ pip install lunar_python quickjs pillow
 python3 dev/build_tables.py   # dev/engine.template.js + tables_encoded.json → engine.js
 python3 dev/verify.py         # 사주 계산·음양력·경계 케이스 + 신살·액운 유닛 테스트
 python3 dev/test_ui.py        # 해제 코드, 렌더링, XSS, CRO·가격·공유·UTM, 모바일 훅, 배경 대비
-python3 dev/make_og.py        # og-cover.png 재생성 (배경 원본 dev/bg-saju-raw.png 사용)
+python3 dev/make_og.py        # (구) og-cover.png — 배경 원본 dev/bg-saju-raw.png 사용
+python3 dev/make_mz.py        # (현) MZ 스타일 og-cover.png + hero-mz.webp 재생성
 ```
 
 최종 검증 결과 (2026-12-18):
@@ -146,7 +153,7 @@ python3 dev/make_og.py        # og-cover.png 재생성 (배경 원본 dev/bg-saj
 | 백호대살 7일주 / 괴강살 4일주 (60갑자 전수) | 60/60 · 60/60 통과 |
 | 대표 사례(도화·천을·문창·학당·자미해·공망 / 역마·술미형파·오미합 / 축미충·양인·원진·귀문 / 묘띠 날삼재) | 4/4 통과 |
 | 2027 날삼재 띠 판정 (12띠) / 세운 관계(충·형·해·육합) | 12/12 · 4/4 통과 |
-| UI·CRO·가격 앵커·블러·공유·UTM·인앱 CTA·배경 대비 포함 인라인 앱 테스트 | 103/103 통과 |
+| UI·CRO·가격 앵커·블러·공유·UTM·인앱 CTA·배경 대비·MZ 히어로 포함 인라인 앱 테스트 | 109/109 통과 |
 
 ## 파일 구성
 
@@ -155,8 +162,9 @@ python3 dev/make_og.py        # og-cover.png 재생성 (배경 원본 dev/bg-saj
 | `index.html` | 페이지·스타일·앱 스크립트(폼, 렌더링, 신살 티저·블러, 공유, 해제 코드, 인쇄, 오프라인 저장) |
 | `engine.js` | 사주 계산 엔진 + 내장 절기/음양력 표 + 신살·액운 + 해석 생성 |
 | `bg-saju.webp` | 동양풍 배경 이미지 (1344×756, 약 28KB) |
-| `og-cover.png` | OG 공유 이미지 (1200×630) |
-| `dev/` | 엔진 템플릿, 표 데이터, 빌드·검증 스크립트, 배경 원본, OG 생성 스크립트 |
+| `og-cover.png` | MZ 스타일 OG 공유 이미지 (1200×630) |
+| `hero-mz.webp` | MZ 스타일 히어로 컴팩트 배너 (960×540, 16:9, 약 58KB) |
+| `dev/` | 엔진 템플릿, 표 데이터, 빌드·검증 스크립트, 배경·MZ 원본 일러스트, `make_mz.py`, `fonts/`(Black Han Sans OFL) |
 
 ## 주의
 
