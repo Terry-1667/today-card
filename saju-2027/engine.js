@@ -462,6 +462,7 @@
       if (mt.comb) extra += ' 월지가 일지와 합(合)해 사람과의 인연이 좋아지는 달이에요.';
       return {
         month: mt.month,
+        branch: mp.branch,
         ganji: mp.ganji,
         ganjiKo: STEMS[mp.stem] + BRANCHES[mp.branch] + '월',
         stemGod: mt.stemGod,
@@ -523,6 +524,551 @@
       { key: 'love', icon: '💞', name: '연애·대인운', score: love, text: loveText },
       { key: 'health', icon: '🌿', name: '건강운', score: health, text: healthText }
     ];
+  }
+
+  /* ───────────────────────── 신살 · 액운 ───────────────────────── */
+
+  // 삼합(三合): 寅午戌→0(화) 申子辰→1(수) 巳酉丑→2(금) 亥卯未→3(목)
+  const SAMHAP_GROUP = { 2: 0, 6: 0, 10: 0, 8: 1, 0: 1, 4: 1, 5: 2, 9: 2, 1: 2, 11: 3, 3: 3, 7: 3 };
+  const SINSAL_DOHWA  = [3, 9, 6, 0];     // 화 도화 卯 · 수 도화 酉 · 금 도화 午 · 목 도화 子
+  const SINSAL_HWAGAE = [10, 4, 1, 7];    // 화 戌 · 수 辰 · 금 丑 · 목 未
+  const SINSAL_YEOKMA = [8, 2, 11, 5];    // 화 申 · 수 寅 · 금 亥 · 목 巳
+  const MOKYOK_BRANCH = [0, 5, 3, 8, 3, 8, 6, 11, 9, 2];                       // 일간별 12운성 목욕지 (도화일주)
+  const HONGYEOM_BRANCH = [6, 8, 2, 7, 4, 4, 10, 9, 0, 8];                     // 甲午 乙申 丙寅 丁未 戊辰 己辰 庚戌 辛酉 壬子 癸申
+  const CHEONEUL_BRANCH = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [6, 2], [3, 5], [3, 5]]; // 甲戊庚 丑未 · 乙己 子申 · 丙丁 亥酉 · 辛 午寅 · 壬癸 卯巳
+  const MUNCHANG_BRANCH = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];                     // 甲巳 乙午 丙申 丁酉 戊申 己酉 庚亥 辛子 壬寅 癸卯
+  const HAKDANG_BRANCH  = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];                     // 일간 장생지: 甲亥 乙午 丙寅 丁酉 戊寅 己酉 庚巳 辛子 壬申 癸卯
+  const YANGIN_BRANCH   = [3, -1, 6, -1, 6, -1, 9, -1, 0, -1];                 // 양간: 甲卯 丙午 戊午 庚酉 壬子
+  const BAEKHO_IDX = [40, 31, 22, 13, 4, 58, 49];     // 甲辰 乙未 丙戌 丁丑 戊辰 壬戌 癸丑 (7일주)
+  const GOEGANG_IDX = [16, 46, 28, 58];               // 庚辰 庚戌 壬辰 壬戌 (4일주)
+  const WONJIN_PAIRS = [[0, 7], [1, 6], [2, 9], [3, 8], [4, 11], [5, 10]];   // 子未 丑午 寅酉 卯申 辰亥 巳戌
+  const GWIMUN_PAIRS = [[0, 9], [1, 6], [2, 7], [3, 8], [4, 11], [5, 10]];   // 子酉 丑午 寅未 卯申 辰亥 巳戌
+  const YUKHAE_PAIRS = [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]];   // 子未 丑午 寅巳 卯辰 申亥 酉戌
+  const PILLAR_ORDER = ['year', 'month', 'day', 'hour'];
+  const PILLAR_KO = { year: '년지', month: '월지', day: '일지', hour: '시지' };
+  const SINSAL_KIND = {
+    charm:    { label: '매력·인복', icon: '🌸' },
+    guardian: { label: '귀인·재능', icon: '🛡️' },
+    move:     { label: '활동·변동', icon: '🐎' },
+    caution:  { label: '주의·대비', icon: '⚠️' }
+  };
+
+  function isHarm(b1, b2) {
+    return YUKHAE_PAIRS.some(function (p) { return (p[0] === b1 && p[1] === b2) || (p[0] === b2 && p[1] === b1); });
+  }
+  function branchHits(pillars, branch) {
+    var keys = [];
+    PILLAR_ORDER.forEach(function (k) { if (pillars[k] && pillars[k].branch === branch) keys.push(k); });
+    return keys;
+  }
+  function keysLabel(keys) { return keys.map(function (k) { return PILLAR_KO[k]; }).join('·'); }
+  function uniqSorted(arr) {
+    var out = [];
+    arr.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    return out.sort(function (a, b) { return a - b; });
+  }
+  function uniqKeys(keys) {
+    return uniqSorted(keys.map(function (k) { return PILLAR_ORDER.indexOf(k); })).map(function (i) { return PILLAR_ORDER[i]; });
+  }
+
+  // 년지·일지 기준 삼합 삼신살(도화·화개·역마) — 기준이 된 기둥 자신은 제외하고 다른 기둥에서 찾는다
+  function samhapHits(pillars, targetTable) {
+    var res = [];
+    ['year', 'day'].forEach(function (srcKey) {
+      var src = pillars[srcKey];
+      if (!src) return;
+      var target = targetTable[SAMHAP_GROUP[src.branch]];
+      var keys = [];
+      PILLAR_ORDER.forEach(function (k) {
+        if (k === srcKey) return;
+        if (pillars[k] && pillars[k].branch === target) keys.push(k);
+      });
+      if (keys.length) res.push({ source: srcKey, target: target, keys: keys });
+    });
+    return res;
+  }
+
+  // 사주 내 지지 쌍(서로 다른 두 기둥)에서 관계 조합 찾기 — 원진·귀문
+  function pairHits(pillars, pairs) {
+    var hits = [];
+    for (var i = 0; i < PILLAR_ORDER.length; i++) {
+      for (var j = i + 1; j < PILLAR_ORDER.length; j++) {
+        var ka = PILLAR_ORDER[i], kb = PILLAR_ORDER[j];
+        var a = pillars[ka], b = pillars[kb];
+        if (!a || !b) continue;
+        for (var p = 0; p < pairs.length; p++) {
+          var x = pairs[p][0], y = pairs[p][1];
+          if ((a.branch === x && b.branch === y) || (a.branch === y && b.branch === x)) {
+            hits.push({ a: ka, b: kb, branches: [a.branch, b.branch] });
+          }
+        }
+      }
+    }
+    return hits;
+  }
+
+  function analyzeSinsal(o) {
+    var dayStem = o.dayStem, dayIdx = o.dayIdx, pillars = o.pillars, months = o.months, luck = o.luck;
+    var dayBranch = pillars.day.branch;
+    var items = [];
+    var fallbackAvoid = luck.avoidMonths.slice();
+    var yongTail = '용신 ' + luck.yongEl + '(' + luck.yongHanja + ') 보충 — ' + luck.color + ' 소품, 숫자 ' + luck.number + ', ' + luck.direction + ' 방향';
+
+    function avoidByBranch(branch, fallback) {
+      var out = [];
+      months.forEach(function (m) { if (isClash(m.branch, branch) || isHarm(m.branch, branch)) out.push(m.month); });
+      if (!out.length) months.forEach(function (m) { if (m.branch === branch) out.push(m.month); });
+      if (!out.length) return (fallback || fallbackAvoid).slice();
+      return uniqSorted(out).slice(0, 2);
+    }
+    function avoidByBranches(branches, fallback) {
+      var out = [];
+      months.forEach(function (m) {
+        for (var i = 0; i < branches.length; i++) {
+          if (m.branch === branches[i] || isClash(m.branch, branches[i])) { out.push(m.month); break; }
+        }
+      });
+      if (!out.length) return (fallback || fallbackAvoid).slice();
+      return uniqSorted(out).slice(0, 2);
+    }
+    function monthText(arr) { return arr.join('·') + '월'; }
+    function add(item) {
+      item.kindLabel = SINSAL_KIND[item.kind].label;
+      item.icon = SINSAL_KIND[item.kind].icon;
+      items.push(item);
+    }
+
+    // ── 도화살 (桃花煞) — 년지·일지 삼합 욕지 + 일간 목욕지 ──
+    (function () {
+      var hits = samhapHits(pillars, SINSAL_DOHWA);
+      var mokBranch = MOKYOK_BRANCH[dayStem];
+      var mokKeys = branchHits(pillars, mokBranch);
+      if (!hits.length && !mokKeys.length) return;
+      var whereParts = [], whyParts = [], allKeys = [], targets = [];
+      hits.forEach(function (h) {
+        whereParts.push(PILLAR_KO[h.source] + ' ' + BRANCHES_HANJA[pillars[h.source].branch] + ' 기준 → ' + keysLabel(h.keys) + ' ' + BRANCHES_HANJA[h.target]);
+        whyParts.push(PILLAR_KO[h.source] + ' ' + BRANCHES[pillars[h.source].branch] + ' → 삼합 욕지 ' + BRANCHES[h.target]);
+        h.keys.forEach(function (k) { allKeys.push(k); });
+        targets.push(h.target);
+      });
+      if (mokKeys.length) {
+        whereParts.push('일간 ' + STEMS_HANJA[dayStem] + ' 목욕지 ' + BRANCHES_HANJA[mokBranch] + ' → ' + keysLabel(mokKeys));
+        whyParts.push('일간 ' + STEMS[dayStem] + '의 목욕지 ' + BRANCHES[mokBranch] + ' → ' + keysLabel(mokKeys));
+        mokKeys.forEach(function (k) { allKeys.push(k); });
+        targets.push(mokBranch);
+      }
+      allKeys = uniqKeys(allKeys);
+      var tone = [];
+      if (allKeys.indexOf('day') >= 0) tone.push('연애·배우자 인연');
+      if (allKeys.indexOf('year') >= 0 || allKeys.indexOf('month') >= 0) tone.push('사회적 인기·대외 활동');
+      if (allKeys.indexOf('hour') >= 0) tone.push('표현력·팬 인복');
+      var avoid = avoidByBranches(targets, fallbackAvoid);
+      add({
+        id: 'dohwa', name: '도화살', hanja: '桃花煞', kind: 'charm', prio: 95,
+        badge: '도화살 감지',
+        where: whereParts.join(' · '),
+        whereShort: keysLabel(allKeys),
+        short: '사람을 끄는 매력과 인복의 별',
+        why: '도화살은 삼합의 욕지(浴池)에 해당하는 자리로, 사람의 시선과 마음을 끄는 기운이에요. ' + whyParts.join(', ') + ' 구조에서 도화가 성립했어요. ' +
+          (tone.length ? '이 기운은 ' + tone.join(', ') + '에서 특히 빛을 봅니다.' : ''),
+        turn: '재능을 사람 앞에 보여 주는 일(SNS·영상·영업·상담·콘텐츠)에서 돈이 됩니다. 인연은 넓게 보되, 진지한 관계는 한 사람에게 집중할 때 결실이 커져요.',
+        action: '사람이 모이는 밝은 조명 아래에서 내 얼굴과 목소리를 드러내 보세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '도화살이 ' + keysLabel(allKeys) + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에 이 기운이 특히 흔들려요.'
+      });
+    })();
+
+    // ── 홍염살 (紅艶煞) — 일간 기준 ──
+    (function () {
+      var target = HONGYEOM_BRANCH[dayStem];
+      var keys = branchHits(pillars, target);
+      if (!keys.length) return;
+      var avoid = avoidByBranch(target, fallbackAvoid);
+      add({
+        id: 'hongyeom', name: '홍염살', hanja: '紅艶煞', kind: 'charm', prio: 80,
+        badge: '홍염살 감지',
+        where: '일간 ' + STEMS_HANJA[dayStem] + ' → ' + keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        whereShort: keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        short: '은근히 번지는 매력의 별',
+        why: '홍염살은 일간 ' + STEMS_HANJA[dayStem] + '(' + STEMS[dayStem] + ')이 ' + BRANCHES_HANJA[target] + '(' + BRANCHES[target] + ')을 만나 성립해요. 도화보다 안으로 번지는 매력으로, 가까운 사람이 먼저 끌리고 다시 찾게 되는 기운입니다.',
+        turn: '단골·팬·되풀이되는 고객처럼 "다시 찾는 사람"을 돈으로 바꾸는 별이에요. 연인·배우자에게는 감정 표현을 아끼지 않을 때 관계가 깊어집니다.',
+        action: '향·옷·말투처럼 감각적인 디테일 하나만 바꿔 보세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '홍염살이 ' + keysLabel(keys) + ' ' + BRANCHES[target] + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에 감정 기복을 조심하세요.'
+      });
+    })();
+
+    // ── 화개살 (華蓋煞) — 삼합 묘지 ──
+    (function () {
+      var hits = samhapHits(pillars, SINSAL_HWAGAE);
+      if (!hits.length) return;
+      var whereParts = [], keysAll = [], targets = [];
+      hits.forEach(function (h) {
+        whereParts.push(PILLAR_KO[h.source] + ' ' + BRANCHES_HANJA[pillars[h.source].branch] + ' 기준 → ' + keysLabel(h.keys) + ' ' + BRANCHES_HANJA[h.target]);
+        h.keys.forEach(function (k) { keysAll.push(k); });
+        targets.push(h.target);
+      });
+      keysAll = uniqKeys(keysAll);
+      var avoid = avoidByBranches(targets, fallbackAvoid);
+      add({
+        id: 'hwagae', name: '화개살', hanja: '華蓋煞', kind: 'charm', prio: 70,
+        badge: '화개살 감지',
+        where: whereParts.join(' · '),
+        whereShort: keysLabel(keysAll),
+        short: '예술·학문에 깊이 몰입하는 별',
+        why: '화개살은 삼합의 묘지(墓支)에 해당하는 자리로, 예술·학문·영성에 깊이 몰입하는 별이에요. ' + whereParts.join(' · ') + ' 구조라 혼자만의 생각과 창작욕이 왕성합니다.',
+        turn: '글·디자인·콘텐츠·강의처럼 "깊이"를 파는 일에서 돈이 됩니다. 혼자 있는 시간은 낭비가 아니라 재료를 모으는 시간이니, 결과물을 꼭 밖으로 꺼내 보세요.',
+        action: '주 1회 조용한 기록 시간을 갖고, 그 결과를 사람들이 볼 수 있는 곳에 올리세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '화개살이 ' + keysLabel(keysAll) + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에 지나친 고립을 조심하세요.'
+      });
+    })();
+
+    // ── 역마살 (驛馬煞) — 삼합 생지 ──
+    (function () {
+      var hits = samhapHits(pillars, SINSAL_YEOKMA);
+      if (!hits.length) return;
+      var whereParts = [], keysAll = [], targets = [];
+      hits.forEach(function (h) {
+        whereParts.push(PILLAR_KO[h.source] + ' ' + BRANCHES_HANJA[pillars[h.source].branch] + ' 기준 → ' + keysLabel(h.keys) + ' ' + BRANCHES_HANJA[h.target]);
+        h.keys.forEach(function (k) { keysAll.push(k); });
+        targets.push(h.target);
+      });
+      keysAll = uniqKeys(keysAll);
+      var avoid = avoidByBranches(targets, fallbackAvoid);
+      add({
+        id: 'yeokma', name: '역마살', hanja: '驛馬煞', kind: 'move', prio: 78,
+        badge: '역마살 감지',
+        where: whereParts.join(' · '),
+        whereShort: keysLabel(keysAll),
+        short: '움직일수록 기회가 열리는 별',
+        why: '역마살은 삼합의 생지(生支)에 해당하는 자리로, 가만히 있으면 답답하고 움직일수록 기회가 열리는 기운이에요. ' + whereParts.join(' · ') + ' 구조가 이동·활동의 별을 만듭니다.',
+        turn: '이동·출장·해외·온라인 판매처럼 "자리를 옮기는" 일에서 돈이 됩니다. 인연도 여행·모임·타지에서 시작될 때 가능성이 커져요.',
+        action: '월 1회라도 낯선 동네·타지·온라인 시장에 발을 담가 보세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '역마살이 ' + keysLabel(keysAll) + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 무리한 이동·일정 과다를 조심하세요.'
+      });
+    })();
+
+    // ── 천을귀인 (天乙貴人) — 일간 기준 ──
+    (function () {
+      var targets = CHEONEUL_BRANCH[dayStem];
+      var hitKeys = [];
+      targets.forEach(function (b) { branchHits(pillars, b).forEach(function (k) { hitKeys.push(k); }); });
+      if (!hitKeys.length) return;
+      hitKeys = uniqKeys(hitKeys);
+      var hitBranches = hitKeys.map(function (k) { return pillars[k].branch; });
+      var avoid = avoidByBranches(hitBranches, fallbackAvoid);
+      add({
+        id: 'cheoneul', name: '천을귀인', hanja: '天乙貴人', kind: 'guardian', prio: 96,
+        badge: '천을귀인 감지',
+        where: '일간 ' + STEMS_HANJA[dayStem] + ' → ' + keysLabel(hitKeys) + ' ' + hitBranches.map(function (b) { return BRANCHES_HANJA[b]; }).join('·'),
+        whereShort: keysLabel(hitKeys) + ' ' + hitBranches.map(function (b) { return BRANCHES_HANJA[b]; }).join('·'),
+        short: '막힐 때 손을 내미는 최고의 귀인',
+        why: '천을귀인은 일간 ' + STEMS_HANJA[dayStem] + '(' + STEMS[dayStem] + ')의 귀인 자리인 ' + targets.map(function (b) { return BRANCHES_HANJA[b]; }).join('·') + '이 ' + keysLabel(hitKeys) + '에서 발견된 사주 최고의 길성이에요. 막힐 때 윗사람·조직·제도가 손을 내미는 기운입니다.',
+        turn: '도움을 요청하는 것을 부끄러워하지 않을 때 귀인이 돈이 됩니다. 멘토·상사·고객사 담당자와의 인연을 오래 관리하고, 소개를 받으면 바로 감사를 전하세요.',
+        action: '고민이 생기면 혼자 끙끙대지 말고 윗사람이나 전문가에게 먼저 조언을 구하세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '천을귀인이 ' + keysLabel(hitKeys) + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 귀인과의 연결을 특히 챙기세요.'
+      });
+    })();
+
+    // ── 문창귀인 (文昌貴人) — 일간 기준 ──
+    (function () {
+      var target = MUNCHANG_BRANCH[dayStem];
+      var keys = branchHits(pillars, target);
+      if (!keys.length) return;
+      var avoid = avoidByBranch(target, fallbackAvoid);
+      add({
+        id: 'munchang', name: '문창귀인', hanja: '文昌貴人', kind: 'guardian', prio: 82,
+        badge: '문창귀인 감지',
+        where: '일간 ' + STEMS_HANJA[dayStem] + ' → ' + keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        whereShort: keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        short: '글·시험·기획에서 빛나는 재능',
+        why: '문창귀인은 일간 ' + STEMS_HANJA[dayStem] + ' 기준 ' + BRANCHES_HANJA[target] + '에서 성립해요. 글·시험·기획에서 빛나는 재능의 별로, 머리로 이해한 것을 말과 글로 풀어내는 힘이 뛰어납니다.',
+        turn: '전자책·블로그·강의·제안서처럼 "글을 결과물로 파는" 일에서 돈이 됩니다. 배운 것을 정리해 올리면 그 자체가 포트폴리오가 돼요.',
+        action: '올해 쓴 글 중 하나는 반드시 판매용 결과물(전자책·강의 자료·제안서)로 마무리하세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '문창귀인이 ' + keysLabel(keys) + ' ' + BRANCHES[target] + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 글·시험의 마무리를 더 신경 쓰세요.'
+      });
+    })();
+
+    // ── 학당귀인 (學堂貴人) — 일간 장생지 ──
+    (function () {
+      var target = HAKDANG_BRANCH[dayStem];
+      var keys = branchHits(pillars, target);
+      if (!keys.length) return;
+      var avoid = avoidByBranch(target, fallbackAvoid);
+      add({
+        id: 'hakdang', name: '학당귀인', hanja: '學堂貴人', kind: 'guardian', prio: 72,
+        badge: '학당귀인 감지',
+        where: '일간 ' + STEMS_HANJA[dayStem] + ' → ' + keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        whereShort: keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        short: '배움의 그릇이 큰 별',
+        why: '학당귀인은 일간 ' + STEMS_HANJA[dayStem] + '의 장생지 ' + BRANCHES_HANJA[target] + '에서 성립해요. 배움의 그릇이 크고 꾸준히 공부할수록 실력이 쌓이는 기운입니다.',
+        turn: '자격증·공부·전문 강의처럼 배운 것을 돈으로 바꾸는 일이 잘 맞습니다. 학원·스터디·온라인 강의에서 만난 사람이 다음 기회를 줍니다.',
+        action: '올해 안에 자격·강의·스터디 중 하나를 끝까지 마쳐 보세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '학당귀인이 ' + keysLabel(keys) + ' ' + BRANCHES[target] + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 공부 흐름이 끊기지 않게 챙기세요.'
+      });
+    })();
+
+    // ── 백호대살 (白虎大煞) — 7일주 ──
+    (function () {
+      if (BAEKHO_IDX.indexOf(dayIdx) < 0) return;
+      var dg = STEMS_HANJA[dayStem] + BRANCHES_HANJA[dayBranch];
+      var dayG = STEMS[dayStem] + BRANCHES[dayBranch];
+      var avoid = avoidByBranch(dayBranch, fallbackAvoid);
+      add({
+        id: 'baekho', name: '백호대살', hanja: '白虎大煞', kind: 'caution', prio: 85,
+        badge: '백호대살 감지',
+        where: '일주 ' + dg + '(' + dayG + '日)',
+        whereShort: '일주 ' + dg,
+        short: '강한 기운 — 잘 쓰면 카리스마',
+        why: '일주가 ' + dg + '(' + dayG + '日)로 백호대살 7일주(甲辰·乙未·丙戌·丁丑·戊辰·壬戌·癸丑) 중 하나에 해당합니다. 기운이 매우 강해 카리스마·결단력으로 쓰면 큰 성취를 내지만, 급한 성질·과로·부주의로 나타나면 몸과 주변 관계가 먼저 지칩니다.',
+        turn: '강한 기운을 "사람을 지키는 책임"으로 돌리면 리더·전문직·운동·현장 일에서 돈이 됩니다. 무리한 한 방보다 단단한 루틴이 재물을 지켜요.',
+        action: '올해는 수술·큰 부딪힘·과로를 피하고, 일정표에 휴식과 검진을 먼저 넣어 두세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '백호대살이 일주 ' + dg + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 과로와 충돌을 특히 조심하세요.'
+      });
+    })();
+
+    // ── 괴강살 (魁罡煞) — 4일주 ──
+    (function () {
+      if (GOEGANG_IDX.indexOf(dayIdx) < 0) return;
+      var dg = STEMS_HANJA[dayStem] + BRANCHES_HANJA[dayBranch];
+      var dayG = STEMS[dayStem] + BRANCHES[dayBranch];
+      var avoid = avoidByBranch(dayBranch, fallbackAvoid);
+      add({
+        id: 'goegang', name: '괴강살', hanja: '魁罡煞', kind: 'caution', prio: 80,
+        badge: '괴강살 감지',
+        where: '일주 ' + dg + '(' + dayG + '日)',
+        whereShort: '일주 ' + dg,
+        short: '우두머리의 별 — 밀고 나가는 힘',
+        why: '일주가 ' + dg + '로 괴강살 4일주(庚辰·庚戌·壬辰·壬戌) 중 하나입니다. 우두머리의 별로 의리와 추진력이 강하고, 한번 정한 것은 끝까지 밀고 나가는 기운이에요.',
+        turn: '내 판단을 그대로 밀 수 있는 사업·리더 역할에서 돈이 됩니다. 다만 사람에게 강요하지 않고 이유를 설명할 때 함께 따르는 사람이 생겨요.',
+        action: '중요한 협상 전날에는 상대의 말을 한 번 더 듣고, 결정은 24시간 묵혀 두는 습관을 들이세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '괴강살이 일주 ' + dg + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 독단적 결정을 피하세요.'
+      });
+    })();
+
+    // ── 양인살 (羊刃煞) — 양간 기준 ──
+    (function () {
+      var target = YANGIN_BRANCH[dayStem];
+      if (target < 0) return;
+      var keys = branchHits(pillars, target);
+      if (!keys.length) return;
+      var avoid = avoidByBranch(target, fallbackAvoid);
+      add({
+        id: 'yangin', name: '양인살', hanja: '羊刃煞', kind: 'caution', prio: 75,
+        badge: '양인살 감지',
+        where: '일간 ' + STEMS_HANJA[dayStem] + ' → ' + keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        whereShort: keysLabel(keys) + ' ' + BRANCHES_HANJA[target],
+        short: '칼날 같은 추진력과 경쟁심',
+        why: '양인살은 일간 ' + STEMS_HANJA[dayStem] + '(' + STEMS[dayStem] + ')의 양인 자리인 ' + BRANCHES_HANJA[target] + '이 ' + keysLabel(keys) + '에서 발견된 것입니다. 칼날 같은 추진력과 경쟁심이 강한 별이에요.',
+        turn: '실력 경쟁·자격·영업처럼 "날을 세워야 하는" 무대에서 돈이 됩니다. 화가 날 때 바로 말하지 말고 숫자와 기록으로 증명하세요.',
+        action: '교통·계약·큰 결정처럼 다칠 수 있는 자리에서는 한 박자 쉬어 가세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '양인살이 ' + keysLabel(keys) + ' ' + BRANCHES[target] + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 감정적 대응을 조심하세요.'
+      });
+    })();
+
+    // ── 원진살 (怨嗔煞) — 사주 내 지지 조합 ──
+    (function () {
+      var hits = pairHits(pillars, WONJIN_PAIRS);
+      if (!hits.length) return;
+      var whereParts = [], branches = [];
+      hits.forEach(function (h) {
+        whereParts.push(PILLAR_KO[h.a] + ' ' + BRANCHES[h.branches[0]] + ' ↔ ' + PILLAR_KO[h.b] + ' ' + BRANCHES[h.branches[1]]);
+        branches.push(h.branches[0], h.branches[1]);
+      });
+      var avoid = avoidByBranches(branches, fallbackAvoid);
+      add({
+        id: 'wonjin', name: '원진살', hanja: '怨嗔煞', kind: 'caution', prio: 68,
+        badge: '원진살 감지',
+        where: whereParts.join(' / '),
+        whereShort: whereParts[0],
+        short: '가까울수록 서운함이 쌓이는 별',
+        why: '원진살은 ' + whereParts.join(' / ') + ' 조합에서 성립해요. 가까운 사이일수록 이유 없이 서운함과 미움이 쌓이기 쉬운 관계의 별입니다.',
+        turn: '관계의 예민함을 공감 능력으로 바꾸면 상담·고객 응대·갈등 조정에서 강점이 됩니다. 돈거래와 감정은 분리해서 장부에 남기세요.',
+        action: '서운한 일은 그날 말로 풀고, 중요한 약속·돈은 반드시 글로 남기세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '원진살이 ' + whereParts[0] + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 가까운 사람과의 오해를 조심하세요.'
+      });
+    })();
+
+    // ── 귀문관살 (鬼門關煞) — 사주 내 지지 조합 ──
+    (function () {
+      var hits = pairHits(pillars, GWIMUN_PAIRS);
+      if (!hits.length) return;
+      var whereParts = [], branches = [];
+      hits.forEach(function (h) {
+        whereParts.push(PILLAR_KO[h.a] + ' ' + BRANCHES[h.branches[0]] + ' ↔ ' + PILLAR_KO[h.b] + ' ' + BRANCHES[h.branches[1]]);
+        branches.push(h.branches[0], h.branches[1]);
+      });
+      var avoid = avoidByBranches(branches, fallbackAvoid);
+      add({
+        id: 'gwimun', name: '귀문관살', hanja: '鬼門關煞', kind: 'caution', prio: 66,
+        badge: '귀문관살 감지',
+        where: whereParts.join(' / '),
+        whereShort: whereParts[0],
+        short: '직감과 예민함이 함께 오는 별',
+        why: '귀문관살은 ' + whereParts.join(' / ') + ' 조합에서 성립해요. 직감·집중력·영감이 뛰어난 대신 예민함과 생각 과다가 오기 쉬운 기운입니다.',
+        turn: '직관을 기획·상담·예술·심리 분야에서 돈으로 바꾸세요. 밤에 복잡한 이야기를 나누기보다 중요한 결정은 아침에 다시 확인하면 실수를 줄입니다.',
+        action: '잠들기 1시간 전에는 화면을 끄고, 생각이 꼬이면 종이에 적어 내려 놓으세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '귀문관살이 ' + whereParts[0] + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 밤의 걱정과 예민함을 조심하세요.'
+      });
+    })();
+
+    // ── 공망 (空亡) — 일주 순중 공망 ──
+    (function () {
+      var xunStart = Math.floor(dayIdx / 10) * 10;
+      var xunBranch = xunStart % 12;
+      var gm = [mod(xunBranch + 10, 12), mod(xunBranch + 11, 12)];
+      var keys = [];
+      ['year', 'month', 'hour'].forEach(function (k) {
+        if (pillars[k] && gm.indexOf(pillars[k].branch) >= 0) keys.push(k);
+      });
+      if (!keys.length) return;
+      var dg = STEMS_HANJA[dayStem] + BRANCHES_HANJA[dayBranch];
+      var avoid = avoidByBranches(gm, fallbackAvoid);
+      add({
+        id: 'gongmang', name: '공망', hanja: '空亡', kind: 'caution', prio: 60,
+        badge: '공망 감지',
+        where: keysLabel(keys) + ' ' + keys.map(function (k) { return BRANCHES_HANJA[pillars[k].branch]; }).join('·') + ' (' + dg + '일 순중 공망 ' + BRANCHES_HANJA[gm[0]] + '·' + BRANCHES_HANJA[gm[1]] + ')',
+        whereShort: keysLabel(keys),
+        short: '비어 있는 자리 — 유연하게 써야',
+        why: '공망은 일주 ' + dg + '의 순(旬)에서 ' + BRANCHES_HANJA[gm[0]] + '·' + BRANCHES_HANJA[gm[1]] + ' 두 글자가 비어 있는 자리예요. ' + keysLabel(keys) + '에 공망이 걸려 그 자리의 기운은 크게 기대기보다 유연하게 쓰는 편이 좋습니다.',
+        turn: '공망은 "빈 그릇"이라 현실적인 계획과 비상금·보험 같은 장치를 함께 두면 오히려 유연하게 움직일 수 있어요. 그 자리의 약속은 한 번 더 확인하세요.',
+        action: '공망 자리에 중요한 약속을 몰지 말고 한 달 앞당겨 준비하세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '공망이 ' + keysLabel(keys) + '에서 감지됐어요 — 2027년 ' + monthText(avoid) + '에는 그 자리의 일정을 한 번 더 확인하세요.'
+      });
+    })();
+
+    // ── 2027 정미년(丁未 · 지지 未=7) 세운 관계 ──
+    (function () {
+      var keys = branchHits(pillars, 1); // 丑未충
+      if (!keys.length) return;
+      var avoidMonths = avoidByBranches([7], fallbackAvoid);
+      add({
+        id: 'seun_chung', name: '2027 丑未충', hanja: '丑未沖', kind: 'caution', prio: 88,
+        badge: '2027 丑未충 주의',
+        where: '세운 未 ↔ ' + keysLabel(keys) + ' 丑',
+        whereShort: keysLabel(keys) + ' 丑',
+        short: '멈춰 있던 자리가 움직이는 충',
+        why: '2027 정미년의 지지 未가 내 사주의 ' + keysLabel(keys) + ' 丑과 정반대에서 부딪히는 충(沖)입니다. 충은 나쁜 일이라기보다 멈춰 있던 자리가 움직이는 신호예요.',
+        turn: '이사·이직·부서 이동처럼 주도적인 변화로 받아들이면 기회가 됩니다. 자리·계약을 새로 정할 때는 서류를 두 번 확인하세요.',
+        action: '큰 계약·이사 날짜는 ' + monthText(avoidMonths) + '을 피해 잡고, ' + yongTail + '.',
+        avoidMonths: avoidMonths,
+        hook: '2027년 未가 ' + keysLabel(keys) + ' 丑과 충(丑未충)을 이뤄요 — ' + monthText(avoidMonths) + '에 변동이 몰리기 쉬워요.'
+      });
+    })();
+    (function () {
+      var keys = branchHits(pillars, 10); // 戌未형
+      if (!keys.length) return;
+      var samhyeong = branchHits(pillars, 1).length > 0;
+      var avoidMonths = avoidByBranches([10, 7], fallbackAvoid);
+      add({
+        id: 'seun_hyeong', name: '2027 戌未형', hanja: '戌未刑', kind: 'caution', prio: 84,
+        badge: '2027 戌未형 주의',
+        where: '세운 未 ↔ ' + keysLabel(keys) + ' 戌' + (samhyeong ? ' (丑戌未 삼형 완성)' : ''),
+        whereShort: keysLabel(keys) + ' 戌',
+        short: '법·문서를 날카롭게 정리하는 형',
+        why: '2027 未가 내 사주의 ' + keysLabel(keys) + ' 戌과 형(刑)을 이룹니다.' + (samhyeong ? ' 게다가 사주에 丑도 있어 丑戌未 삼형(三刑)이 완성됩니다.' : '') + ' 형은 법·서류·수술처럼 날카롭게 정리하는 자리라, 문서와 말을 조심하면 오히려 재산을 지키는 결과가 됩니다.',
+        turn: '계약·자격·세금·보험 정리를 미리 해 두면 손실을 막고 신뢰를 얻습니다. 감정적인 말다툼은 기록으로 대신하세요.',
+        action: '계약·세금·보험·등기 서류를 연초에 한 번 전수 점검하고, ' + yongTail + '.',
+        avoidMonths: avoidMonths,
+        hook: '2027년 未가 ' + keysLabel(keys) + ' 戌과 형(戌未형)을 이뤄요' + (samhyeong ? ' — 丑戌未 삼형까지 완성돼요' : '') + ' — ' + monthText(avoidMonths) + '에 서류·말실수를 조심하세요.'
+      });
+    })();
+    (function () {
+      var keys = branchHits(pillars, 10); // 未戌파
+      if (!keys.length) return;
+      var avoidMonths = avoidByBranches([10, 7], fallbackAvoid);
+      add({
+        id: 'seun_pa', name: '2027 未戌파', hanja: '未戌破', kind: 'caution', prio: 76,
+        badge: '2027 未戌파 주의',
+        where: '세운 未 ↔ ' + keysLabel(keys) + ' 戌',
+        whereShort: keysLabel(keys) + ' 戌',
+        short: '약속이 마무리 단계에서 흔들리는 파',
+        why: '2027 未가 내 사주의 ' + keysLabel(keys) + ' 戌과 미술파(未戌破)를 이룹니다. 육파(六破) 중 未는 戌과 파가 되는 자리로, 이미 맺은 일이 마무리 단계에서 살짝 틀어지지 않게 세부 조건을 다시 확인해야 하는 기운이에요.',
+        turn: '동업·공동명의·미수금처럼 "함께 맺은 것"을 정리하면 재물이 새는 구멍을 막을 수 있어요.',
+        action: '구두 약속은 문자·계약서로 남기고, 일정은 한 번 더 여유 있게 잡으세요. ' + yongTail + '.',
+        avoidMonths: avoidMonths,
+        hook: '2027년 未가 ' + keysLabel(keys) + ' 戌과 파(未戌파)를 이뤄요 — ' + monthText(avoidMonths) + '에는 약속과 서류를 한 번 더 확인하세요.'
+      });
+    })();
+    (function () {
+      var keys = branchHits(pillars, 0); // 子未해
+      if (!keys.length) return;
+      var avoidMonths = avoidByBranches([7], fallbackAvoid);
+      add({
+        id: 'seun_hae', name: '2027 子未해', hanja: '子未害', kind: 'caution', prio: 80,
+        badge: '2027 子未해 주의',
+        where: '세운 未 ↔ ' + keysLabel(keys) + ' 子',
+        whereShort: keysLabel(keys) + ' 子',
+        short: '가까운 사이 서운함이 쌓이는 해',
+        why: '2027 未가 내 사주의 ' + keysLabel(keys) + ' 子와 해(害)를 이루고, 子未는 원진(怨嗔)이기도 합니다. 가까운 사람과의 오해·서운함이 쌓이기 쉬운 해예요.',
+        turn: '관계의 피로를 줄이면 일에 쓸 에너지가 커집니다. 감정 소비가 큰 관계는 거리를 두고, 고마움은 말로 자주 표현하세요.',
+        action: '중요한 부탁은 문자로 남기고, 서운한 일은 그날 말로 풀어 두세요. ' + yongTail + '.',
+        avoidMonths: avoidMonths,
+        hook: '2027년 未가 ' + keysLabel(keys) + ' 子와 해·원진(子未害)을 이뤄요 — ' + monthText(avoidMonths) + '에 감정 소모를 조심하세요.'
+      });
+    })();
+    (function () {
+      var yb = pillars.year.branch;
+      if ([11, 3, 7].indexOf(yb) < 0) return; // 亥·卯·未 띠 = 2027 날삼재
+      var avoidMonths = avoidByBranches([7], fallbackAvoid);
+      add({
+        id: 'samjae', name: '2027 날삼재', hanja: '三災', kind: 'caution', prio: 86,
+        badge: '2027 날삼재 (띠)',
+        where: '띠 ' + BRANCHES_HANJA[yb] + '(' + BRANCHES[yb] + '띠) · 2025 들삼재 → 2026 눌삼재 → 2027 날삼재',
+        whereShort: BRANCHES[yb] + '띠',
+        short: '삼재가 빠져나가는 마지막 해',
+        why: '띠가 ' + BRANCHES_HANJA[yb] + '(' + BRANCHES[yb] + '띠)로 2027 정미년은 삼재의 마지막 해인 날삼재입니다. 2025 들삼재 → 2026 눌삼재 → 2027 날삼재로 삼재가 빠져나가는 해라, 새 일을 크게 벌이기보다 정리와 마무리에 힘을 주면 좋아요.',
+        turn: '3년 동안 미뤄 둔 일을 정리하고 무리한 확장·보증·큰 지출을 줄이면 삼재의 기운을 오히려 내실로 바꿀 수 있어요. 2028년부터는 새 출발의 기운이 열립니다.',
+        action: '큰 투자·보증은 한 해 미루고 내실·건강·가족에 집중하세요. ' + yongTail + '.',
+        avoidMonths: avoidMonths,
+        hook: BRANCHES[yb] + '띠는 2027년이 날삼재예요 — ' + monthText(avoidMonths) + '에 무리한 확장을 조심하세요.'
+      });
+    })();
+    // 2027 길한 세운 관계: 午未 육합
+    (function () {
+      var keys = branchHits(pillars, 6);
+      if (!keys.length) return;
+      var avoid = avoidByBranch(6, fallbackAvoid);
+      add({
+        id: 'seun_yukhap', name: '2027 午未합', hanja: '午未合', kind: 'guardian', prio: 90,
+        badge: '2027 午未 육합',
+        where: '세운 未 ↔ ' + keysLabel(keys) + ' 午',
+        whereShort: keysLabel(keys) + ' 午',
+        short: '한 해의 기운이 손을 맞잡는 육합',
+        why: '2027 未가 내 사주의 ' + keysLabel(keys) + ' 午와 육합(午未合)을 이룹니다. 한 해의 기운이 나에게 손을 맞잡는 길한 합이에요.',
+        turn: '"함께" 하는 일에서 기회가 들어옵니다. 동업·결혼·계약·협업 제안이 오면 열린 마음으로 검토하고, 알고 지내던 사람에게 먼저 연락해 보세요.',
+        action: '올해 인연을 맺고 싶은 사람에게 먼저 밥 한 번 청해 보세요. ' + yongTail + '.',
+        avoidMonths: avoid,
+        hook: '2027년 未가 ' + keysLabel(keys) + ' 午와 육합(午未합)을 이뤄요 — 사람을 통한 기회가 들어오는 해예요.'
+      });
+    })();
+
+    items.sort(function (a, b) { return b.prio - a.prio; });
+    var good = items.filter(function (x) { return x.kind !== 'caution'; });
+    var caution = items.filter(function (x) { return x.kind === 'caution'; });
+    var topHook = items.length
+      ? (items[0].name + ' 등 특수 기운 ' + items.length + '개가 감지됐어요. ' + (caution.length ? '이 중 ' + caution.length + '개는 2027년에 미리 대비할 액운이에요.' : '올해는 귀인·매력 기운이 중심이에요.'))
+      : '이 사주에서는 특별한 신살이 두드러지지 않아 기본 흐름이 중심이에요.';
+    return {
+      total: items.length,
+      goodCount: good.length,
+      cautionCount: caution.length,
+      good: good,
+      caution: caution,
+      items: items,
+      topHook: topHook
+    };
   }
 
   /* ───────────────────────── 메인 compute ───────────────────────── */
@@ -659,6 +1205,8 @@
 
     const prescription = '2027년의 열쇠는 ' + EL_NAMES[ys.yong] + '(' + EL_HANJA[ys.yong] + ')입니다. ' + EL_LUCK[ys.yong].color + ' 계열의 색과 숫자 ' + EL_LUCK[ys.yong].number + ', ' + EL_LUCK[ys.yong].direction + ' 방향을 일상에 곁들이세요. 행운의 달은 ' + luckyMonths.join('월·') + '월, 신중해야 할 달은 ' + avoidMonths.join('월·') + '월입니다.';
 
+    const sinsal = analyzeSinsal({ dayStem: dayStem, dayIdx: dayIdx, pillars: pillars, months: months, luck: luck });
+
     const solarWeekday = WEEKDAYS[new Date(Date.UTC(sy, sm - 1, sd)).getUTCDay()];
 
     return {
@@ -693,6 +1241,7 @@
         monthTerm: mp.term
       },
       free: { keywords: keywords, summary: summary },
+      sinsal: sinsal,
       paid: { months: months, areas: areas, luck: luck, prescription: prescription }
     };
   }
@@ -702,6 +1251,7 @@
     STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL, EL_NAMES: EL_NAMES, EL_HANJA: EL_HANJA, EL_COLORS: EL_COLORS, EL_SOFT: EL_SOFT,
     HIDDEN: HIDDEN, TERM_NAMES: TERM_NAMES, HOUR_LABELS: HOUR_LABELS, DAY_MASTER: DAY_MASTER,
     TEN_GOD_INFO: TEN_GOD_INFO, EL_LUCK: EL_LUCK, EL_BALANCE: EL_BALANCE, EL_BODY: EL_BODY,
+    SINSAL_KIND: SINSAL_KIND, isHarm: isHarm, samhapHits: samhapHits,
     ymdToJDN: ymdToJDN, jdnToYMD: jdnToYMD, dayGanjiIndex: dayGanjiIndex, dayGanjiIndexByJDN: dayGanjiIndexByJDN,
     getTermKST: getTermKST, termText: termText,
     solarToLunar: solarToLunar, lunarToSolar: lunarToSolar, lunarMonthDays: lunarMonthDays, leapMonthOf: leapMonthOf,
