@@ -22,13 +22,20 @@ PDF가 아니라, 브라우저 안에서 바로 계산·체험하고 구매자 �
 ```js
 var SHOP = {
   pricing: { regular: '19,900원', launch: '9,900원', regularUsd: '$14', launchUsd: '$9' },
-  ctee:    { label: '크티에서 바로 구매', price: '9,900원', regular: '19,900원', url: '' }, // ← 크티 상품 URL
+  ctee:    { label: '크티에서 바로 구매', price: '9,900원', regular: '19,900원', url: 'https://ctee.kr/item/store/128990' }, // ← 크티 상품 URL (LIVE)
   gumroad: { label: 'Gumroad에서 구매', price: '$9', regular: '$14', url: '' }            // ← 검로드 상품 URL
 };
 ```
 
 URL이 비어 있으면 버튼에 “판매 링크 준비 중” 상태로 표시되고, 클릭 시 안내 토스트만 뜹니다.
 URL을 채우면 실제 `<a>` 링크가 되며, 인스타·스레드 인앱 브라우저에서는 같은 창(`_self`), 일반 브라우저에서는 새 창(`_blank`, `noopener`)으로 열립니다.
+
+## 크티(ctee.kr) 판매 — 사주운세 PRO 이용권
+
+- **LIVE 상품**: https://ctee.kr/item/store/128990 — `2027 정미년 만세력 사주운세 PRO 이용권 (12개월·도화/액운살·오프라인 소장)` · 9,900원 · 콘텐츠 상품/완성형/템플릿 · 상품그룹 `2027 신년 준비` · 생성형 AI 일부 사용 (`@terryworkroom` 테리 워크룸)
+- **구매자용 이용권 PDF**: `ctee-pro-ticket/2027_만세력_사주운세_PRO_이용권.pdf` (A4 1쪽, 생성 스크립트 `ctee-pro-ticket/make_ticket.py`) — 원클릭 해제 링크 `?key=SAJU2027-CTEE`·QR, 수동 코드 `SAJU2027-CTEE`, 이용 안내 5단계, 고지 포함
+- **크티 썸네일**: `ctee-thumb-2027-saju-pro-1600x1200.jpg` (1600×1200, 생성 스크립트 `dev/make_ctee_thumb.py`)
+- 해제 코드 원문은 공개 저장소에 넣지 않습니다(소스에는 SHA-256 해시만).
 
 ## 무료 체험 (누구나)
 
