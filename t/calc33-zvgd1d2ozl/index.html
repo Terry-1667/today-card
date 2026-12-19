@@ -789,5 +789,27 @@
   }
 })();
 </script>
+
+<script>
+/* iOS 인앱 브라우저 입력칸 포커스 시 상단으로 튀는 현상 방지 */
+(function(){
+  if (!/iPhone|iPad|iPod/i.test(navigator.userAgent || "")) return;
+  document.addEventListener("focusin", function(e){
+    var t = e.target;
+    if (!t || (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA")) return;
+    var y0 = window.scrollY || window.pageYOffset || 0;
+    if (y0 < 80) return;
+    [120, 320].forEach(function(ms){
+      setTimeout(function(){
+        var r = t.getBoundingClientRect();
+        var vh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+        if (r.top < 12 || r.bottom > vh - 12 || (window.scrollY || 0) < y0 - 150) {
+          try { t.scrollIntoView({ block: "center", behavior: "auto" }); } catch (err) {}
+        }
+      }, ms);
+    });
+  }, true);
+})();
+</script>
 </body>
 </html>
