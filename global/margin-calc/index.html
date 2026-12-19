@@ -326,7 +326,7 @@
 <script>
 (function(){
   "use strict";
-  var PRESETS = [{"name": "Shopify (Shopify Payments Basic)", "web": "Shopify", "feeShort": "2.9% + $0.30 · plan $39/mo", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 39.0, "hint": "Shopify Payments, Basic plan billed monthly. Using another gateway? Pick Shopify + Stripe.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "Shopify + Stripe (third-party gateway)", "web": "Shopify + Stripe", "feeShort": "4.9% + $0.30 · plan $39/mo", "pm": 0.02, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 39.0, "hint": "Shopify Basic adds 2% for a third-party gateway; Stripe charges 2.9% + $0.30.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "Etsy (US)", "web": "Etsy", "feeShort": "6.5% + 3% + $0.25 · $0.20 listing", "pm": 0.065, "fm": 0.0, "min": 0.0, "pp": 0.03, "pf": 0.25, "listing": 0.2, "monthly": 0.0, "hint": "US rates. Offsite Ads (15%) are not included — add them as ad cost.", "base": "Item price + shipping + gift wrap (sales tax not modelled)"}, {"name": "Amazon FBA (Professional)", "web": "Amazon FBA", "feeShort": "15% referral · FBA fee extra · $39.99/mo", "pm": 0.15, "fm": 0.0, "min": 0.3, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 39.99, "hint": "Add your FBA fulfillment fee in More options — it is separate from the referral fee.", "base": "Item price + shipping + gift wrap"}, {"name": "Amazon FBM (self-fulfilled)", "web": "Amazon FBM", "feeShort": "15% referral · you ship · $39.99/mo", "pm": 0.15, "fm": 0.0, "min": 0.3, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 39.99, "hint": "Referral fee only. You ship the order — add your postage as shipping cost.", "base": "Item price + shipping + gift wrap"}, {"name": "eBay (most categories, no Store)", "web": "eBay", "feeShort": "13.6% + $0.40 per order", "pm": 0.136, "fm": 0.4, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "Most categories. Orders of $10 or less pay $0.30 per order (this uses $0.40).", "base": "Item price + shipping + tax (tax not modelled)"}, {"name": "Walmart Marketplace", "web": "Walmart", "feeShort": "15% referral · no monthly fee", "pm": 0.15, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "Most categories are 15% (some 6%–15%). WFS fulfillment is not included.", "base": "Item price + shipping + handling"}, {"name": "TikTok Shop (US)", "web": "TikTok Shop", "feeShort": "6% referral · no payment fee", "pm": 0.06, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "No separate payment fee. Affiliate commissions and shipping are not included.", "base": "Customer pays (incl. shipping) + platform discount − tax"}, {"name": "WooCommerce + Stripe", "web": "Stripe (WooCommerce)", "feeShort": "2.9% + $0.30 per order (Stripe US card)", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 0.0, "hint": "Stripe US domestic card rate. Hosting and plugins are not included.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "PayPal Checkout (US)", "web": "PayPal Checkout", "feeShort": "3.49% + $0.49", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.0349, "pf": 0.49, "listing": 0.0, "monthly": 0.0, "hint": "PayPal Checkout, US domestic. Card payments via PayPal can cost 2.99% + $0.49.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "Custom / Other", "web": "Custom", "feeShort": "enter your own rates", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "Custom uses 0% fees on this page. Type your own rates in the spreadsheet (02_Fee_Presets).", "base": "What the buyer pays (item + any shipping you charge)"}];
+  var PRESETS = [{"name": "Shopify (Shopify Payments Basic)", "web": "Shopify", "feeShort": "2.9% + $0.30 · plan $39/mo", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 39.0, "thr": 0.0, "tp": 0.0, "hint": "Shopify Payments, Basic plan billed monthly. International cards +1%. Using another gateway? Pick Shopify + Stripe.", "base": "Full payment: item + shipping + any sales tax you collect (sales tax not modelled)"}, {"name": "Shopify + Stripe (third-party gateway)", "web": "Shopify + Stripe", "feeShort": "4.9% + $0.30 · plan $39/mo", "pm": 0.02, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 39.0, "thr": 0.0, "tp": 0.0, "hint": "Shopify Basic adds 2% for a third-party gateway; Stripe charges 2.9% + $0.30.", "base": "Full payment: item + shipping + any sales tax you collect (sales tax not modelled)"}, {"name": "Etsy (US)", "web": "Etsy", "feeShort": "6.5% + 3% + $0.25 · $0.20 listing", "pm": 0.065, "fm": 0.0, "min": 0.0, "pp": 0.03, "pf": 0.25, "listing": 0.2, "monthly": 0.0, "thr": 0.0, "tp": 0.0, "hint": "US rates. Offsite Ads (15%) are not included — add them as ad cost. The payment fee also applies to sales tax you collect (not modelled).", "base": "Transaction 6.5%: item + shipping + gift wrap. Payment 3% + $0.25: also includes sales tax you collect (sales tax not modelled)"}, {"name": "Amazon FBA (Professional)", "web": "Amazon FBA", "feeShort": "15% referral · FBA fee extra · $39.99/mo", "pm": 0.15, "fm": 0.0, "min": 0.3, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 39.99, "thr": 0.0, "tp": 0.0, "hint": "Add your FBA fulfillment fee in More options — it is separate from the referral fee.", "base": "Item price + shipping + gift wrap (sales tax not included)"}, {"name": "Amazon FBM (self-fulfilled)", "web": "Amazon FBM", "feeShort": "15% referral · you ship · $39.99/mo", "pm": 0.15, "fm": 0.0, "min": 0.3, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 39.99, "thr": 0.0, "tp": 0.0, "hint": "Referral fee only. You ship the order — add your postage as shipping cost.", "base": "Item price + shipping + gift wrap (sales tax not included)"}, {"name": "eBay (most categories, no Store)", "web": "eBay", "feeShort": "13.6% + $0.40 · 2.35% over $7,500", "pm": 0.136, "fm": 0.4, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "thr": 7500.0, "tp": 0.0235, "hint": "Most categories: 13.6% up to $7,500 per item, then 2.35% on the portion above $7,500 (applied here). Orders of $10 or less pay $0.30 per order (this uses $0.40). Final value fee also applies to sales tax you collect (not modelled).", "base": "Total amount of the sale: item + handling + buyer-paid shipping + sales tax you collect (sales tax not modelled)"}, {"name": "Walmart Marketplace", "web": "Walmart", "feeShort": "15% referral · no monthly fee", "pm": 0.15, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "thr": 0.0, "tp": 0.0, "hint": "Most categories are 15% (some 6%–15%). WFS fulfillment is not included.", "base": "Item price + shipping + handling (sales tax not included)"}, {"name": "TikTok Shop (US)", "web": "TikTok Shop", "feeShort": "6% referral · no payment fee", "pm": 0.06, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "thr": 0.0, "tp": 0.0, "hint": "Official US table: 6% most categories (5% some jewelry/pre-owned). Some sellers see different rates in Seller Center — check yours. Affiliate commissions and shipping are not included.", "base": "Customer payment incl. buyer-paid shipping + platform discount − tax"}, {"name": "WooCommerce + Stripe", "web": "Stripe (WooCommerce)", "feeShort": "2.9% + $0.30 per order (Stripe US card)", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 0.0, "thr": 0.0, "tp": 0.0, "hint": "Stripe US domestic card rate. Hosting and plugins are not included. Sales tax you collect is also charged (not modelled).", "base": "Full payment: item + shipping + any sales tax you collect (sales tax not modelled)"}, {"name": "PayPal Checkout (US)", "web": "PayPal Checkout", "feeShort": "3.49% + $0.49", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.0349, "pf": 0.49, "listing": 0.0, "monthly": 0.0, "thr": 0.0, "tp": 0.0, "hint": "PayPal Checkout, US domestic. Card payments via PayPal can cost 2.99% + $0.49. Sales tax you collect is also charged (not modelled).", "base": "Full payment: item + shipping + any sales tax you collect (sales tax not modelled)"}, {"name": "Custom / Other", "web": "Custom", "feeShort": "enter your own rates", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "thr": 0.0, "tp": 0.0, "hint": "Custom uses 0% fees on this page. Type your own rates in the spreadsheet (02_Fee_Presets).", "base": "What the buyer pays"}];
   window.__presets = PRESETS;
 
   function money(x){
@@ -341,9 +341,13 @@
   function round2(x){ return Math.round((x + (x >= 0 ? 1 : -1) * 1e-9) * 100) / 100; }
 
   // ---- pure model (mirrors the .xlsx workbook + Python oracle) ----
+  function platformFee(p, base){
+    var pct = (p.thr > 0 && base > p.thr) ? (p.thr * p.pm + (base - p.thr) * p.tp) : (base * p.pm);
+    return Math.max(pct, p.min) + p.fm;
+  }
   function forward(p, price, cost, label, fulfill, other, buyerShip, adPct, adFixed){
     var base = price + buyerShip;
-    var mkt = Math.max(base * p.pm, p.min) + p.fm;
+    var mkt = platformFee(p, base);
     var pay = base * p.pp + p.pf;
     var ads = price * adPct + adFixed;
     var costs = cost + label + fulfill + other + mkt + pay + p.listing + ads;
@@ -356,31 +360,59 @@
     var k = Math.ceil(x + 0.01 - 1e-9);
     return Math.round((k - 0.01) * 100) / 100;
   }
-  function priceForMargin(p, m, cost, label, fulfill, other, buyerShip, adPct, adFixed){
-    var fix = p.fm + p.pf + p.listing + fulfill + cost + label + other + adFixed;
-    var denA = 1 - m - p.pm - p.pp - adPct, denB = 1 - m - p.pp - adPct;
-    if (denA > 0){
-      var pa = (fix - buyerShip*(1 - p.pm - p.pp - m)) / denA;
-      if ((pa + buyerShip) * p.pm >= p.min) return pa;
-    }
-    if (denB > 0){
-      var pb = (fix + p.min - buyerShip*(1 - p.pp - m)) / denB;
-      if ((pb + buyerShip) * p.pm < p.min) return pb;
+  function choose(p, candidates, s){
+    for (var i = 0; i < candidates.length; i++){
+      var c = candidates[i];
+      if (!c || !isFinite(c.price) || c.price <= 0 || c.price > 1e9) continue;
+      var real = platformFee(p, c.price + s);
+      if (Math.abs(real - c.fee) <= 1e-6 * Math.max(1, real, c.fee)) return c.price;
     }
     return null;
   }
+  function priceForMargin(p, m, cost, label, fulfill, other, buyerShip, adPct, adFixed){
+    if (m >= 1) return null;
+    var fix = p.fm + p.pf + p.listing + fulfill + cost + label + other + adFixed;
+    var s = buyerShip, thr = p.thr || 0, tp = p.tp || 0, cands = [], den, pa, pb, pc;
+    den = 1 - m - p.pm - p.pp - adPct;
+    if (den > 1e-9){
+      pa = (fix - s*(1 - p.pm - p.pp - m)) / den;
+      cands.push({price: pa, fee: (pa + s) * p.pm + p.fm});
+    }
+    if (thr > 0){
+      den = 1 - m - tp - p.pp - adPct;
+      if (den > 1e-9){
+        pc = (fix + thr*(p.pm - tp) - s*(1 - tp - p.pp - m)) / den;
+        cands.push({price: pc, fee: thr * p.pm + (pc + s - thr) * tp + p.fm});
+      }
+    }
+    den = 1 - m - p.pp - adPct;
+    if (den > 1e-9){
+      pb = (fix + p.min - s*(1 - p.pp - m)) / den;
+      cands.push({price: pb, fee: p.min + p.fm});
+    }
+    return choose(p, cands, s);
+  }
   function priceForProfit(p, target, cost, label, fulfill, other, buyerShip, adPct, adFixed){
     var fix = p.fm + p.pf + p.listing + fulfill + cost + label + other + adFixed;
-    var denA = 1 - p.pm - p.pp - adPct, denB = 1 - p.pp - adPct;
-    if (denA > 0){
-      var pa = (target + fix - buyerShip*(1 - p.pm - p.pp)) / denA;
-      if ((pa + buyerShip) * p.pm >= p.min) return pa;
+    var s = buyerShip, thr = p.thr || 0, tp = p.tp || 0, cands = [], den, pa, pb, pc;
+    den = 1 - p.pm - p.pp - adPct;
+    if (den > 1e-9){
+      pa = (target + fix - s*(1 - p.pm - p.pp)) / den;
+      cands.push({price: pa, fee: (pa + s) * p.pm + p.fm});
     }
-    if (denB > 0){
-      var pb = (target + fix + p.min - buyerShip*(1 - p.pp)) / denB;
-      if ((pb + buyerShip) * p.pm < p.min) return pb;
+    if (thr > 0){
+      den = 1 - tp - p.pp - adPct;
+      if (den > 1e-9){
+        pc = (target + fix + thr*(p.pm - tp) - s*(1 - tp - p.pp)) / den;
+        cands.push({price: pc, fee: thr * p.pm + (pc + s - thr) * tp + p.fm});
+      }
     }
-    return null;
+    den = 1 - p.pp - adPct;
+    if (den > 1e-9){
+      pb = (target + fix + p.min - s*(1 - p.pp)) / den;
+      cands.push({price: pb, fee: p.min + p.fm});
+    }
+    return choose(p, cands, s);
   }
   function breakEven(monthly, profit){
     if (!(profit > 0)) return null;
