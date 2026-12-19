@@ -1,5 +1,5 @@
 /* 테리 워크룸 · 5인 미만 급여 계산기 — 오프라인 캐시 서비스워커 */
-var CACHE = "tw-payroll-calc-pwa-v3";
+var CACHE = "tw-payroll-calc-pwa-v4";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {

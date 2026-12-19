@@ -1,5 +1,5 @@
 /* 테리 워크룸 · 배달앱 마진 계산기 — 오프라인 캐시 서비스워커 */
-var CACHE = "tw-delivery-calc-pwa-v2";
+var CACHE = "tw-delivery-calc-pwa-v3";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {
