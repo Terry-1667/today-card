@@ -155,6 +155,88 @@
   @media (max-width:380px){ .calcell .cs{font-size:9px} .calcell .cm{font-size:9.5px} .qbtn{width:40px} .qtyrow .qty{flex-basis:58px;width:58px} }
   @media print{ nav.tabs,.rowbtns,.del,.promo{display:none!important} .panel[hidden]{display:block!important} body{background:#fff} .card{break-inside:avoid} }
 </style>
+<!-- TW-PWA START -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1f5f4a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10141a">
+<meta name="application-name" content="배달 마진">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="배달 마진">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<style id="tw-pwa-style">
+/* ===== TW PWA: 홈 화면 설치 배너 + 그림 안내 모달 ===== */
+.installbar{margin:12px 0 4px;padding:13px 14px 12px;border:1.5px solid var(--accent);border-radius:var(--radius);background:var(--accent-soft);color:var(--ink);display:flex;flex-direction:column;gap:7px}
+.installbar[hidden]{display:none!important}
+.installbar .ib-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--accent)}
+.installbar .ib-title{margin:0;font-size:17.5px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.installbar .ib-sub{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.installbar .ib-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;margin-top:2px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;padding:10px 12px;cursor:pointer}
+.installbar .ib-btn:active{transform:translateY(1px)}
+.installbar .ib-status{margin:0;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
+.installbar .ib-status[hidden]{display:none!important}
+.installbar .ib-status::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.installbar .ib-status[data-state="ready"]{color:var(--good)}
+.installbar .ib-status[data-state="ready"]::before{background:var(--good)}
+.installbar .ib-status[data-state="offline"]{color:var(--good)}
+.installbar .ib-status[data-state="offline"]::before{background:var(--good)}
+.installbar .ib-status[data-state="warn"]{color:var(--warn)}
+.installbar .ib-status[data-state="warn"]::before{background:var(--warn)}
+.privacy .offline-badge{font-weight:700}
+.privacy .offline-badge[hidden]{display:none}
+
+html.im-lock, html.im-lock body{overflow:hidden}
+.install-modal{position:fixed;inset:0;z-index:120;background:rgba(8,12,18,.58);display:flex;align-items:flex-end;justify-content:center}
+.install-modal[hidden]{display:none!important}
+.im-panel{position:relative;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;box-shadow:0 -10px 34px rgba(0,0,0,.3)}
+@media (min-width:600px){ .install-modal{align-items:center;padding:20px} .im-panel{border-radius:20px} }
+.im-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.im-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--accent)}
+.im-close{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--neutral-soft);color:var(--ink);font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+.im-title{margin:2px 0 10px;font-size:19.5px;line-height:1.3;letter-spacing:-.02em}
+.im-inapp{margin:0 0 10px;padding:9px 11px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:700;line-height:1.45}
+.im-inapp[hidden]{display:none!important}
+.im-sheet[hidden]{display:none!important}
+.im-step{border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;margin:0 0 10px;background:var(--bg)}
+.im-step-head{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4;margin:0 0 8px}
+.im-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#e53935;color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.im-num.green{background:#1f9d55}
+.im-tip{margin:2px 0 12px;padding:9px 11px;border-radius:10px;background:var(--neutral-soft);color:var(--ink);font-size:12.5px;line-height:1.5}
+.im-tip b{font-weight:800}
+.im-foot-btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.im-mock{border-radius:12px;overflow:hidden;border:1px solid #dfe3ea;background:#ffffff;color:#1b1f24;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.im-safari-addr{font-size:11px;color:#6b7280;text-align:center;padding:6px 8px;border-bottom:1px solid #eef0f4;letter-spacing:.01em}
+.im-safari-bar{display:flex;align-items:center;justify-content:space-around;padding:7px 12px;font-size:20px;color:#3a4250}
+.im-tb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;border-radius:10px;font-style:normal}
+.im-tb.im-share{color:#0a84ff}
+.im-ring{position:absolute;left:-5px;top:-3px;right:-5px;bottom:-3px;border:3px solid #e53935;border-radius:12px;pointer-events:none}
+.im-ring.round{border-radius:50%;left:-6px;top:-6px;right:-6px;bottom:-6px}
+.im-ring.green{border-color:#1f9d55}
+.im-badge{position:absolute;top:-12px;right:-10px;width:22px;height:22px;border-radius:50%;background:#e53935;color:#fff;font-size:12.5px;font-weight:800;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;line-height:1}
+.im-badge.green{background:#1f9d55}
+.im-mock-sheet{padding:8px 10px 10px}
+.im-grab{width:36px;height:5px;border-radius:3px;background:#d1d5db;margin:0 auto 8px}
+.im-apps{display:flex;gap:8px;justify-content:space-between;margin-bottom:8px}
+.im-app{flex:1;text-align:center;font-size:10.5px;color:#4b5563;line-height:1.25}
+.im-appdot{display:block;width:34px;height:34px;border-radius:9px;background:#e5e7eb;margin:0 auto 3px}
+.im-sheet-list{border-top:1px solid #eef0f4}
+.im-row{position:relative;display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 4px;border-bottom:1px solid #eef0f4}
+.im-rowic{flex:0 0 auto;width:20px;text-align:center;color:#6b7280;font-style:normal}
+.im-sheet-foot{display:flex;justify-content:flex-end;padding-top:9px}
+.im-more{position:relative;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:#f3f4f6}
+.im-row-hl{position:relative;background:#e8f7ee;color:#146c3c;font-weight:800;border-radius:8px;border-bottom-color:transparent;margin:3px -2px 0;padding:9px 6px}
+.im-mock-chrome{padding:8px}
+.im-chrome-bar{display:flex;align-items:center;gap:8px}
+.im-chrome-addr{flex:1;min-width:0;font-size:11px;color:#4b5563;background:#f1f3f5;border-radius:999px;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.im-chrome-menu{position:relative;flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#3a4250;font-style:normal}
+.im-mock-menu{padding:4px 8px 8px}
+.im-desk-list{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6}
+.im-desk-list li{margin:0 0 4px}
+@media print{ .installbar,.install-modal{display:none!important} }
+</style>
+<!-- TW-PWA HEAD END -->
 </head>
 <body>
 <div class="wrap">
@@ -162,9 +244,19 @@
     <p class="brand">테리 워크룸 · 소상공인 계산기</p>
     <h1>배달앱 마진 계산기</h1>
     <p class="lead">메뉴 이름과 판매가만 넣으면 배달 수수료·배달비·원가를 빼고 <b>고정비 빼기 전 예상 마진</b>과 <b>낼 부가세</b>까지 바로 보여줘요.</p>
-    <span class="privacy">설치·로그인 없음 · 인터넷 연결 없이 이 기기에서만 계산</span>
+    <span class="privacy">설치·로그인 없음 · 이 기기에서만 계산<span class="offline-badge" id="offlineBadge" hidden></span></span>
     <p class="license">© 테리워크룸 · 구매자 본인·사업장 내부 사용 전용 · 무단 재배포/재판매 금지</p>
   </header>
+
+<!-- TW-PWA START -->
+<section class="installbar" id="installBar" aria-label="홈 화면에 앱처럼 설치">
+  <p class="ib-kicker">📲 홈 화면 아이콘 · 앱처럼 1번에 열기</p>
+  <p class="ib-title">바탕화면에 두고 앱처럼 쓰세요</p>
+  <p class="ib-sub">한 번 열면 인터넷이 없어도 열려요. 숫자는 이 기기에만 저장돼요.</p>
+  <button type="button" class="ib-btn" id="installBtn">📲 앱처럼 홈 화면에 아이콘 만들기</button>
+  <p class="ib-status" id="ibStatus" hidden><span id="ibStatusText"></span></p>
+</section>
+
 
   <nav class="tabs" aria-label="계산기 메뉴">
     <div class="tabbar" role="tablist">
@@ -406,7 +498,7 @@
     <p class="p-title">매장 운영에 필요한 다른 자료도 함께 도와드려요</p>
     <p class="p-text">네이버·구글·AI 검색 노출 세팅, 매장 배너·PPT 디자인, 엑셀 자동 계산표 — 숫자 계산 말고 다른 고민이 있으면 편하게 문의하세요.</p>
     <a href="https://terry-1667.github.io/today-card/links/" target="_blank" rel="noopener noreferrer">테리워크룸 문의 · 다른 도구 보기 →</a>
-    <p class="p-note">이 링크는 누를 때만 열려요. 계산은 인터넷 연결 없이 이 기기에서만 동작합니다.</p>
+    <p class="p-note">이 링크는 누를 때만 열려요. 계산은 이 기기에서만 동작하고 서버로 보내지 않아요. 한 번 열면 오프라인에서도 열려요.</p>
   </aside>
 
   <footer>
@@ -1321,5 +1413,240 @@ function dmCalcVatByType(type, general, simple) {
 })();
 
 </script>
+
+<div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-label="홈 화면에 아이콘 만들기 안내" hidden>
+  <div class="im-panel">
+
+    <div class="im-sheet" data-sheet="ios" hidden>
+      <div class="im-top"><p class="im-kicker">아이폰 (iPhone) · Safari</p><button type="button" class="im-close" aria-label="안내 닫기">✕</button></div>
+      <h2 class="im-title">홈 화면에 아이콘 만들기 — 3번만 누르세요</h2>
+      <p class="im-inapp" id="imInAppIos" hidden>지금은 앱 안 브라우저예요 → 오른쪽 위 <b>⋯</b>(또는 공유) → <b>「Safari로 열기」</b>를 누른 뒤 아래 순서대로 해 주세요.</p>
+
+      <div class="im-step">
+        <div class="im-step-head"><span class="im-num">1</span><span>화면 <b>아래 가운데 공유(□↑)</b> 버튼을 누르세요</span></div>
+        <div class="im-mock" aria-hidden="true">
+          <div class="im-safari-addr">terry-1667.github.io</div>
+          <div class="im-safari-bar">
+            <span class="im-tb">‹</span><span class="im-tb">›</span>
+            <span class="im-tb im-share"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17.5 11H16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i class="im-ring round"></i><i class="im-badge">1</i></span>
+            <span class="im-tb">▤</span><span class="im-tb">⧉</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="im-step">
+        <div class="im-step-head"><span class="im-num">2</span><span>공유 창이 뜨면 <b>오른쪽 아래 「더 보기 (∨)」</b>를 누르세요</span></div>
+        <div class="im-mock im-mock-sheet" aria-hidden="true">
+          <div class="im-grab"></div>
+          <div class="im-apps">
+            <span class="im-app"><i class="im-appdot"></i>AirDrop</span>
+            <span class="im-app"><i class="im-appdot"></i>메시지</span>
+            <span class="im-app"><i class="im-appdot"></i>메일</span>
+            <span class="im-app"><i class="im-appdot"></i>메모</span>
+          </div>
+          <div class="im-sheet-list">
+            <div class="im-row"><i class="im-rowic">⧉</i>복사</div>
+            <div class="im-row"><i class="im-rowic">＋</i>읽기 목록에 추가</div>
+            <div class="im-row"><i class="im-rowic">🖨</i>인쇄</div>
+          </div>
+          <div class="im-sheet-foot">
+            <span class="im-more">더 보기 <span aria-hidden="true">∨</span><i class="im-ring"></i><i class="im-badge">2</i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="im-step">
+        <div class="im-step-head"><span class="im-num green">3</span><span><b>「홈 화면에 추가」</b>를 누르고 오른쪽 위 <b>「추가」</b>를 누르면 끝!</span></div>
+        <div class="im-mock im-mock-sheet" aria-hidden="true">
+          <div class="im-sheet-list" style="border-top:0">
+            <div class="im-row"><i class="im-rowic">⧉</i>복사</div>
+            <div class="im-row"><i class="im-rowic">▤</i>읽기 목록에 추가</div>
+            <div class="im-row"><i class="im-rowic">★</i>북마크에 추가</div>
+            <div class="im-row"><i class="im-rowic">▣</i>PDF로 저장</div>
+            <div class="im-row im-row-hl"><i class="im-rowic" style="color:#146c3c">⊞</i>홈 화면에 추가<i class="im-ring green"></i><i class="im-badge green">3</i></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="im-tip"><b>숫자를 넣기 전에 먼저 홈 화면에 추가해 주세요.</b> Safari에서 입력한 값과 홈 화면 아이콘의 값은 따로 저장돼요. 홈 화면 아이콘으로 열면 인터넷이 없어도 열려요.</p>
+      <button type="button" class="im-foot-btn im-close">확인했어요 · 닫기</button>
+    </div>
+
+    <div class="im-sheet" data-sheet="android" hidden>
+      <div class="im-top"><p class="im-kicker">갤럭시 · 안드로이드 Chrome</p><button type="button" class="im-close" aria-label="안내 닫기">✕</button></div>
+      <h2 class="im-title">홈 화면에 아이콘 만들기 — 2번만 누르세요</h2>
+      <p class="im-inapp" id="imInAppAndroid" hidden>지금은 앱 안 브라우저예요 → 오른쪽 위 <b>⋮</b> → <b>「Chrome으로 열기」</b>를 누른 뒤 아래 순서대로 해 주세요.</p>
+
+      <div class="im-step">
+        <div class="im-step-head"><span class="im-num">1</span><span>Chrome <b>오른쪽 위 ⋮</b> 메뉴를 누르세요</span></div>
+        <div class="im-mock im-mock-chrome" aria-hidden="true">
+          <div class="im-chrome-bar">
+            <span class="im-chrome-addr">terry-1667.github.io</span>
+            <span class="im-chrome-menu">⋮<i class="im-ring round"></i><i class="im-badge">1</i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="im-step">
+        <div class="im-step-head"><span class="im-num green">2</span><span><b>「홈 화면에 추가」</b>(또는 <b>「앱 설치」</b>)를 누르고 <b>「추가」</b>를 누르면 끝!</span></div>
+        <div class="im-mock im-mock-menu" aria-hidden="true">
+          <div class="im-row"><i class="im-rowic">＋</i>새 탭</div>
+          <div class="im-row"><i class="im-rowic">🕘</i>방문 기록</div>
+          <div class="im-row"><i class="im-rowic">⇪</i>공유</div>
+          <div class="im-row im-row-hl"><i class="im-rowic" style="color:#146c3c">⊞</i>홈 화면에 추가<i class="im-ring green"></i><i class="im-badge green">2</i></div>
+        </div>
+      </div>
+
+      <p class="im-tip"><b>Chrome에서 한 번 누르면 설치 팝업이 바로 뜨는 기기도 있어요.</b> 팝업이 뜨면 「설치」를 누르면 끝! 숫자를 넣기 전에 먼저 홈 화면에 추가해 주세요 — Chrome과 홈 화면 아이콘의 값은 따로 저장돼요.</p>
+      <button type="button" class="im-foot-btn im-close">확인했어요 · 닫기</button>
+    </div>
+
+    <div class="im-sheet" data-sheet="desktop" hidden>
+      <div class="im-top"><p class="im-kicker">PC · 노트북</p><button type="button" class="im-close" aria-label="안내 닫기">✕</button></div>
+      <h2 class="im-title">폰에서 여는 게 가장 쉬워요</h2>
+      <ul class="im-desk-list">
+        <li>이 계산기는 <b>아이폰·갤럭시에서 링크를 열고 홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요. 안내서 PDF의 <b>QR 코드</b>를 휴대폰 카메라로 찍으면 바로 열려요.</li>
+        <li>지금 PC라면 <b>Chrome·Edge 주소창 오른쪽의 설치 아이콘</b>(모니터↓ 또는 ⊕)을 누르고 <b>「설치」</b>를 누르면 앱 창으로 열려요.</li>
+        <li>PC에서는 동봉된 <b>엑셀(.xlsx)</b> 파일로도 똑같이 계산할 수 있어요.</li>
+      </ul>
+      <button type="button" class="im-foot-btn im-close">확인했어요 · 닫기</button>
+    </div>
+
+  </div>
+</div>
+
+<script id="tw-pwa-script">
+/* ===== TW PWA: 홈 화면 설치(원탭·그림 안내) + 서비스워커 오프라인 캐시 ===== */
+(function(){
+  var doc = document;
+  function $(id){ return doc.getElementById(id); }
+  var bar = $("installBar"), btn = $("installBtn"), statusEl = $("ibStatus"), statusTxt = $("ibStatusText");
+  var offlineBadge = $("offlineBadge"), modal = $("installModal");
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var inAppIOS = isIOS && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  var inAppAndroid = isAndroid && (/; wv\)/.test(ua) || /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|EveryTime/i.test(ua));
+  function isStandalone(){
+    try { if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true; } catch(e){}
+    return window.navigator.standalone === true;
+  }
+  var deferredPrompt = null;
+  var installedNow = isStandalone();
+  if (installedNow && bar) bar.hidden = true;
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener("appinstalled", function(){
+    installedNow = true;
+    if (bar) bar.hidden = true;
+  });
+
+  function setStatus(txt, state){
+    if (!statusEl || !statusTxt) return;
+    statusTxt.textContent = txt;
+    statusEl.setAttribute("data-state", state || "");
+    statusEl.hidden = false;
+  }
+  function setOfflineBadge(txt){
+    if (!offlineBadge) return;
+    if (txt) { offlineBadge.textContent = txt; offlineBadge.hidden = false; }
+    else { offlineBadge.hidden = true; }
+  }
+
+  /* ---- 서비스워커: 한 번 열면 오프라인에서도 열리는 저장본 ---- */
+  if ("serviceWorker" in navigator && window.isSecureContext !== false) {
+    setStatus("오프라인 저장 준비 중…", "loading");
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").then(function(){
+        return navigator.serviceWorker.ready;
+      }).then(function(){
+        if (!window.caches) throw new Error("no caches");
+        return caches.match("./index.html").then(function(hit){
+          if (!hit) throw new Error("not cached");
+          if (navigator.onLine === false) {
+            setStatus("지금 오프라인 상태 — 저장된 화면으로 열었어요 ✓", "offline");
+            setOfflineBadge(" · 지금 오프라인으로 열림");
+          } else {
+            setStatus("오프라인 사용 준비 완료 ✓ — 이제 인터넷이 없어도 열려요", "ready");
+            setOfflineBadge(" · 한 번 열면 오프라인도 OK");
+          }
+        });
+      }).catch(function(){
+        setStatus("오프라인 저장을 못 했어요 — 열 때 인터넷 연결이 필요해요", "warn");
+      });
+    });
+    window.addEventListener("offline", function(){
+      setStatus("지금 오프라인 상태 — 저장된 화면으로 열려요 ✓", "offline");
+      setOfflineBadge(" · 지금 오프라인으로 열림");
+    });
+    window.addEventListener("online", function(){
+      setStatus("오프라인 사용 준비 완료 ✓ — 이제 인터넷이 없어도 열려요", "ready");
+      setOfflineBadge(" · 한 번 열면 오프라인도 OK");
+    });
+  } else {
+    setStatus("이 브라우저는 오프라인 저장을 지원하지 않아요 — 열 때 인터넷 연결이 필요해요", "nooffline");
+  }
+
+  /* ---- 그림 안내 모달 ---- */
+  function openModal(kind){
+    if (!modal) return;
+    var sheets = modal.querySelectorAll(".im-sheet");
+    for (var i = 0; i < sheets.length; i++) {
+      sheets[i].hidden = sheets[i].getAttribute("data-sheet") !== kind;
+    }
+    var n1 = $("imInAppIos"), n2 = $("imInAppAndroid");
+    if (n1) n1.hidden = !(kind === "ios" && inAppIOS);
+    if (n2) n2.hidden = !(kind === "android" && inAppAndroid);
+    modal.hidden = false;
+    doc.documentElement.classList.add("im-lock");
+  }
+  function closeModal(){
+    if (!modal) return;
+    modal.hidden = true;
+    doc.documentElement.classList.remove("im-lock");
+  }
+  if (modal) {
+    modal.addEventListener("click", function(e){
+      if (e.target === modal) closeModal();
+      var t = e.target;
+      while (t && t !== modal) {
+        if (t.classList && t.classList.contains("im-close")) { closeModal(); return; }
+        t = t.parentNode;
+      }
+    });
+    doc.addEventListener("keydown", function(e){
+      if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) closeModal();
+    });
+  }
+
+  if (btn) {
+    btn.addEventListener("click", function(){
+      if (deferredPrompt) {
+        var ev = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          ev.prompt();
+          if (ev.userChoice && ev.userChoice.then) {
+            ev.userChoice.then(function(choice){
+              if (choice && choice.outcome === "accepted") { installedNow = true; if (bar) bar.hidden = true; }
+            }).catch(function(){});
+          }
+          return;
+        } catch (err) {
+          /* 설치 팝업을 못 띄우면 그림 안내로 대체 */
+        }
+      }
+      if (isIOS) openModal("ios");
+      else if (isAndroid) openModal("android");
+      else openModal("desktop");
+    });
+  }
+})();
+</script>
+<!-- TW-PWA END -->
+
 </body>
 </html>
