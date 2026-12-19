@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Seller Profit &amp; Margin Calculator — Shopify, Etsy &amp; Amazon FBA Fees (Free)</title>
+<meta name="description" content="Free seller profit calculator. See profit per order and margin after Shopify, Etsy, Amazon FBA, eBay, Walmart, TikTok Shop, Stripe and PayPal fees, the price for your target margin, and break-even units. No signup, no email.">
+<link rel="canonical" href="https://terry-1667.github.io/today-card/global/margin-calc/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0E6B56">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1613">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://terry-1667.github.io/today-card/global/margin-calc/">
+<meta property="og:title" content="Seller Profit &amp; Margin Calculator — Shopify, Etsy &amp; Amazon FBA (Free)">
+<meta property="og:description" content="What do you really keep after platform fees? Profit per order, target-margin price and break-even units — free, no signup, no email.">
+<meta property="og:site_name" content="Terry Workroom">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#F2F5F1; --card:#FFFFFF; --card2:#F7FAF8; --ink:#16302A; --muted:#5C6B65; --line:#D8E3DD;
+    --accent:#0E6B56; --accent-ink:#FFFFFF; --accent-soft:#E0F2EC; --accent-line:#A9D6C6; --accent-deep:#0A4F41;
+    --gold-soft:#FFF4D6; --gold-line:#D9A441; --gold-ink:#6B4A00;
+    --danger:#B42318; --danger-soft:#FDECEA; --good:#0E6B56;
+    --shadow:0 1px 2px rgba(18,59,52,.06), 0 8px 22px rgba(18,59,52,.05);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E1412; --card:#16211D; --card2:#1B2823; --ink:#EAF1EE; --muted:#9DB0A8; --line:#2A3B34;
+      --accent:#4FC3A1; --accent-ink:#07231C; --accent-soft:#16332A; --accent-line:#2E5C4D; --accent-deep:#8FE0C6;
+      --gold-soft:#33290F; --gold-line:#8A6A24; --gold-ink:#F3D48A;
+      --danger:#FF9B8A; --danger-soft:#3A1D16; --good:#6FD3B4;
+      --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.5;padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header.top{padding:24px 0 6px}
+  .brand{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+  h1{margin:0 0 8px;font-size:clamp(26px,7.2vw,34px);line-height:1.15;letter-spacing:-.022em}
+  .lead{margin:0;font-size:14.5px;color:var(--muted)}
+  .lead b{color:var(--ink);font-weight:700}
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-deep);font-size:12.5px;font-weight:700}
+  main{padding-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .card h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16.5px;letter-spacing:-.01em}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:800;flex:0 0 auto}
+  .hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .hint b{color:var(--ink)}
+  .small{font-size:12px;color:var(--muted)}
+  /* channel chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{flex:0 0 auto;min-height:44px;padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.2}
+  .chips button:hover{border-color:var(--accent-line)}
+  .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .feeline{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line);
+    font-size:12.5px;color:var(--ink);line-height:1.5}
+  .feeline b{color:var(--accent-deep)}
+  /* inputs */
+  .field{margin-top:12px}
+  .field:first-of-type{margin-top:0}
+  .field label,.field .lbl{display:block;margin:0 0 5px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+  .inwrap{display:flex;align-items:center;gap:4px;background:var(--card2);border:1.5px solid var(--line);border-radius:13px;padding:0 12px;min-height:52px}
+  .inwrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .inwrap .cur{font-size:17px;font-weight:700;color:var(--muted);flex:0 0 auto}
+  .inwrap .suf{font-size:15px;font-weight:700;color:var(--muted);flex:0 0 auto}
+  .inwrap input{flex:1 1 auto;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+    font:inherit;font-size:19px;font-weight:700;text-align:right;padding:12px 0;outline:none;font-variant-numeric:tabular-nums;
+    -moz-appearance:textfield}
+  .inwrap input::-webkit-outer-spin-button,.inwrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .big-in .inwrap{min-height:64px;border-width:2px}
+  .big-in .inwrap input{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .big-in .inwrap .cur{font-size:22px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid2 .field{margin-top:0}
+  .span2{grid-column:1 / -1}
+  @media (max-width:340px){ .grid2{grid-template-columns:1fr} }
+  details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:4px}
+  details.more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:10px 0;min-height:44px;
+    font-size:13.5px;font-weight:800;color:var(--accent-deep)}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:700;line-height:1}
+  details.more[open] summary::after{content:"–"}
+  /* result hero */
+  .result{background:linear-gradient(160deg,#123B34 0%,#0A2A23 100%);color:#FFFFFF;border:0}
+  @media (prefers-color-scheme: dark){ .result{background:linear-gradient(160deg,#173E35 0%,#0E241E 100%)} }
+  .res-kicker{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#9FD9C6}
+  .res-big{margin:2px 0 0;font-size:clamp(42px,12vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#FFFFFF}
+  .res-big.neg{color:#FFB4A2}
+  .res-big.empty{opacity:.45}
+  .res-sub{margin:8px 0 0;font-size:13.5px;color:#C9E3DA}
+  .res-sub b{color:#FFFFFF}
+  .margpill{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(111,211,180,.18);color:#A9EBD7;font-weight:800;font-size:12.5px;margin-right:6px}
+  .margpill.bad{background:rgba(255,154,128,.18);color:#FFB9AA}
+  .bd{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:4px 12px}
+  .bd .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+  .bd .row:last-child{border-bottom:0}
+  .bd .row .k{color:#BFD9CF}
+  .bd .row .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#FFFFFF}
+  .bd .row.total .k{color:#FFFFFF;font-weight:800}
+  .bd .row.total .v{font-weight:800}
+  .bd .row.sub .k{padding-left:10px}
+  /* target & breakeven */
+  .outbox{margin-top:12px;padding:13px 14px;border-radius:14px;background:var(--gold-soft);border:1.5px solid var(--gold-line)}
+  .outbox .k{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gold-ink);margin:0}
+  .outbox .big{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .outbox .sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .outbox .sub b{color:var(--ink)}
+  .chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chiprow button{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .chiprow button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+  .inline2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  @media (max-width:380px){ .inline2{grid-template-columns:1fr} }
+  /* cta */
+  .cta{border:1.5px solid var(--accent);background:var(--accent-soft)}
+  .cta h2{margin-bottom:6px}
+  .cta p{margin:0 0 10px;font-size:13.5px;color:var(--ink)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;
+    background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+    box-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .btn:active{transform:translateY(1px)}
+  .btn small{font-weight:700;opacity:.85}
+  .cta ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px;color:var(--ink)}
+  .cta li{padding:3px 0 3px 20px;position:relative}
+  .cta li::before{content:"✓";position:absolute;left:2px;top:3px;font-weight:800;color:var(--accent-deep)}
+  /* faq */
+  details.faq{border-top:1px solid var(--line);padding:2px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{cursor:pointer;list-style:none;padding:12px 0;min-height:44px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:flex-start}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";margin-left:auto;font-weight:700;font-size:18px;line-height:1;color:var(--accent)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq .a{padding:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  details.faq .a b{color:var(--ink)}
+  footer{padding:6px 0 10px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  footer a{color:var(--accent-deep)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="brand">TERRY WORKROOM · FREE TOOL</p>
+  <h1>Seller Profit &amp; Margin Calculator</h1>
+  <p class="lead">What do you really keep after <b>Shopify, Etsy, Amazon FBA</b> and payment fees? Type your price — see <b>profit per order</b>, the price for your <b>target margin</b>, and <b>break-even</b> units.</p>
+  <span class="pill">No signup · no email · works on your phone</span>
+</header>
+
+<main>
+  <!-- 1 · channel -->
+  <section class="card" aria-labelledby="h-channel">
+    <h2 id="h-channel"><span class="step">1</span> Pick your sales channel</h2>
+    <div class="chips" id="chips" role="group" aria-label="Sales channel"></div>
+    <p class="feeline" id="feeLine" aria-live="polite"></p>
+  </section>
+
+  <!-- 2 · inputs -->
+  <section class="card" aria-labelledby="h-numbers">
+    <h2 id="h-numbers"><span class="step">2</span> Type your numbers</h2>
+    <div class="field big-in">
+      <label for="price">Sale price — what the buyer pays for the item</label>
+      <div class="inwrap"><span class="cur">$</span><input id="price" type="number" inputmode="decimal" step="0.01" min="0" value="29" aria-describedby="priceNote"></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field">
+        <label for="cost">Product cost per unit</label>
+        <div class="inwrap"><span class="cur">$</span><input id="cost" type="number" inputmode="decimal" step="0.01" min="0" value="6.70"></div>
+      </div>
+      <div class="field">
+        <label for="ship">Shipping you pay (per order)</label>
+        <div class="inwrap"><span class="cur">$</span><input id="ship" type="number" inputmode="decimal" step="0.01" min="0" value="4.50"></div>
+      </div>
+      <div class="field span2">
+        <label for="ad">Ad cost per order</label>
+        <div class="inwrap"><span class="cur">$</span><input id="ad" type="number" inputmode="decimal" step="0.01" min="0" value="2.90" aria-describedby="adNote"></div>
+      </div>
+    </div>
+    <p class="hint" id="adNote">Tip: 10% of a $29 price = $2.90 a sale. Leave it at 0 if you don’t run ads.</p>
+
+    <details class="more" id="more">
+      <summary>More options — buyer-paid shipping, fulfillment, other costs</summary>
+      <div class="grid2">
+        <div class="field">
+          <label for="buyerShip">Shipping the buyer pays you</label>
+          <div class="inwrap"><span class="cur">$</span><input id="buyerShip" type="number" inputmode="decimal" step="0.01" min="0" value="0"></div>
+        </div>
+        <div class="field">
+          <label for="fulfill">Fulfillment fee (FBA / WFS / 3PL)</label>
+          <div class="inwrap"><span class="cur">$</span><input id="fulfill" type="number" inputmode="decimal" step="0.01" min="0" value="0"></div>
+        </div>
+        <div class="field span2">
+          <label for="other">Other cost per order (returns, packaging, bank fees)</label>
+          <div class="inwrap"><span class="cur">$</span><input id="other" type="number" inputmode="decimal" step="0.01" min="0" value="0.50"></div>
+        </div>
+      </div>
+      <p class="hint">Amazon FBA: the fulfillment fee is separate from the referral fee. Copy your exact fee from Seller Central → Fee Preview and type it above.</p>
+    </details>
+  </section>
+
+  <!-- result -->
+  <section class="card result" aria-labelledby="h-profit">
+    <p class="res-kicker" id="h-profit">PROFIT PER ORDER</p>
+    <p class="res-big" id="profit" aria-live="polite">—</p>
+    <p class="res-sub" id="marginLine"><span class="margpill" id="marginPill">—</span><span id="marginNote">Enter a sale price to see your profit.</span></p>
+    <div class="bd" id="breakdown" aria-label="Breakdown"></div>
+  </section>
+
+  <!-- 3 · target margin -->
+  <section class="card" aria-labelledby="h-target">
+    <h2 id="h-target"><span class="step">3</span> Price for a target margin</h2>
+    <div class="inline2">
+      <div class="field">
+        <label for="target">Target net margin</label>
+        <div class="inwrap"><input id="target" type="number" inputmode="decimal" step="1" min="0" max="95" value="30" style="text-align:left"><span class="suf">%</span></div>
+      </div>
+      <div class="chiprow" id="targetChips" role="group" aria-label="Target margin presets" style="margin-top:0">
+        <button type="button" data-m="15">15%</button><button type="button" data-m="20">20%</button><button type="button" data-m="25">25%</button><button type="button" data-m="30" aria-pressed="true">30%</button><button type="button" data-m="40">40%</button>
+      </div>
+    </div>
+    <div class="outbox">
+      <p class="k">SET YOUR PRICE AT</p>
+      <p class="big" id="targetPrice">—</p>
+      <p class="sub" id="targetNote">Includes the same fees, shipping, product cost and ads above, rounded up to the nearest .99.</p>
+    </div>
+  </section>
+
+  <!-- 4 · break-even -->
+  <section class="card" aria-labelledby="h-be">
+    <h2 id="h-be"><span class="step">4</span> Break-even &amp; monthly profit</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="monthly">Monthly fixed costs (plan, apps, software)</label>
+        <div class="inwrap"><span class="cur">$</span><input id="monthly" type="number" inputmode="decimal" step="0.01" min="0" value="39" aria-describedby="monthlyNote"></div>
+      </div>
+      <div class="field">
+        <label for="orders">Orders per month you expect</label>
+        <div class="inwrap"><input id="orders" type="number" inputmode="numeric" step="1" min="0" value="100" style="text-align:left"><span class="suf">orders</span></div>
+      </div>
+    </div>
+    <p class="hint" id="monthlyNote">Filled from the channel you picked (e.g. Shopify plan $39/mo) — edit it to match your own bills.</p>
+    <div class="outbox" style="background:var(--accent-soft);border-color:var(--accent-line)">
+      <p class="k" style="color:var(--accent-deep)">BREAK-EVEN</p>
+      <p class="big" id="beUnits">—</p>
+      <p class="sub" id="beNote"></p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta" id="full-version" aria-labelledby="h-cta">
+    <h2 id="h-cta">Want the full spreadsheet version?</h2>
+    <p><b>Multi-Channel Seller Profit &amp; Pricing Calculator</b> — a macro-free Excel workbook (.xlsx, Excel-compatible) + 2-page Quick Start PDF + Google Sheets import guide. No separate Google Sheets file.</p>
+    <ul>
+      <li>11 editable US fee presets to choose from — Shopify, Shopify + Stripe, Etsy, Amazon FBA &amp; FBM, eBay, Walmart, TikTok Shop, Stripe (WooCommerce), PayPal Checkout, Custom</li>
+      <li>Cost &amp; BOM builder → landed cost per unit</li>
+      <li>Compare 6 channels side by side (same product, different fees): fees, profit per order, margin, rank</li>
+      <li>Target-margin price table, break-even table, price × ad-rate scenarios</li>
+      <li>DEMO (worked example) + CLEAN (blank) files · No macros · Standard functions only</li>
+    </ul>
+    <a class="btn" id="gumroadLink" href="https://seofixlab.gumroad.com/l/multi-channel-seller-calculator" rel="noopener">Get it on Gumroad — $14.90 <small>one-time</small></a>
+    <p class="hint" style="margin-top:10px">One-time purchase, instant download. Files open in Microsoft Excel 2016+ (desktop) and LibreOffice Calc; Google Sheets import steps are included (not tested in a live Google account). Questions? Reply to your Gumroad receipt email.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">Seller fee questions, answered</h2>
+    <details class="faq"><summary>How do I calculate profit after Etsy fees?</summary>
+      <div class="a">On a $29.00 order Etsy charges a 6.5% transaction fee ($1.89), 3% + $0.25 payment processing ($1.12) and a $0.20 listing renewal — about <b>$3.21 in Etsy fees</b>. With a $6.70 product cost, $4.50 shipping and $2.90 ads, you keep about <b>$11.70</b>, a 40.3% net margin. Offsite Ads (15%) are extra and are not included in that number.</div></details>
+    <details class="faq"><summary>What price gives me a 30% margin?</summary>
+      <div class="a">Price = (fixed costs per order + ad cost per order + the profit you want) ÷ (1 − platform fee % − payment fee % − target margin). For the Etsy example ($6.70 product cost, $4.50 shipping, $2.90 ads per order), the calculator returns <b>$24.88 → round up to $24.99</b>, which gives a 30.3% net margin. In the spreadsheet you can also enter ads as a % of price.</div></details>
+    <details class="faq"><summary>How many units do I need to break even?</summary>
+      <div class="a">Monthly fixed costs ÷ profit per order, rounded up. Example: <b>$139 of monthly costs ÷ $13.26 profit per order on Shopify = 11 orders a month</b>. Every sale after that adds the full profit per order.</div></details>
+    <details class="faq"><summary>Does the Amazon FBA referral fee include fulfillment?</summary>
+      <div class="a">No. Most categories pay a <b>15% referral fee</b> ($0.30 minimum per item), and Amazon charges a separate <b>FBA fulfillment fee</b> that depends on size, weight, price band and season. Copy your exact fee from Seller Central → Fee Preview and type it into the Fulfillment fee field.</div></details>
+    <details class="faq"><summary>Are these fee rates up to date?</summary>
+      <div class="a">They are US reference rates checked on <b>20 December 2026</b> on each platform’s official fee page. Platforms change fees often and rates vary by category, plan and country. In the spreadsheet every rate is an editable cell — confirm on the official page before you rely on a number.</div></details>
+    <details class="faq"><summary>Is this calculator free? Do I need to give my email?</summary>
+      <div class="a">Yes, it is free and there is no signup and no email field. Everything is calculated in your browser — nothing you type leaves your device.</div></details>
+  </section>
+
+  <footer>
+    <p><b>Estimates only.</b> US reference rates checked 20 December 2026 (sources: shopify.com/pricing, help.etsy.com, sell.amazon.com/pricing, ebay.com seller fees, marketplace.walmart.com/pricing, seller-us.tiktok.com, stripe.com/pricing, paypal.com/us/business/fees). Fees change and vary by category, plan and country. Sales tax, income tax, refunds and chargebacks are not modelled. This is not tax, legal or accounting advice, and no profit or income is guaranteed.</p>
+    <p>By <a href="../../links/">Terry Workroom</a> · <a href="https://seofixlab.gumroad.com/l/multi-channel-seller-calculator" rel="noopener">Full Excel version on Gumroad</a></p>
+  </footer>
+</main>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Seller Profit & Margin Calculator",
+      "url": "https://terry-1667.github.io/today-card/global/margin-calc/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free calculator for online sellers: profit per order and net margin after Shopify, Etsy, Amazon FBA, eBay, Walmart, TikTok Shop, Stripe and PayPal fees, target-margin price and break-even units.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "Terry Workroom", "url": "https://terry-1667.github.io/today-card/links/"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I calculate profit after Etsy fees?", "acceptedAnswer": {"@type": "Answer", "text": "On a $29.00 order Etsy charges a 6.5% transaction fee ($1.89), 3% + $0.25 payment processing ($1.12) and a $0.20 listing renewal — about $3.21 in Etsy fees. With a $6.70 product cost, $4.50 shipping and $2.90 ads, you keep about $11.70, a 40.3% net margin. Offsite Ads (15%) are extra and are not included."}},
+        {"@type": "Question", "name": "What price gives me a 30% margin?", "acceptedAnswer": {"@type": "Answer", "text": "Price = (fixed costs per order + ad cost per order + the profit you want) ÷ (1 − platform fee % − payment fee % − target margin). For the Etsy example ($6.70 product cost, $4.50 shipping, $2.90 ads per order), the calculator returns $24.88, rounded up to $24.99, which gives a 30.3% net margin."}},
+        {"@type": "Question", "name": "How many units do I need to break even?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly fixed costs ÷ profit per order, rounded up. Example: $139 of monthly costs ÷ $13.26 profit per order on Shopify = 11 orders a month."}},
+        {"@type": "Question", "name": "Does the Amazon FBA referral fee include fulfillment?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most categories pay a 15% referral fee ($0.30 minimum per item), and Amazon charges a separate FBA fulfillment fee that depends on size, weight, price band and season. Get your exact fee from Seller Central Fee Preview."}},
+        {"@type": "Question", "name": "Are these fee rates up to date?", "acceptedAnswer": {"@type": "Answer", "text": "They are US reference rates checked on 20 December 2026 on each platform's official fee page. Platforms change fees often and rates vary by category, plan and country; every rate in the spreadsheet is editable — confirm on the official page before relying on a number."}},
+        {"@type": "Question", "name": "Is this calculator free? Do I need to give my email?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no signup and no email field. Everything is calculated in your browser; nothing you type leaves your device."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var PRESETS = [{"name": "Shopify (Shopify Payments Basic)", "web": "Shopify", "feeShort": "2.9% + $0.30 · plan $39/mo", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 39.0, "hint": "Shopify Payments, Basic plan billed monthly. Using another gateway? Pick Shopify + Stripe.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "Shopify + Stripe (third-party gateway)", "web": "Shopify + Stripe", "feeShort": "4.9% + $0.30 · plan $39/mo", "pm": 0.02, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 39.0, "hint": "Shopify Basic adds 2% for a third-party gateway; Stripe charges 2.9% + $0.30.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "Etsy (US)", "web": "Etsy", "feeShort": "6.5% + 3% + $0.25 · $0.20 listing", "pm": 0.065, "fm": 0.0, "min": 0.0, "pp": 0.03, "pf": 0.25, "listing": 0.2, "monthly": 0.0, "hint": "US rates. Offsite Ads (15%) are not included — add them as ad cost.", "base": "Item price + shipping + gift wrap (sales tax not modelled)"}, {"name": "Amazon FBA (Professional)", "web": "Amazon FBA", "feeShort": "15% referral · FBA fee extra · $39.99/mo", "pm": 0.15, "fm": 0.0, "min": 0.3, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 39.99, "hint": "Add your FBA fulfillment fee in More options — it is separate from the referral fee.", "base": "Item price + shipping + gift wrap"}, {"name": "Amazon FBM (self-fulfilled)", "web": "Amazon FBM", "feeShort": "15% referral · you ship · $39.99/mo", "pm": 0.15, "fm": 0.0, "min": 0.3, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 39.99, "hint": "Referral fee only. You ship the order — add your postage as shipping cost.", "base": "Item price + shipping + gift wrap"}, {"name": "eBay (most categories, no Store)", "web": "eBay", "feeShort": "13.6% + $0.40 per order", "pm": 0.136, "fm": 0.4, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "Most categories. Orders of $10 or less pay $0.30 per order (this uses $0.40).", "base": "Item price + shipping + tax (tax not modelled)"}, {"name": "Walmart Marketplace", "web": "Walmart", "feeShort": "15% referral · no monthly fee", "pm": 0.15, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "Most categories are 15% (some 6%–15%). WFS fulfillment is not included.", "base": "Item price + shipping + handling"}, {"name": "TikTok Shop (US)", "web": "TikTok Shop", "feeShort": "6% referral · no payment fee", "pm": 0.06, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "No separate payment fee. Affiliate commissions and shipping are not included.", "base": "Customer pays (incl. shipping) + platform discount − tax"}, {"name": "WooCommerce + Stripe", "web": "Stripe (WooCommerce)", "feeShort": "2.9% + $0.30 per order (Stripe US card)", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.029, "pf": 0.3, "listing": 0.0, "monthly": 0.0, "hint": "Stripe US domestic card rate. Hosting and plugins are not included.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "PayPal Checkout (US)", "web": "PayPal Checkout", "feeShort": "3.49% + $0.49", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.0349, "pf": 0.49, "listing": 0.0, "monthly": 0.0, "hint": "PayPal Checkout, US domestic. Card payments via PayPal can cost 2.99% + $0.49.", "base": "What the buyer pays (item + any shipping you charge)"}, {"name": "Custom / Other", "web": "Custom", "feeShort": "enter your own rates", "pm": 0.0, "fm": 0.0, "min": 0.0, "pp": 0.0, "pf": 0.0, "listing": 0.0, "monthly": 0.0, "hint": "Custom uses 0% fees on this page. Type your own rates in the spreadsheet (02_Fee_Presets).", "base": "What the buyer pays (item + any shipping you charge)"}];
+  window.__presets = PRESETS;
+
+  function money(x){
+    if (x === null || x === undefined || !isFinite(x)) return "—";
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "−$" : "$") + s;
+  }
+  function pct1(x){ return (x*100).toFixed(1) + "%"; }
+  function neg(x){ return (x > 0 ? "−" : "") + money(Math.abs(x)); }
+  function trimPct(x){ return (x*100).toFixed(2).replace(/\.?0+$/, "") + "%"; }
+  function round2(x){ return Math.round((x + (x >= 0 ? 1 : -1) * 1e-9) * 100) / 100; }
+
+  // ---- pure model (mirrors the .xlsx workbook + Python oracle) ----
+  function forward(p, price, cost, label, fulfill, other, buyerShip, adPct, adFixed){
+    var base = price + buyerShip;
+    var mkt = Math.max(base * p.pm, p.min) + p.fm;
+    var pay = base * p.pp + p.pf;
+    var ads = price * adPct + adFixed;
+    var costs = cost + label + fulfill + other + mkt + pay + p.listing + ads;
+    var profit = base - costs;
+    return {base:base, mkt:mkt, pay:pay, listing:p.listing, ads:ads, costs:costs, profit:profit,
+            margin: base > 0 ? profit/base : null, profitBeforeAds: profit + ads, feeTotal: mkt + pay + p.listing};
+  }
+  function round99(x){
+    if (x === null || !isFinite(x)) return null;
+    var k = Math.ceil(x + 0.01 - 1e-9);
+    return Math.round((k - 0.01) * 100) / 100;
+  }
+  function priceForMargin(p, m, cost, label, fulfill, other, buyerShip, adPct, adFixed){
+    var fix = p.fm + p.pf + p.listing + fulfill + cost + label + other + adFixed;
+    var denA = 1 - m - p.pm - p.pp - adPct, denB = 1 - m - p.pp - adPct;
+    if (denA > 0){
+      var pa = (fix - buyerShip*(1 - p.pm - p.pp - m)) / denA;
+      if ((pa + buyerShip) * p.pm >= p.min) return pa;
+    }
+    if (denB > 0){
+      var pb = (fix + p.min - buyerShip*(1 - p.pp - m)) / denB;
+      if ((pb + buyerShip) * p.pm < p.min) return pb;
+    }
+    return null;
+  }
+  function priceForProfit(p, target, cost, label, fulfill, other, buyerShip, adPct, adFixed){
+    var fix = p.fm + p.pf + p.listing + fulfill + cost + label + other + adFixed;
+    var denA = 1 - p.pm - p.pp - adPct, denB = 1 - p.pp - adPct;
+    if (denA > 0){
+      var pa = (target + fix - buyerShip*(1 - p.pm - p.pp)) / denA;
+      if ((pa + buyerShip) * p.pm >= p.min) return pa;
+    }
+    if (denB > 0){
+      var pb = (target + fix + p.min - buyerShip*(1 - p.pp)) / denB;
+      if ((pb + buyerShip) * p.pm < p.min) return pb;
+    }
+    return null;
+  }
+  function breakEven(monthly, profit){
+    if (!(profit > 0)) return null;
+    return Math.max(0, Math.ceil(Math.round(monthly / profit * 1e9) / 1e9 - 1e-9));
+  }
+  window.MarginCalc = {PRESETS: PRESETS, forward: forward, round99: round99, priceForMargin: priceForMargin,
+                       priceForProfit: priceForProfit, breakEven: breakEven};
+
+  // ---- DOM ----
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {idx: 0};
+  var chipsEl = $("chips");
+  var targetChips = $("targetChips");
+
+  PRESETS.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.web;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function(){ selectPreset(i); });
+    chipsEl.appendChild(b);
+  });
+
+  function selectPreset(i){
+    state.idx = i;
+    Array.prototype.forEach.call(chipsEl.children, function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    var p = PRESETS[i];
+    $("monthly").value = p.monthly ? String(p.monthly) : "0";
+    update();
+  }
+
+  function numVal(id){
+    var raw = $(id).value;
+    if (raw === "" || raw === null) return NaN;
+    var n = Number(raw);
+    return isFinite(n) ? n : NaN;
+  }
+  function val(id){ var n = numVal(id); return isNaN(n) ? 0 : Math.max(0, n); }
+
+  function row(k, v, cls){
+    return '<div class="row ' + (cls||"") + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  function update(){
+    var p = PRESETS[state.idx];
+    // fee line
+    var fl = "<b>" + p.name + "</b> — " + p.feeShort + ". " + p.hint;
+    $("feeLine").innerHTML = fl;
+
+    var price = numVal("price");
+    var hasPrice = !isNaN(price) && price >= 0;
+    var cost = val("cost"), label = val("ship"), ad = val("ad");
+    var buyerShip = val("buyerShip"), fulfill = val("fulfill"), other = val("other");
+    var r = hasPrice ? forward(p, price, cost, label, fulfill, other, buyerShip, 0, ad) : null;
+
+    // hero
+    var bigEl = $("profit"), pillEl = $("marginPill"), noteEl = $("marginNote");
+    if (!r){
+      bigEl.textContent = "—"; bigEl.className = "res-big empty";
+      pillEl.textContent = "—"; pillEl.className = "margpill";
+      noteEl.textContent = "Enter a sale price to see your profit.";
+      $("breakdown").innerHTML = row("What the buyer pays (item + shipping)", money(buyerShip));
+    } else {
+      bigEl.textContent = money(r.profit);
+      bigEl.className = "res-big" + (r.profit < 0 ? " neg" : "");
+      pillEl.textContent = r.margin === null ? "—" : pct1(r.margin) + " net margin";
+      pillEl.className = "margpill" + (r.profit < 0 ? " bad" : "");
+      noteEl.textContent = r.profit < 0 ? "You lose money on every order at this price — raise the price or cut costs."
+        : ("You keep " + (r.margin*100).toFixed(1) + "¢ of every dollar the buyer pays.");
+      $("breakdown").innerHTML =
+        row("What the buyer pays (item + shipping)", money(r.base)) +
+        row("Platform fee" + (p.pm ? " (" + trimPct(p.pm) + ")" : ""), neg(r.mkt), "sub") +
+        row("Payment fee" + (p.pp ? " (" + trimPct(p.pp) + ")" : ""), neg(r.pay), "sub") +
+        (r.listing ? row("Listing / renewal fee", neg(r.listing), "sub") : "") +
+        (r.ads ? row("Ad spend", neg(r.ads), "sub") : "") +
+        (label ? row("Shipping label you pay", neg(label), "sub") : "") +
+        (fulfill ? row("Fulfillment fee", neg(fulfill), "sub") : "") +
+        row("Product cost", neg(cost), "sub") +
+        (other ? row("Other cost", neg(other), "sub") : "") +
+        row("Total costs", neg(r.costs), "total");
+    }
+
+    // target margin
+    var tm = numVal("target");
+    var tmP = $("targetPrice"), tmN = $("targetNote");
+    if (isNaN(tm) || tm < 0 || tm >= 100){
+      tmP.textContent = "—"; tmN.textContent = "Type a target margin between 0% and 99%.";
+    } else {
+      var m = tm / 100;
+      var raw = priceForMargin(p, m, cost, label, fulfill, other, buyerShip, 0, ad);
+      if (raw === null){
+        tmP.textContent = "Not possible";
+        tmN.textContent = "A " + tm + "% margin is too high for these fees and ad cost. Lower the target, or cut fees and ads.";
+      } else {
+        var sug = round99(raw);
+        var e = forward(p, sug, cost, label, fulfill, other, buyerShip, 0, ad);
+        tmP.textContent = money(sug);
+        tmN.innerHTML = "Profit <b>" + money(e.profit) + "</b> per order · <b>" + pct1(e.margin) + "</b> net margin · raw " + money(raw) + " rounded up to .99";
+      }
+    }
+
+    // break-even
+    var monthly = val("monthly"), orders = val("orders");
+    var bu = $("beUnits"), bn = $("beNote");
+    if (!r || r.profit <= 0){
+      bu.textContent = "Not reached";
+      bn.textContent = "Your profit per order is $0 or less at this price — selling more loses more. Raise the price or cut costs first.";
+    } else {
+      var units = breakEven(monthly, r.profit);
+      bu.textContent = units + (units === 1 ? " order / month" : " orders / month");
+      var moProfit = orders * r.profit - monthly;
+      bn.innerHTML = "That’s " + money(units * price) + " in sales to cover " + money(monthly) + " of fixed costs. At <b>" + Math.round(orders) + " orders a month</b> you’d make <b>" + money(moProfit) + "</b> profit.";
+    }
+  }
+
+  ["price","cost","ship","ad","buyerShip","fulfill","other","target","monthly","orders"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id === "target"){
+        var tv = $(id).value;
+        Array.prototype.forEach.call(targetChips.children, function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-m") === tv ? "true" : "false"); });
+      }
+      update();
+    });
+  });
+  Array.prototype.forEach.call(targetChips.children, function(b){
+    b.addEventListener("click", function(){
+      $("target").value = b.getAttribute("data-m");
+      Array.prototype.forEach.call(targetChips.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      update();
+    });
+  });
+
+  selectPreset(0);
+})();
+</script>
+</body>
+</html>

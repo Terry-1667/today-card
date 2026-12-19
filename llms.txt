@@ -20,3 +20,4 @@ Base URL: https://terry-1667.github.io/today-card/
 
 - [테리워크룸 링크 허브](https://terry-1667.github.io/today-card/links/): 3가지 링크와 0원 무료 배포 중인 모바일 웹 계산기 바로 열기, 유료 맞춤 제작·SEO/GEO·홍보물 문의.
 - [검색·AI 노출 세팅·계산기·엑셀·PPT·홍보물 디자인 문의](https://terry-1667.github.io/today-card/work/): 3가지 상세 안내·진행 순서·자주 묻는 질문·문의처.
+- [Seller Profit & Margin Calculator (free, English)](https://terry-1667.github.io/today-card/global/margin-calc/): Shopify·Etsy·Amazon FBA·eBay·Walmart·TikTok Shop·Stripe·PayPal 수수료를 반영한 주문당 순이익·목표 마진 가격·손익분기 계산기. 이메일 입력 없음. 전체 Excel(.xlsx) 버전은 Gumroad에서 $14.90.
