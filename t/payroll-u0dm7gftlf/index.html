@@ -792,7 +792,8 @@ function prCalcSeverance(s) {
       var inp = document.createElement("input");
       inp.autocomplete = "off";
       if (type === "date") { inp.type = "date"; }
-      else { inp.type = "text"; inp.setAttribute("inputmode", type === "dec" ? "decimal" : "numeric"); }
+      else if (type === "int" || type === "dec") { inp.type = "text"; inp.setAttribute("inputmode", type === "dec" ? "decimal" : "numeric"); }
+      else { inp.type = "text"; }
       if (type === "int") { inp.className = "num"; }
       if (type === "dec") { inp.className = "dec"; }
       inp.value = e[key] === undefined || e[key] === null ? "" : e[key];
