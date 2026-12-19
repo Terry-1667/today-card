@@ -90,9 +90,8 @@
     </a>
   </div>
 
-  <div class="note">
-    💬 인스타그램 릴스 <b>댓글에 [사주] · [타로] · [링크] · [운세]</b> 중 하나를 남겨주시면, 클릭해서 바로 열 수 있는 링크를 DM으로 보내드려요.<br>
-    스레드에서는 프로필 링크인 이 페이지에서 바로 열면 돼요.
+  <div class="note" id="note">
+    💬 인스타그램 릴스 <b>댓글에 [사주] · [타로] · [링크] · [운세]</b> 중 하나를 남겨주시면, 클릭해서 바로 열 수 있는 링크를 DM으로 보내드려요.
   </div>
 
   <footer>
@@ -113,6 +112,8 @@
   if (src === 'threads') {
     var lead = document.getElementById('lead');
     if (lead) lead.textContent = '스레드에서 오셨어요. 둘 다 가입 없이 무료예요 — 궁금한 걸 눌러서 바로 확인해 보세요 👇';
+    var note = document.getElementById('note');
+    if (note) note.innerHTML = '🃏 무료 체험은 아래 버튼에서 바로 확인할 수 있어요. 결과는 재미와 자기성찰을 위한 참고용이에요.';
   }
 })();
 </script>
