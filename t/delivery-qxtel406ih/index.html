@@ -173,8 +173,13 @@
 .installbar .ib-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--accent)}
 .installbar .ib-title{margin:0;font-size:17.5px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
 .installbar .ib-sub{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
-.installbar .ib-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;margin-top:2px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;padding:10px 12px;cursor:pointer}
+.installbar .ib-actions{display:flex;flex-direction:column;gap:7px;margin-top:3px}
+.installbar .ib-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:12px;font:inherit;font-weight:800;letter-spacing:-.01em;padding:10px 12px;cursor:pointer;line-height:1.35}
 .installbar .ib-btn:active{transform:translateY(1px)}
+.installbar .ib-btn[hidden]{display:none!important}
+.installbar .ib-btn-primary{border:0;background:var(--accent);color:var(--accent-ink);font-size:15.5px}
+.installbar .ib-btn-primary[data-state="done"]{background:var(--good)}
+.installbar .ib-btn-ghost{border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;font-weight:700;min-height:44px}
 .installbar .ib-status{margin:0;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
 .installbar .ib-status[hidden]{display:none!important}
 .installbar .ib-status::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--muted)}
@@ -198,6 +203,7 @@ html.im-lock, html.im-lock body{overflow:hidden}
 .im-title{margin:2px 0 10px;font-size:19.5px;line-height:1.3;letter-spacing:-.02em}
 .im-inapp{margin:0 0 10px;padding:9px 11px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:700;line-height:1.45}
 .im-inapp[hidden]{display:none!important}
+.im-optnote{margin:-6px 0 10px;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--muted)}
 .im-sheet[hidden]{display:none!important}
 .im-step{border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;margin:0 0 10px;background:var(--bg)}
 .im-step-head{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4;margin:0 0 8px}
@@ -249,11 +255,14 @@ html.im-lock, html.im-lock body{overflow:hidden}
   </header>
 
 <!-- TW-PWA START -->
-<section class="installbar" id="installBar" aria-label="홈 화면에 앱처럼 설치">
-  <p class="ib-kicker">📲 홈 화면 아이콘 · 앱처럼 1번에 열기</p>
-  <p class="ib-title">바탕화면에 두고 앱처럼 쓰세요</p>
-  <p class="ib-sub">한 번 열면 인터넷이 없어도 열려요. 숫자는 이 기기에만 저장돼요.</p>
-  <button type="button" class="ib-btn" id="installBtn">📲 앱처럼 홈 화면에 아이콘 만들기</button>
+<section class="installbar" id="installBar" aria-label="바로 쓰기 안내">
+  <p class="ib-kicker">1단계 — 이 화면에서 바로 쓰기</p>
+  <p class="ib-title">링크 한 번 누르면 끝, 설치·로그인 없이 바로 계산</p>
+  <p class="ib-sub">다시 열기 편하게 — 이 페이지 주소를 카톡 <b>'나에게 보내기'</b>로 보내 두는 걸 추천해요. 홈 화면 앱 아이콘은 원하실 때만 만드세요(선택).</p>
+  <div class="ib-actions">
+    <button type="button" class="ib-btn ib-btn-primary" id="copyBtn">🔗 이 페이지 주소 복사 — 카톡 '나에게 보내기'에 붙여넣기</button>
+    <button type="button" class="ib-btn ib-btn-ghost" id="installBtn">📲 홈 화면에 앱 아이콘 만들기 — 원하실 때만 (선택)</button>
+  </div>
   <p class="ib-status" id="ibStatus" hidden><span id="ibStatusText"></span></p>
 </section>
 
@@ -1420,6 +1429,7 @@ function dmCalcVatByType(type, general, simple) {
     <div class="im-sheet" data-sheet="ios" hidden>
       <div class="im-top"><p class="im-kicker">아이폰 (iPhone) · Safari</p><button type="button" class="im-close" aria-label="안내 닫기">✕</button></div>
       <h2 class="im-title">홈 화면에 아이콘 만들기 — 3번만 누르세요</h2>
+      <p class="im-optnote">선택 사항이에요 — 안 하셔도 계산기는 이 링크만으로 그대로 쓸 수 있어요.</p>
       <p class="im-inapp" id="imInAppIos" hidden>지금은 앱 안 브라우저예요 → 오른쪽 위 <b>⋯</b>(또는 공유) → <b>「Safari로 열기」</b>를 누른 뒤 아래 순서대로 해 주세요.</p>
 
       <div class="im-step">
@@ -1475,6 +1485,7 @@ function dmCalcVatByType(type, general, simple) {
     <div class="im-sheet" data-sheet="android" hidden>
       <div class="im-top"><p class="im-kicker">갤럭시 · 안드로이드 Chrome</p><button type="button" class="im-close" aria-label="안내 닫기">✕</button></div>
       <h2 class="im-title">홈 화면에 아이콘 만들기 — 2번만 누르세요</h2>
+      <p class="im-optnote">선택 사항이에요 — 안 하셔도 계산기는 이 링크만으로 그대로 쓸 수 있어요.</p>
       <p class="im-inapp" id="imInAppAndroid" hidden>지금은 앱 안 브라우저예요 → 오른쪽 위 <b>⋮</b> → <b>「Chrome으로 열기」</b>를 누른 뒤 아래 순서대로 해 주세요.</p>
 
       <div class="im-step">
@@ -1531,9 +1542,10 @@ function dmCalcVatByType(type, general, simple) {
     try { if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true; } catch(e){}
     return window.navigator.standalone === true;
   }
+  var copyBtn = $("copyBtn");
   var deferredPrompt = null;
   var installedNow = isStandalone();
-  if (installedNow && bar) bar.hidden = true;
+  if (installedNow && btn) btn.hidden = true;
 
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
@@ -1541,7 +1553,7 @@ function dmCalcVatByType(type, general, simple) {
   });
   window.addEventListener("appinstalled", function(){
     installedNow = true;
-    if (bar) bar.hidden = true;
+    if (btn) btn.hidden = true;
   });
 
   function setStatus(txt, state){
@@ -1622,6 +1634,40 @@ function dmCalcVatByType(type, general, simple) {
     });
   }
 
+  /* ---- 주소 복사 → 카톡 '나에게 보내기'에 붙여넣기 ---- */
+  if (copyBtn) {
+    var copyTimer = null;
+    var copyOriginal = copyBtn.textContent;
+    var showCopyMsg = function(msg, state){
+      copyBtn.textContent = msg;
+      if (state) copyBtn.setAttribute("data-state", state); else copyBtn.removeAttribute("data-state");
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){ copyBtn.textContent = copyOriginal; copyBtn.removeAttribute("data-state"); }, 5000);
+    };
+    var copyUrl = function(){
+      var url = location.href.split("#")[0];
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url);
+      return new Promise(function(resolve, reject){
+        try {
+          var ta = doc.createElement("textarea");
+          ta.value = url; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+          doc.body.appendChild(ta); ta.select();
+          var ok = doc.execCommand("copy");
+          doc.body.removeChild(ta);
+          if (ok) resolve(); else reject(new Error("copy failed"));
+        } catch (e) { reject(e); }
+      });
+    };
+    copyBtn.addEventListener("click", function(){
+      copyUrl().then(function(){
+        showCopyMsg("✓ 주소가 복사됐어요 — 카톡 '나에게 보내기'에 붙여넣어 두세요", "done");
+      }).catch(function(){
+        showCopyMsg("주소창의 주소를 길게 눌러 복사해 주세요", "");
+      });
+    });
+  }
+
   if (btn) {
     btn.addEventListener("click", function(){
       if (deferredPrompt) {
@@ -1631,7 +1677,7 @@ function dmCalcVatByType(type, general, simple) {
           ev.prompt();
           if (ev.userChoice && ev.userChoice.then) {
             ev.userChoice.then(function(choice){
-              if (choice && choice.outcome === "accepted") { installedNow = true; if (bar) bar.hidden = true; }
+              if (choice && choice.outcome === "accepted") { installedNow = true; if (btn) btn.hidden = true; }
             }).catch(function(){});
           }
           return;
