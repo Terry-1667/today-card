@@ -96,6 +96,60 @@
   .promo .p-text{margin:0 0 10px;font-size:13px;color:var(--muted)}
   .promo a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700;text-decoration:none;line-height:1.3}
   .promo .p-note{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+  /* ===== 📅 일별 + / − 내역 ===== */
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+  .calmonth{flex:1;text-align:center;font-size:17px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .dsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .dsum .kv.full{grid-column:1 / -1}
+  .caldow,.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .caldow{margin-top:14px}
+  .caldow span{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:2px 0}
+  .caldow span:first-child{color:var(--warn)}
+  .calgrid{margin-top:4px}
+  .calcell{appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 2px 4px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;cursor:pointer;min-width:0;overflow:hidden}
+  .calcell.blank{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+  .calcell .cn{font-size:12px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .calcell.today .cn{color:var(--accent);text-decoration:underline}
+  .calcell.has{background:var(--accent-soft);border-color:var(--accent)}
+  .calcell.sel{outline:2px solid var(--accent);outline-offset:1px}
+  .calcell .cs{font-size:9.5px;line-height:1.15;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .calcell .cm{font-size:10px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .calcell .cm.good{color:var(--good)} .calcell .cm.warn{color:var(--warn)}
+  .callegend{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .calx{border-top:1px dashed var(--line);padding-top:4px}
+  .calx h3{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
+  .xform{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:10px}
+  .xform .full{grid-column:1 / -1}
+  .xseg{display:flex;gap:6px;grid-column:1 / -1}
+  .xseg button{flex:1;border:1px solid var(--line);background:var(--neutral-soft);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:11px 8px;border-radius:12px;min-height:46px;cursor:pointer}
+  .xseg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .xseg button#dExtraOut[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:var(--card)}
+  .xadd{min-width:96px;min-height:44px;padding:10px 14px}
+  .xerr{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--warn)}
+  .xerr[hidden]{display:none}
+  .xlist{margin-top:8px}
+  .xrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
+  .xrow:first-child{border-top:0}
+  .xsign{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .xsign.in{background:var(--accent-soft);color:var(--accent)}
+  .xsign.out{background:var(--warn-soft);color:var(--warn)}
+  .xmemo{flex:1;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xamt{flex:0 0 auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .xamt.in{color:var(--good)} .xamt.out{color:var(--warn)}
+  .xrow .del{padding:6px 8px;font-size:12px}
+  .xempty{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .xempty[hidden]{display:none}
+  @media (max-width:380px){ .calcell .cs{font-size:9px} .calcell .cm{font-size:9.5px} }
+  /* ===== 최신 PC 엑셀(.xlsx) 바로 받기 ===== */
+  .xlsxbar{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border:1.5px solid var(--accent);border-radius:14px;background:var(--accent-soft);color:var(--ink);text-decoration:none}
+  .xlsxbar:active{transform:translateY(1px)}
+  .xlsxbar .xb-ic{flex:0 0 auto;font-size:20px;line-height:1}
+  .xlsxbar .xb-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .xlsxbar .xb-t{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .xlsxbar .xb-s{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+  .xlsxbar .xb-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+  @media print{ .xlsxbar{display:none!important} }
   @media (max-width:420px){ h1{font-size:22px} }
   @media print{ nav.tabs,.rowbtns,.empchips,.promo{display:none!important} .panel[hidden]{display:block!important} body{background:#fff} .card{break-inside:avoid} }
 </style>
@@ -196,6 +250,12 @@ html.im-lock, html.im-lock body{overflow:hidden}
     <p class="lead">시급과 근무시간만 넣으면 <b>주휴수당·월 예상급여·예상 퇴직금</b>, 약정한 경우 <b>유급휴가 수당</b>, <b>최저임금 체크</b>까지 바로 계산돼요. <b>4대보험·소득세 빼기 전 금액이라 실수령액은 아니에요.</b> 직원 1~4명 매장용이에요.</p>
     <span class="privacy">설치·로그인 없음 · 이 기기에서만 계산<span class="offline-badge" id="offlineBadge" hidden></span></span>
     <p class="license">© 테리워크룸 · 구매자 본인·사업장 내부 사용 전용 · 무단 재배포/재판매 금지</p>
+
+    <a class="xlsxbar" id="xlsxDownload" href="./01_급여_주휴_연차_퇴직금_자동계산.xlsx" download="01_급여_주휴_연차_퇴직금_자동계산.xlsx" aria-label="최신 PC 엑셀 파일(.xlsx) 바로 받기">
+      <span class="xb-ic" aria-hidden="true">📥</span>
+      <span class="xb-txt"><span class="xb-t">최신 PC 엑셀(.xlsx) 바로 받기</span><span class="xb-s">급여·주휴·연차·퇴직금 자동계산 엑셀 · 무료</span></span>
+      <span class="xb-go">받기 ↓</span>
+    </a>
   </header>
 
 <!-- TW-PWA START -->
@@ -215,6 +275,7 @@ html.im-lock, html.im-lock body{overflow:hidden}
     <div class="tabbar" role="tablist">
       <button type="button" role="tab" id="tabbtn-pay" aria-controls="panel-pay" aria-selected="true" data-tab="pay">직원별 급여</button>
       <button type="button" role="tab" id="tabbtn-ledger" aria-controls="panel-ledger" aria-selected="false" data-tab="ledger">이번 달 급여대장</button>
+      <button type="button" role="tab" id="tabbtn-daily" aria-controls="panel-daily" aria-selected="false" data-tab="daily">📅 일별 +/−</button>
       <button type="button" role="tab" id="tabbtn-sev" aria-controls="panel-sev" aria-selected="false" data-tab="sev">퇴직금</button>
       <button type="button" role="tab" id="tabbtn-ref" aria-controls="panel-ref" aria-selected="false" data-tab="ref">기준·예시</button>
     </div>
@@ -268,6 +329,52 @@ html.im-lock, html.im-lock body{overflow:hidden}
           </table>
         </div>
         <p class="hint">지급합계 = 기본급 + 주휴수당 + 유급휴가 수당 + 상여 · 실지급액 = 지급합계 − 공제합계. 엑셀 [02_급여대장]의 한 달과 같은 계산식이에요. 엑셀에서는 12개월·직원별 연간 합계까지 자동으로 나와요.</p>
+      </div>
+    </section>
+
+    <!-- ============ 📅 일별 + / − ============ -->
+    <section class="panel" id="panel-daily" role="tabpanel" aria-labelledby="tabbtn-daily" hidden>
+      <div class="card">
+        <h2>📅 일별 + / − 내역 (하루 총 수입·지출 메모)</h2>
+        <p class="hint">그날 하루 <b>더하고 뺄 돈</b>을 문구와 함께 적어 두는 칸이에요. 예: <b>+ 수입</b> 홀 현금매출 120,000 / <b>− 지출</b> 식자재 45,000. 날짜를 누르고 아래 <b>「오늘의 추가 + / − 내역」</b>에 문구·금액을 넣으면 그날 순액과 이 달 누적에 바로 더해지고 빠져요. <b>급여·주휴 계산과는 따로 저장</b>돼요.</p>
+        <p class="hint">PC 엑셀(.xlsx)의 <b>[06_일별_정산]</b> 시트에도 같은 칸이 있어요.</p>
+      </div>
+      <div class="card">
+        <div class="calnav">
+          <button type="button" class="btn small" id="dCalPrev" aria-label="이전 달">◀</button>
+          <div class="calmonth" id="dCalMonthTitle" aria-live="polite">—</div>
+          <button type="button" class="btn small" id="dCalNext" aria-label="다음 달">▶</button>
+        </div>
+        <div class="dsum" id="dCalSummary"></div>
+        <div class="caldow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="calgrid" id="dCalGrid"></div>
+        <p class="callegend">· 날짜 칸 위 = 그날 +수입 · 아래 = 그날 순액(+수입 − 지출) · 기록이 있는 날은 초록 테두리 · 이 메모는 급여 계산과 별개예요.</p>
+      </div>
+      <div class="card" id="dCalEditor" hidden>
+        <div class="rowhead">
+          <span class="rowtitle" id="dCalDayTitle">—</span>
+          <button type="button" class="del" id="dCalDayClose">✕ 닫기</button>
+        </div>
+        <div class="calx" id="dExtraBox">
+          <h3>오늘의 추가 + / − 내역</h3>
+          <div class="xform">
+            <div class="xseg" role="group" aria-label="수입 또는 지출 선택">
+              <button type="button" id="dExtraIn" aria-pressed="true">+ 수입</button>
+              <button type="button" id="dExtraOut" aria-pressed="false">− 지출</button>
+            </div>
+            <label class="field full" for="dExtraMemo">문구 (내용)
+              <input type="text" id="dExtraMemo" autocomplete="off" maxlength="30" placeholder="예: 식자재, 홀 현금매출, 포장비">
+            </label>
+            <label class="field" for="dExtraAmount">금액 (원)
+              <input type="text" id="dExtraAmount" inputmode="numeric" autocomplete="off" placeholder="예: 50000">
+            </label>
+            <button type="button" class="btn primary xadd" id="dExtraAdd">+ 추가</button>
+          </div>
+          <p class="xerr" id="dExtraErr" hidden></p>
+          <div class="xlist" id="dExtraList"></div>
+          <p class="xempty" id="dExtraEmpty">아직 추가한 내역이 없어요. 문구와 금액을 넣고 ‘+ 추가’를 누르세요.</p>
+        </div>
+        <div class="result" id="dCalTotals"></div>
       </div>
     </section>
 
@@ -517,6 +624,7 @@ function prCalcSeverance(s) {
       emps:[blankEmp()],
       ledger:{bonus:["0"], deduct:["0"]},
       sev:defaultSev(),
+      daily:{}, dCalMonth:curDMonth(), dCalDay:null,
       tab:"pay"
     };
   }
@@ -537,8 +645,14 @@ function prCalcSeverance(s) {
     var sev = defaultSev();
     Object.keys(sev).forEach(function(k){ if (p.sev[k] !== undefined && p.sev[k] !== null) sev[k] = String(p.sev[k]); });
     var active = Number(p.active || 0); if (isNaN(active) || active < 0 || active >= emps.length) active = 0;
-    var tab = (["pay","ledger","sev","ref"].indexOf(p.tab) !== -1) ? p.tab : "pay";
-    return {year:p.year === "2027" ? "2027" : "2026", active:active, emps:emps, ledger:ledger, sev:sev, tab:tab};
+    var daily = {};
+    if (p.daily && typeof p.daily === "object" && Object.prototype.toString.call(p.daily) !== "[object Array]") {
+      Object.keys(p.daily).forEach(function(k){ if (Array.isArray(p.daily[k])) daily[k] = p.daily[k]; });
+    }
+    var dCalMonth = /^\d{4}-\d{2}$/.test(String(p.dCalMonth || "")) ? String(p.dCalMonth) : curDMonth();
+    var dCalDay = (p.dCalDay && /^\d{4}-\d{2}-\d{2}$/.test(String(p.dCalDay))) ? String(p.dCalDay) : null;
+    var tab = (["pay","ledger","sev","ref","daily"].indexOf(p.tab) !== -1) ? p.tab : "pay";
+    return {year:p.year === "2027" ? "2027" : "2026", active:active, emps:emps, ledger:ledger, sev:sev, daily:daily, dCalMonth:dCalMonth, dCalDay:dCalDay, tab:tab};
   }
   var state = defaultState();
   try {
@@ -581,6 +695,7 @@ function prCalcSeverance(s) {
       var panel = document.getElementById(b.getAttribute("aria-controls"));
       if (panel) panel.hidden = !on;
     });
+    if (name === "daily") { renderDaily(); renderDailyEditor(); }
     save();
   }
   tabButtons.forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); }); });
@@ -862,6 +977,221 @@ function prCalcSeverance(s) {
     });
   }
 
+  /* ---------- 📅 일별 + / − 내역 ---------- */
+  var D_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  function dPad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dNowKey(){ var n = new Date(); return n.getFullYear() + "-" + dPad2(n.getMonth() + 1) + "-" + dPad2(n.getDate()); }
+  function curDMonth(){ var n = new Date(); return n.getFullYear() + "-" + dPad2(n.getMonth() + 1); }
+  function dParseMonth(s){
+    var m = /^(\d{4})-(\d{2})$/.exec(String(s || ""));
+    if (m) { var mm = Number(m[2]); if (mm >= 1 && mm <= 12) return {y: Number(m[1]), m: mm}; }
+    var n = new Date(); return {y: n.getFullYear(), m: n.getMonth() + 1};
+  }
+  function dMonthStr(y, m){ return y + "-" + dPad2(m); }
+  function dDaysInMonth(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function dFirstDow(y, m){ return new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); }
+  function dDateKey(y, m, d){ return y + "-" + dPad2(m) + "-" + dPad2(d); }
+  var dExtraSeq = 1;
+  function dExtraNewId(){ return "d" + (Date.now().toString(36)) + "-" + (dExtraSeq++); }
+  function dExtraList(key){
+    var out = [];
+    var arr = state.daily ? state.daily[key] : null;
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || typeof it !== "object") continue;
+      var amt = Math.floor(Number(it.amount));
+      if (!isFinite(amt) || amt <= 0) continue;
+      out.push({ id: String(it.id || ""), memo: String(it.memo || "").slice(0, 30), type: it.type === "out" ? "out" : "in", amount: amt, raw: it });
+    }
+    return out;
+  }
+  function dExtraSums(key){
+    var list = dExtraList(key), sumIn = 0, sumOut = 0;
+    for (var i = 0; i < list.length; i++) { if (list[i].type === "out") sumOut += list[i].amount; else sumIn += list[i].amount; }
+    return {sumIn: sumIn, sumOut: sumOut, net: sumIn - sumOut, count: list.length};
+  }
+  function dMonthTotals(y, m){
+    var dim = dDaysInMonth(y, m), res = {sumIn:0, sumOut:0, net:0, days:0, byDay:{}};
+    for (var d = 1; d <= dim; d++) {
+      var key = dDateKey(y, m, d), s = dExtraSums(key);
+      res.byDay[key] = s;
+      if (s.count > 0) { res.days++; res.sumIn += s.sumIn; res.sumOut += s.sumOut; res.net += s.net; }
+    }
+    return res;
+  }
+  function dFmtCompact(n){
+    if (n === null || n === undefined || isNaN(n)) return "";
+    var abs = Math.abs(n);
+    if (abs >= 10000) {
+      var man = prRound(n / 10000, 1);
+      var s = (Math.abs(man - Math.round(man)) < 1e-9) ? String(Math.round(man)) : String(man);
+      return s + "만";
+    }
+    return fmtInt(n);
+  }
+  function renderDaily(){
+    var titleEl = $("dCalMonthTitle"); if (!titleEl) return;
+    var ym = dParseMonth(state.dCalMonth);
+    titleEl.textContent = ym.y + "년 " + ym.m + "월";
+    var dim = dDaysInMonth(ym.y, ym.m), first = dFirstDow(ym.y, ym.m), todayKey = dNowKey();
+    var mt = dMonthTotals(ym.y, ym.m);
+    var sm = $("dCalSummary"); sm.innerHTML = "";
+    kv(sm, "이 달 +수입 합계", fmtWon(mt.sumIn));
+    kv(sm, "이 달 −지출 합계", mt.sumOut > 0 ? "-" + fmtWon(mt.sumOut) : fmtWon(0));
+    kv(sm, "이 달 순액 (+수입 − 지출)", fmtWon(mt.net), "big " + (mt.net < 0 ? "warn" : (mt.net > 0 ? "good" : "")));
+    kv(sm, "입력한 날", mt.days + "일", "full");
+    var grid = $("dCalGrid"); grid.innerHTML = "";
+    for (var b = 0; b < first; b++) grid.appendChild(el("div", "calcell blank"));
+    for (var dd = 1; dd <= dim; dd++) {
+      (function(dd){
+        var key = dDateKey(ym.y, ym.m, dd), s = mt.byDay[key], has = s.count > 0;
+        var cls = "calcell";
+        if (key === todayKey) cls += " today";
+        if (has) cls += " has";
+        if (state.dCalDay === key) cls += " sel";
+        var btn = el("button", cls); btn.type = "button"; btn.setAttribute("data-day", key);
+        btn.appendChild(el("span", "cn", String(dd)));
+        var label = ym.m + "월 " + dd + "일";
+        if (has) {
+          btn.appendChild(el("span", "cs", "+" + dFmtCompact(s.sumIn)));
+          btn.appendChild(el("span", "cm " + (s.net < 0 ? "warn" : "good"), (s.net > 0 ? "+" : "") + dFmtCompact(s.net)));
+          label += " · +수입 " + fmtInt(s.sumIn) + "원 · −지출 " + fmtInt(s.sumOut) + "원 · 순액 " + fmtInt(s.net) + "원";
+        } else {
+          label += " · 기록 없음";
+        }
+        btn.setAttribute("aria-label", label); btn.title = label;
+        btn.addEventListener("click", function(){ selectDailyDay(key); });
+        grid.appendChild(btn);
+      })(dd);
+    }
+  }
+  function updateDailyTotals(key){
+    var s = dExtraSums(key);
+    var box = $("dCalTotals"); if (!box) return;
+    box.innerHTML = "";
+    kv(box, "오늘의 추가 +수입", fmtWon(s.sumIn));
+    kv(box, "오늘의 추가 −지출", s.sumOut > 0 ? "-" + fmtWon(s.sumOut) : fmtWon(0));
+    kv(box, "오늘 순액 (+수입 − 지출)", fmtWon(s.net), "big " + (s.net < 0 ? "warn" : (s.net > 0 ? "good" : "")));
+  }
+  var dMode = "in";
+  function setDMode(m){
+    dMode = (m === "out") ? "out" : "in";
+    var bi = $("dExtraIn"), bo = $("dExtraOut");
+    if (bi) bi.setAttribute("aria-pressed", dMode === "in" ? "true" : "false");
+    if (bo) bo.setAttribute("aria-pressed", dMode === "out" ? "true" : "false");
+  }
+  function dErrMsg(msg){
+    var e = $("dExtraErr"); if (!e) return;
+    if (msg) { e.textContent = msg; e.hidden = false; } else { e.textContent = ""; e.hidden = true; }
+  }
+  function resetDForm(){
+    setDMode("in");
+    var m = $("dExtraMemo"), a = $("dExtraAmount");
+    if (m) m.value = "";
+    if (a) a.value = "";
+    dErrMsg("");
+  }
+  function renderDList(key){
+    var wrap = $("dExtraList"); if (!wrap) return;
+    wrap.innerHTML = "";
+    var list = dExtraList(key);
+    var empty = $("dExtraEmpty"); if (empty) empty.hidden = (list.length > 0);
+    for (var i = 0; i < list.length; i++) {
+      (function(item){
+        var row = el("div", "xrow");
+        row.setAttribute("data-xid", item.id || ("i" + i));
+        row.appendChild(el("span", "xsign " + (item.type === "out" ? "out" : "in"), item.type === "out" ? "− 지출" : "+ 수입"));
+        row.appendChild(el("span", "xmemo", item.memo));
+        row.appendChild(el("span", "xamt " + (item.type === "out" ? "out" : "in"), (item.type === "out" ? "−" : "+") + fmtWon(item.amount)));
+        var del = el("button", "del", "✕ 삭제"); del.type = "button";
+        del.setAttribute("aria-label", "'" + item.memo + "' " + (item.type === "out" ? "지출" : "수입") + " 내역 삭제");
+        del.addEventListener("click", function(){ deleteDaily(key, item); });
+        row.appendChild(del);
+        wrap.appendChild(row);
+      })(list[i]);
+    }
+  }
+  function deleteDaily(key, item){
+    var arr = state.daily ? state.daily[key] : null;
+    if (!Array.isArray(arr)) return;
+    var at = -1;
+    for (var j = 0; j < arr.length; j++) {
+      if (arr[j] === item.raw || (item.id && arr[j] && String(arr[j].id) === item.id)) { at = j; break; }
+    }
+    if (at < 0) return;
+    arr.splice(at, 1);
+    if (!arr.length) delete state.daily[key];
+    save();
+    renderDList(key);
+    updateDailyTotals(key);
+    renderDaily();
+  }
+  function addDaily(){
+    var key = state.dCalDay; if (!key) return;
+    var memoInp = $("dExtraMemo"), amtInp = $("dExtraAmount");
+    var memo = String(memoInp && memoInp.value !== undefined ? memoInp.value : "").replace(/\s+/g, " ").trim();
+    var amtRaw = cleanInt(amtInp ? amtInp.value : "");
+    var amt = amtRaw === "" ? 0 : Math.floor(Number(amtRaw));
+    if (!memo) { dErrMsg("문구(내용)를 적어 주세요. 예: 식자재, 홀 현금매출"); return; }
+    if (!isFinite(amt) || amt <= 0) { dErrMsg("금액을 1원 이상 숫자로 넣어 주세요."); return; }
+    if (!state.daily || typeof state.daily !== "object") state.daily = {};
+    if (!Array.isArray(state.daily[key])) state.daily[key] = [];
+    state.daily[key].push({ id: dExtraNewId(), memo: memo.slice(0, 30), type: dMode, amount: amt });
+    save();
+    if (memoInp) memoInp.value = "";
+    if (amtInp) amtInp.value = "";
+    dErrMsg("");
+    renderDList(key);
+    updateDailyTotals(key);
+    renderDaily();
+  }
+  function renderDailyEditor(){
+    var editor = $("dCalEditor"); if (!editor) return;
+    var key = state.dCalDay;
+    if (!key) { editor.hidden = true; return; }
+    editor.hidden = false;
+    var parts = key.split("-");
+    var yy = Number(parts[0]), mm = Number(parts[1]), dd = Number(parts[2]);
+    var dow = D_DOW[new Date(Date.UTC(yy, mm - 1, dd)).getUTCDay()];
+    $("dCalDayTitle").textContent = yy + "년 " + mm + "월 " + dd + "일 (" + dow + ")";
+    renderDList(key);
+    resetDForm();
+    updateDailyTotals(key);
+  }
+  function selectDailyDay(key){
+    state.dCalDay = key;
+    save();
+    renderDaily();
+    renderDailyEditor();
+    var ed = $("dCalEditor");
+    if (ed && typeof ed.scrollIntoView === "function") {
+      try { ed.scrollIntoView({behavior:"smooth", block:"start"}); } catch (e) { ed.scrollIntoView(); }
+    }
+  }
+  function shiftDailyMonth(delta){
+    var ym = dParseMonth(state.dCalMonth);
+    var m = ym.m + delta, y = ym.y;
+    while (m < 1) { m += 12; y--; }
+    while (m > 12) { m -= 12; y++; }
+    state.dCalMonth = dMonthStr(y, m);
+    state.dCalDay = null;
+    save();
+    renderDaily();
+    renderDailyEditor();
+  }
+  if ($("dCalPrev")) $("dCalPrev").addEventListener("click", function(){ shiftDailyMonth(-1); });
+  if ($("dCalNext")) $("dCalNext").addEventListener("click", function(){ shiftDailyMonth(1); });
+  if ($("dCalDayClose")) $("dCalDayClose").addEventListener("click", function(){ state.dCalDay = null; save(); renderDaily(); renderDailyEditor(); });
+  if ($("dExtraIn")) $("dExtraIn").addEventListener("click", function(){ setDMode("in"); });
+  if ($("dExtraOut")) $("dExtraOut").addEventListener("click", function(){ setDMode("out"); });
+  if ($("dExtraAdd")) $("dExtraAdd").addEventListener("click", function(){ addDaily(); });
+  if ($("dExtraAmount")) {
+    $("dExtraAmount").addEventListener("input", function(){ var v = commaInt($("dExtraAmount").value); if (v !== $("dExtraAmount").value) $("dExtraAmount").value = v; });
+    $("dExtraAmount").addEventListener("keydown", function(ev){ if (ev && ev.key === "Enter") { addDaily(); } });
+  }
+  if ($("dExtraMemo")) $("dExtraMemo").addEventListener("keydown", function(ev){ if (ev && ev.key === "Enter") { addDaily(); } });
+
   /* ---------- 퇴직금 ---------- */
   var sevInputs = [["sevHire","hireDate","date"],["sevLeave","leaveDate","date"],["sevHours","weekHours","dec"],["sevDays","recentDays","int"],["sevPay","recentPay","int"],["sevOrdinary","ordinaryDaily","int"]];
   var sevBound = false;
@@ -965,7 +1295,9 @@ function prCalcSeverance(s) {
   buildAllPanels();
   renderLedger();
   initSeverance();
-  showTab((["pay","ledger","sev","ref"].indexOf(state.tab) !== -1) ? state.tab : "pay");
+  renderDaily();
+  renderDailyEditor();
+  showTab((["pay","ledger","sev","ref","daily"].indexOf(state.tab) !== -1) ? state.tab : "pay");
   syncChips();
   syncEmpControls();
 

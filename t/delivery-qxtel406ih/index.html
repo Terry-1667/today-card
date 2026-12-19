@@ -151,6 +151,40 @@
   .orphanrow:first-of-type{border-top:0}
   .orphanlabel{flex:1;min-width:0;font-size:12.5px;font-weight:600;overflow-wrap:anywhere;color:var(--warn)}
   .orphanrow .del{min-height:36px;padding:6px 8px;font-size:12px;color:var(--warn);border-color:var(--warn)}
+  /* ===== 오늘의 추가 + / − 내역 ===== */
+  .calx{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+  .calx h3{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
+  .calx .xhint{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .xform{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:10px}
+  .xform .full{grid-column:1 / -1}
+  .xseg{display:flex;gap:6px;grid-column:1 / -1}
+  .xseg button{flex:1;border:1px solid var(--line);background:var(--neutral-soft);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:11px 8px;border-radius:12px;min-height:46px;cursor:pointer}
+  .xseg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .xseg button#extraOut[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:var(--card)}
+  .xadd{min-width:96px;min-height:44px;padding:10px 14px}
+  .xerr{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--warn)}
+  .xerr[hidden]{display:none}
+  .xlist{margin-top:8px}
+  .xrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
+  .xrow:first-child{border-top:0}
+  .xsign{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .xsign.in{background:var(--accent-soft);color:var(--accent)}
+  .xsign.out{background:var(--warn-soft);color:var(--warn)}
+  .xmemo{flex:1;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xamt{flex:0 0 auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .xamt.in{color:var(--good)} .xamt.out{color:var(--warn)}
+  .xrow .del{padding:6px 8px;font-size:12px}
+  .xempty{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .xempty[hidden]{display:none}
+  /* ===== 최신 PC 엑셀(.xlsx) 바로 받기 ===== */
+  .xlsxbar{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border:1.5px solid var(--accent);border-radius:14px;background:var(--accent-soft);color:var(--ink);text-decoration:none}
+  .xlsxbar:active{transform:translateY(1px)}
+  .xlsxbar .xb-ic{flex:0 0 auto;font-size:20px;line-height:1}
+  .xlsxbar .xb-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .xlsxbar .xb-t{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .xlsxbar .xb-s{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+  .xlsxbar .xb-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+  @media print{ .xlsxbar{display:none!important} }
   @media (max-width:420px){ h1{font-size:22px} .grid{grid-template-columns:1fr 1fr;gap:8px} }
   @media (max-width:380px){ .calcell .cs{font-size:9px} .calcell .cm{font-size:9.5px} .qbtn{width:40px} .qtyrow .qty{flex-basis:58px;width:58px} }
   @media print{ nav.tabs,.rowbtns,.del,.promo{display:none!important} .panel[hidden]{display:block!important} body{background:#fff} .card{break-inside:avoid} }
@@ -252,6 +286,12 @@ html.im-lock, html.im-lock body{overflow:hidden}
     <p class="lead">메뉴 이름과 판매가만 넣으면 배달 수수료·배달비·원가를 빼고 <b>고정비 빼기 전 예상 마진</b>과 <b>낼 부가세</b>까지 바로 보여줘요.</p>
     <span class="privacy">설치·로그인 없음 · 이 기기에서만 계산<span class="offline-badge" id="offlineBadge" hidden></span></span>
     <p class="license">© 테리워크룸 · 구매자 본인·사업장 내부 사용 전용 · 무단 재배포/재판매 금지</p>
+
+    <a class="xlsxbar" id="xlsxDownload" href="./01_배달앱_3사_마진_부가세_자동계산.xlsx" download="01_배달앱_3사_마진_부가세_자동계산.xlsx" aria-label="최신 PC 엑셀 파일(.xlsx) 바로 받기">
+      <span class="xb-ic" aria-hidden="true">📥</span>
+      <span class="xb-txt"><span class="xb-t">최신 PC 엑셀(.xlsx) 바로 받기</span><span class="xb-s">배달앱 3사 마진·부가세 자동계산 엑셀 · 무료</span></span>
+      <span class="xb-go">받기 ↓</span>
+    </a>
   </header>
 
 <!-- TW-PWA START -->
@@ -317,7 +357,7 @@ html.im-lock, html.im-lock body{overflow:hidden}
     <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tabbtn-calendar" hidden>
       <div class="card">
         <h2>📅 일별 캘린더</h2>
-        <p class="hint">날짜를 누르고 <b>팔린 수량</b>만 넣으면 그날 <b>매출</b>과 <b>예상 마진(고정비 빼기 전)</b>이 자동으로 계산돼요. [메뉴별 마진] 탭에 넣은 메뉴가 그대로 불러와져요.</p>
+        <p class="hint">날짜를 누르고 <b>팔린 수량</b>만 넣으면 그날 <b>매출</b>과 <b>예상 마진(고정비 빼기 전)</b>이 자동으로 계산돼요. [메뉴별 마진] 탭에 넣은 메뉴가 그대로 불러와져요. 그날 메뉴 판매 말고 <b>더하고 뺄 돈</b>은 아래 <b>「오늘의 추가 + / − 내역」</b>에 문구·금액으로 넣어요.</p>
       </div>
       <div class="card">
         <div class="calnav">
@@ -325,7 +365,7 @@ html.im-lock, html.im-lock body{overflow:hidden}
           <div class="calmonth" id="calMonthTitle" aria-live="polite">—</div>
           <button type="button" class="btn small" id="calNext" aria-label="다음 달">▶</button>
         </div>
-        <p class="callegend top" id="calLegendTop"><b>칸 위 = 그날 매출 · 칸 아래 = 예상 마진(고정비 제외)</b> · 수량을 넣은 날은 초록 테두리<br>금액은 저장된 <b>판 수량</b>에 지금 판매가·원가·요율을 적용해 다시 계산돼요 — 요율을 바꾸면 지난 날짜도 함께 바뀌어요.</p>
+        <p class="callegend top" id="calLegendTop"><b>칸 위 = 그날 매출 · 칸 아래 = 예상 마진(고정비 제외) + 추가 +/−</b> · 기록이 있는 날은 초록 테두리<br>금액은 저장된 <b>판 수량</b>에 지금 판매가·원가·요율을 적용해 다시 계산돼요 — 요율을 바꾸면 지난 날짜도 함께 바뀌어요. <b>오늘의 추가 + / −</b>는 날짜를 누른 아래 칸에서 문구와 함께 넣어요.</p>
         <div class="calsum" id="calSummary"></div>
         <p class="calorphannote" id="calOrphanNote" hidden></p>
         <div class="caldow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
@@ -338,8 +378,28 @@ html.im-lock, html.im-lock body{overflow:hidden}
           <button type="button" class="del" id="calDayClose">✕ 닫기</button>
         </div>
         <div id="calDayRows"></div>
+        <div class="calx" id="calExtraBox">
+          <h3>오늘의 추가 + / − 내역</h3>
+          <p class="xhint">식자재·홀 현금매출·포장비처럼 <b>메뉴 판매 말고 더하거나 뺄 돈</b>을 문구와 함께 넣으면 그날 순수익과 월 누적에 바로 더해지고 빠져요.</p>
+          <div class="xform">
+            <div class="xseg" role="group" aria-label="수입 또는 지출 선택">
+              <button type="button" id="extraIn" aria-pressed="true">+ 수입</button>
+              <button type="button" id="extraOut" aria-pressed="false">− 지출</button>
+            </div>
+            <label class="field full" for="extraMemo">문구 (내용)
+              <input type="text" id="extraMemo" autocomplete="off" maxlength="30" placeholder="예: 식자재, 홀 현금매출, 포장비">
+            </label>
+            <label class="field" for="extraAmount">금액 (원)
+              <input type="text" id="extraAmount" inputmode="numeric" autocomplete="off" placeholder="예: 50000">
+            </label>
+            <button type="button" class="btn primary xadd" id="extraAdd">+ 추가</button>
+          </div>
+          <p class="xerr" id="extraErr" hidden></p>
+          <div class="xlist" id="calExtraList"></div>
+          <p class="xempty" id="calExtraEmpty">아직 추가한 내역이 없어요. 문구와 금액을 넣고 ‘+ 추가’를 누르세요.</p>
+        </div>
         <div class="resultbox" id="calDayTotals"></div>
-        <p class="hint"><b>수량만 저장돼요</b> — 매출과 예상 마진은 지금 [메뉴별 마진]·[요율표]의 판매가·원가·요율로 다시 계산돼요(판매가·원가·요율을 바꾸면 지난 날짜 금액도 함께 바뀌어요). 예상 마진은 인건비·임대료 등 고정비를 빼기 전 금액이에요.</p>
+        <p class="hint"><b>수량만 저장돼요</b> — 매출과 예상 마진은 지금 [메뉴별 마진]·[요율표]의 판매가·원가·요율로 다시 계산돼요(판매가·원가·요율을 바꾸면 지난 날짜 금액도 함께 바뀌어요). 예상 마진은 인건비·임대료 등 고정비를 빼기 전 금액이에요. <b>오늘의 추가 + / − 내역</b>은 문구·금액 그대로 이 기기에 저장되고, 요율을 바꿔도 금액은 그대로예요.</p>
       </div>
     </section>
 
@@ -483,7 +543,7 @@ html.im-lock, html.im-lock body{overflow:hidden}
           <li>결제수수료는 세 앱 모두 ‘사장님 부담 할인을 뺀 금액’ 기준으로 계산합니다. 요기요 멤버십 회원 전용 혜택 주문은 1.2%p 추가됩니다.</li>
           <li>배달비는 구간 상한(기본값)으로 계산하며 지역별 할인·프로모션·월 구간 환급(배민·쿠팡이츠 상생요금제)은 반영하지 않았습니다. 첫 달 정산금은 1구간(기본) 기준으로 보수적으로 보세요.</li>
           <li>광고비(우리가게클릭·쿠팡이츠 광고 등)는 [월별 예상]에서 직접 입력합니다. 인건비·임대료 등 고정비는 계산하지 않습니다.</li>
-          <li>📅 일별 캘린더에 저장하는 것은 <b>그날 판 수량</b>뿐입니다. 그날 매출·예상 마진은 지금 [메뉴별 마진]·[요율표]의 판매가·원가·요율로 다시 계산하므로, 원가·요율을 고치면 지난 날짜 금액도 함께 바뀝니다(메뉴별 마진 탭의 ‘원가 차감 후 세후 마진’ × 수량).</li>
+          <li>📅 일별 캘린더에 저장하는 것은 <b>그날 판 수량</b>과 <b>오늘의 추가 + / − 내역(문구·금액)</b>입니다. 그날 매출·예상 마진은 지금 [메뉴별 마진]·[요율표]의 판매가·원가·요율로 다시 계산하므로, 원가·요율을 고치면 지난 날짜 매출·마진도 함께 바뀝니다(메뉴별 마진 탭의 ‘원가 차감 후 세후 마진’ × 수량). 추가 + / − 금액은 적어 둔 금액 그대로예요.</li>
           <li>이 파일은 계산 참고용이며 세무·법률 자문이 아닙니다. 실제 정산·신고는 각 사 정산서와 홈택스·세무 전문가를 확인하세요.</li>
           <li>사용 범위 — 음식점 단일 업종 일반·간이과세자의 예상 계산용입니다. 면세사업자·영세율·복수 업종·부가세 수정신고(경정청구)에는 쓰지 마세요.</li>
           <li>요율은 2027-01-05 이후 각 사 공지로 다시 확인하는 것을 권장합니다.</li>
@@ -677,6 +737,7 @@ function dmCalcVatByType(type, general, simple) {
       month: clone(MONTH_DEMO),
       vat: clone(VAT_DEMO),
       calendar: {},
+      calExtra: {},
       calMonth: curCalMonth(),
       calDay: null,
       tab: "menu"
@@ -691,6 +752,7 @@ function dmCalcVatByType(type, general, simple) {
         state = Object.assign(defaultState(), p);
         if (!Array.isArray(state.menu) || state.menu.length === 0) state.menu = [blankMenuRow()];
         if (!state.calendar || typeof state.calendar !== "object" || Object.prototype.toString.call(state.calendar) === "[object Array]") state.calendar = {};
+        if (!state.calExtra || typeof state.calExtra !== "object" || Object.prototype.toString.call(state.calExtra) === "[object Array]") state.calExtra = {};
         if (!/^\d{4}-\d{2}$/.test(String(state.calMonth || ""))) state.calMonth = curCalMonth();
         if (state.calDay && !/^\d{4}-\d{2}-\d{2}$/.test(String(state.calDay))) state.calDay = null;
       }
@@ -1124,32 +1186,63 @@ function dmCalcVatByType(type, general, simple) {
     for (var k in rec) { if (Object.prototype.hasOwnProperty.call(rec, k)) { has = true; break; } }
     if (!has) delete state.calendar[key];
   }
-  // 그날 합계 — 저장된 '판 수량' × 메뉴별 마진 공식(현재 판매가·원가·요율 기준)
-  function calCalcDay(key){
-    var t = {qty:0, sales:0, discount:0, fee:0, feeVat:0, vat:0, cost:0, margin:0, items:0};
-    var rec = state.calendar[key];
-    if (!rec) return t;
-    var list = calMenuList();
-    for (var i = 0; i < list.length; i++) {
-      var item = list[i], q = calDayQty(key, item.sig);
-      if (!q) continue;
-      var r = dmCalcMenuRow(item.row, state.rates, state.coupangBase);
-      if (r.empty) continue;
-      var D = dmZero(item.row.price), E = dmZero(item.row.cost), F = dmZero(item.row.discount);
-      t.qty += q; t.items++;
-      t.sales += q * D; t.discount += q * F;
-      t.fee += q * (r.J + r.K + r.L); t.feeVat += q * r.M; t.vat += q * r.O; t.cost += q * E; t.margin += q * r.P;
+  /* ---------- 오늘의 추가 + / − 내역 (날짜별 문구·금액) ---------- */
+  var extraSeq = 1;
+  function calExtraNewId(){ return "x" + (Date.now().toString(36)) + "-" + (extraSeq++); }
+  function calExtraList(key){
+    var out = [];
+    var arr = state.calExtra ? state.calExtra[key] : null;
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || typeof it !== "object") continue;
+      var amt = Math.floor(Number(it.amount));
+      if (!isFinite(amt) || amt <= 0) continue;
+      out.push({ id: String(it.id || ""), memo: String(it.memo || "").slice(0, 30), type: it.type === "out" ? "out" : "in", amount: amt, raw: it });
     }
+    return out;
+  }
+  function calExtraSums(key){
+    var list = calExtraList(key), sumIn = 0, sumOut = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].type === "out") sumOut += list[i].amount; else sumIn += list[i].amount;
+    }
+    return {sumIn: sumIn, sumOut: sumOut, net: sumIn - sumOut, count: list.length};
+  }
+  // 그날 합계 — 저장된 '판 수량' × 메뉴별 마진 공식(현재 판매가·원가·요율 기준) + 오늘의 추가 +수입/−지출
+  function calCalcDay(key){
+    var t = {qty:0, sales:0, discount:0, fee:0, feeVat:0, vat:0, cost:0, margin:0, items:0, extraIn:0, extraOut:0, extraNet:0, extraCount:0, net:0};
+    var rec = state.calendar[key];
+    if (rec) {
+      var list = calMenuList();
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i], q = calDayQty(key, item.sig);
+        if (!q) continue;
+        var r = dmCalcMenuRow(item.row, state.rates, state.coupangBase);
+        if (r.empty) continue;
+        var D = dmZero(item.row.price), E = dmZero(item.row.cost), F = dmZero(item.row.discount);
+        t.qty += q; t.items++;
+        t.sales += q * D; t.discount += q * F;
+        t.fee += q * (r.J + r.K + r.L); t.feeVat += q * r.M; t.vat += q * r.O; t.cost += q * E; t.margin += q * r.P;
+      }
+    }
+    var ex = calExtraSums(key);
+    t.extraIn = ex.sumIn; t.extraOut = ex.sumOut; t.extraNet = ex.net; t.extraCount = ex.count;
+    t.net = t.margin + t.extraNet;
     return t;
   }
   function calMonthTotals(y, m){
-    var dim = calDaysInMonth(y, m), res = {sales:0, margin:0, days:0, qty:0, byDay:{}};
+    var dim = calDaysInMonth(y, m), res = {sales:0, margin:0, days:0, qty:0, extraIn:0, extraOut:0, extraNet:0, net:0, byDay:{}};
     for (var d = 1; d <= dim; d++) {
       var key = calDateKey(y, m, d);
       var t = calCalcDay(key);
       res.byDay[key] = t;
-      if (t.qty > 0) { res.days++; res.sales += t.sales; res.margin += t.margin; res.qty += t.qty; }
+      if (t.qty > 0 || t.extraCount > 0) {
+        res.days++; res.sales += t.sales; res.margin += t.margin; res.qty += t.qty;
+        res.extraIn += t.extraIn; res.extraOut += t.extraOut; res.extraNet += t.extraNet;
+      }
     }
+    res.net = res.margin + res.extraNet;
     return res;
   }
   function calValidSigMap(){
@@ -1203,6 +1296,9 @@ function dmCalcVatByType(type, general, simple) {
     var sm = $("calSummary"); sm.innerHTML = "";
     sm.appendChild(resultKV("이번 달 누적 매출", fmtWon(mt.sales)));
     sm.appendChild(resultKV("누적 예상 마진 (고정비 빼기 전)", fmtWon(mt.margin), mt.margin < 0 ? "warn" : "good"));
+    sm.appendChild(resultKV("추가 +수입 합계", fmtWon(mt.extraIn)));
+    sm.appendChild(resultKV("추가 −지출 합계", mt.extraOut > 0 ? "-" + fmtWon(mt.extraOut) : fmtWon(0)));
+    var kNet = resultKV("누적 순수익 (예상 마진 + 추가 +/−)", fmtWon(mt.net), mt.net < 0 ? "warn" : "good"); kNet.className = "kv full"; sm.appendChild(kNet);
     var k3 = resultKV("입력한 날", mt.days + "일"); k3.className = "kv full"; sm.appendChild(k3);
 
     var orphanDays = 0;
@@ -1226,19 +1322,21 @@ function dmCalcVatByType(type, general, simple) {
       (function(dd){
         var key = calDateKey(ym.y, ym.m, dd);
         var t = mt.byDay[key];
+        var hasDay = (t.qty > 0 || t.extraCount > 0);
         var cls = "calcell";
         if (key === todayKey) cls += " today";
-        if (t.qty > 0) cls += " has";
+        if (hasDay) cls += " has";
         if (state.calDay === key) cls += " sel";
         var btn = el("button", cls);
         btn.type = "button";
         btn.setAttribute("data-day", key);
         btn.appendChild(el("span", "cn", String(dd)));
         var label = ym.m + "월 " + dd + "일";
-        if (t.qty > 0) {
-          btn.appendChild(el("span", "cs", fmtCompact(t.sales)));
-          btn.appendChild(el("span", "cm " + (t.margin < 0 ? "warn" : "good"), (t.margin > 0 ? "+" : "") + fmtCompact(t.margin)));
-          label += " · 매출 " + fmtInt(t.sales) + "원 · 예상 마진 " + fmtInt(t.margin) + "원";
+        if (hasDay) {
+          btn.appendChild(el("span", "cs", t.qty > 0 ? fmtCompact(t.sales) : "추가"));
+          btn.appendChild(el("span", "cm " + (t.net < 0 ? "warn" : "good"), (t.net > 0 ? "+" : "") + fmtCompact(t.net)));
+          if (t.qty > 0) label += " · 매출 " + fmtInt(t.sales) + "원 · 예상 마진 " + fmtInt(t.margin) + "원";
+          if (t.extraCount > 0) label += " · 추가 +수입 " + fmtInt(t.extraIn) + "원 · 추가 -지출 " + fmtInt(t.extraOut) + "원 · 순수익 " + fmtInt(t.net) + "원";
         } else {
           label += " · 기록 없음";
         }
@@ -1275,7 +1373,10 @@ function dmCalcVatByType(type, general, simple) {
     vatLine(box, "수수료 부가세 (10%)", fmtWon(t.feeVat));
     vatLine(box, "낼 부가세 · 간편 추정 (일반과세자)", fmtWon(t.vat));
     vatLine(box, "원가 (재료+포장)", fmtWon(t.cost));
-    vatLine(box, "예상 마진 (고정비 빼기 전)", fmtWon(t.margin), "total");
+    vatLine(box, "예상 마진 (고정비 빼기 전)", fmtWon(t.margin));
+    vatLine(box, "오늘의 추가 +수입", fmtWon(t.extraIn));
+    vatLine(box, "오늘의 추가 −지출", t.extraOut > 0 ? "-" + fmtWon(t.extraOut) : fmtWon(0));
+    vatLine(box, "오늘의 순수익 (예상 마진 + 추가 +/−)", fmtWon(t.net), "total");
   }
 
   var calQtyViews = [];
@@ -1371,8 +1472,92 @@ function dmCalcVatByType(type, general, simple) {
       }
       wrap.appendChild(ob);
     }
+    renderExtraList(key);
+    resetExtraForm();
     updateDayLive(key);
   }
+
+  /* ---------- 오늘의 추가 + / − 입력·목록 ---------- */
+  var extraMode = "in";
+  function setExtraMode(m){
+    extraMode = (m === "out") ? "out" : "in";
+    var bi = $("extraIn"), bo = $("extraOut");
+    if (bi) bi.setAttribute("aria-pressed", extraMode === "in" ? "true" : "false");
+    if (bo) bo.setAttribute("aria-pressed", extraMode === "out" ? "true" : "false");
+  }
+  function extraErrMsg(msg){
+    var e = $("extraErr"); if (!e) return;
+    if (msg) { e.textContent = msg; e.hidden = false; } else { e.textContent = ""; e.hidden = true; }
+  }
+  function resetExtraForm(){
+    setExtraMode("in");
+    var m = $("extraMemo"), a = $("extraAmount");
+    if (m) m.value = "";
+    if (a) a.value = "";
+    extraErrMsg("");
+  }
+  function renderExtraList(key){
+    var wrap = $("calExtraList"); if (!wrap) return;
+    wrap.innerHTML = "";
+    var list = calExtraList(key);
+    var empty = $("calExtraEmpty"); if (empty) empty.hidden = (list.length > 0);
+    for (var i = 0; i < list.length; i++) {
+      (function(item){
+        var row = el("div", "xrow");
+        row.setAttribute("data-xid", item.id || ("i" + i));
+        row.appendChild(el("span", "xsign " + (item.type === "out" ? "out" : "in"), item.type === "out" ? "− 지출" : "+ 수입"));
+        row.appendChild(el("span", "xmemo", item.memo));
+        row.appendChild(el("span", "xamt " + (item.type === "out" ? "out" : "in"), (item.type === "out" ? "−" : "+") + fmtWon(item.amount)));
+        var del = el("button", "del", "✕ 삭제"); del.type = "button";
+        del.setAttribute("aria-label", "'" + item.memo + "' " + (item.type === "out" ? "지출" : "수입") + " 내역 삭제");
+        del.addEventListener("click", function(){ deleteCalExtra(key, item); });
+        row.appendChild(del);
+        wrap.appendChild(row);
+      })(list[i]);
+    }
+  }
+  function deleteCalExtra(key, item){
+    var arr = state.calExtra ? state.calExtra[key] : null;
+    if (!Array.isArray(arr)) return;
+    var at = -1;
+    for (var j = 0; j < arr.length; j++) {
+      if (arr[j] === item.raw || (item.id && arr[j] && String(arr[j].id) === item.id)) { at = j; break; }
+    }
+    if (at < 0) return;
+    arr.splice(at, 1);
+    if (!arr.length) delete state.calExtra[key];
+    save();
+    renderExtraList(key);
+    updateDayLive(key);
+    renderCalendar();
+  }
+  function addCalExtra(){
+    var key = state.calDay; if (!key) return;
+    var memoInp = $("extraMemo"), amtInp = $("extraAmount");
+    var memo = String(memoInp && memoInp.value !== undefined ? memoInp.value : "").replace(/\s+/g, " ").trim();
+    var amtRaw = cleanInt(amtInp ? amtInp.value : "");
+    var amt = amtRaw === "" ? 0 : Math.floor(Number(amtRaw));
+    if (!memo) { extraErrMsg("문구(내용)를 적어 주세요. 예: 식자재, 홀 현금매출"); return; }
+    if (!isFinite(amt) || amt <= 0) { extraErrMsg("금액을 1원 이상 숫자로 넣어 주세요."); return; }
+    if (!state.calExtra || typeof state.calExtra !== "object") state.calExtra = {};
+    if (!Array.isArray(state.calExtra[key])) state.calExtra[key] = [];
+    state.calExtra[key].push({ id: calExtraNewId(), memo: memo.slice(0, 30), type: extraMode, amount: amt });
+    save();
+    if (memoInp) memoInp.value = "";
+    if (amtInp) amtInp.value = "";
+    extraErrMsg("");
+    renderExtraList(key);
+    updateDayLive(key);
+    renderCalendar();
+  }
+  if ($("extraIn")) $("extraIn").addEventListener("click", function(){ setExtraMode("in"); });
+  if ($("extraOut")) $("extraOut").addEventListener("click", function(){ setExtraMode("out"); });
+  if ($("extraAdd")) $("extraAdd").addEventListener("click", function(){ addCalExtra(); });
+  if ($("extraAmount")) {
+    bindNum($("extraAmount"), false);
+    $("extraAmount").addEventListener("keydown", function(ev){ if (ev && ev.key === "Enter") { addCalExtra(); } });
+  }
+  if ($("extraMemo")) $("extraMemo").addEventListener("keydown", function(ev){ if (ev && ev.key === "Enter") { addCalExtra(); } });
 
   function selectCalDay(key){
     state.calDay = key;
