@@ -69,7 +69,7 @@
   </header>
 
   <h1>무료 체험, <em>여기서 바로 열어요</em></h1>
-  <p class="lead">둘 다 가입 없이 무료예요. 궁금한 걸 눌러서 확인해 보세요 👇</p>
+  <p class="lead" id="lead">둘 다 가입 없이 무료예요. 궁금한 걸 눌러서 확인해 보세요 👇</p>
 
   <div class="list">
     <a class="card" href="https://terry-1667.github.io/today-card/saju-2027/?utm_source=instagram&amp;utm_medium=social">
@@ -91,7 +91,8 @@
   </div>
 
   <div class="note">
-    💬 인스타그램 릴스 <b>댓글에 [사주] · [타로] · [링크] · [운세]</b> 중 하나를 남겨주시면, 클릭해서 바로 열 수 있는 링크를 DM으로 보내드려요.
+    💬 인스타그램 릴스 <b>댓글에 [사주] · [타로] · [링크] · [운세]</b> 중 하나를 남겨주시면, 클릭해서 바로 열 수 있는 링크를 DM으로 보내드려요.<br>
+    스레드에서는 프로필 링크인 이 페이지에서 바로 열면 돼요.
   </div>
 
   <footer>
@@ -99,5 +100,21 @@
     운세 콘텐츠는 재미와 자기성찰을 위한 참고용입니다.
   </footer>
 </div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var src = (p.get('utm_source') || 'instagram').toLowerCase();
+  var med = (p.get('utm_medium') || 'social').toLowerCase();
+  var q = '?utm_source=' + encodeURIComponent(src) + '&utm_medium=' + encodeURIComponent(med);
+  document.querySelectorAll('a.card').forEach(function(a){
+    var u = a.getAttribute('href') || '';
+    a.setAttribute('href', u.replace(/\?.*$/, '') + q);
+  });
+  if (src === 'threads') {
+    var lead = document.getElementById('lead');
+    if (lead) lead.textContent = '스레드에서 오셨어요. 둘 다 가입 없이 무료예요 — 궁금한 걸 눌러서 바로 확인해 보세요 👇';
+  }
+})();
+</script>
 </body>
 </html>
