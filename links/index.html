@@ -58,6 +58,21 @@
   .card.free .go{color:var(--accent);border-color:rgba(150,205,176,.45)}
   .free-tag{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:800;color:#0d2b25;
     background:var(--accent);border-radius:999px;padding:1px 7px;vertical-align:1px}
+  .hero-list{display:flex;flex-direction:column;gap:14px}
+  .hero{display:block;text-decoration:none;border-radius:20px;padding:18px 18px 16px;border:1px solid var(--line);
+    background:var(--surface);transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+  .hero:active{transform:scale(.985);background:var(--surface2)}
+  .hero.gold{background:linear-gradient(135deg,rgba(212,185,130,.22),rgba(255,255,255,.04) 62%);border-color:rgba(212,185,130,.68)}
+  .hero.mint{background:linear-gradient(135deg,rgba(150,205,176,.16),rgba(255,255,255,.03) 62%);border-color:rgba(150,205,176,.58)}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .hero-badge{display:inline-block;font-size:11.5px;font-weight:800;color:#241b06;background:var(--gold);border-radius:999px;padding:4px 10px}
+  .hero-badge.mint{color:#0d2b25;background:var(--accent)}
+  .hero-note{font-size:11.5px;color:var(--muted);font-weight:600}
+  .hero-t{display:block;font-size:20.5px;font-weight:800;letter-spacing:-.02em;line-height:1.32;word-break:keep-all}
+  .hero-d{display:block;font-size:12.8px;color:var(--muted);margin-top:6px;line-height:1.55;word-break:keep-all}
+  .hero-cta{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:var(--gold2);
+    border:1px solid rgba(212,185,130,.55);border-radius:999px;padding:8px 14px}
+  .hero.mint .hero-cta{color:var(--accent);border-color:rgba(150,205,176,.55)}
   .note{margin:22px 2px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;
     background:rgba(212,185,130,.04);color:#c9c6bd;font-size:12px;line-height:1.65}
   .note b{color:var(--gold2)}
@@ -72,19 +87,33 @@
     <div><b>TERRY WORKROOM</b><small>@terryworkroom · 실무 AI·SEO·업무 자동화</small></div>
   </header>
 
-  <h1>무료로 시작하는 <em>검색 노출·업무 자동화</em></h1>
-  <p class="lead" id="lead">소상공인·1인사업자를 위한 무료 자가진단과 실무 자료입니다. 필요한 것부터 눌러 확인하세요 👇</p>
+  <h1>검색에 안 보이던 가게를<br><em>오늘 바꾸는 실무 자료</em></h1>
+  <p class="lead" id="lead">소상공인·1인 사업자용 실무 자료입니다. 아래 <b>대표 상품</b>과 <b>무료 1:1 진단</b>부터 먼저 보세요 👇</p>
 
-  <div class="sec">FREE · 먼저 무료로</div>
-  <div class="list">
-    <a class="card free" href="https://terry-1667.github.io/today-card/work/">
-      <span class="ico" aria-hidden="true">🔎</span>
-      <span class="txt">
-        <span class="t">무료 1장 진단 요청<span class="free-tag">무료</span></span>
-        <span class="d">사이트·블로그 주소만 보내면 40개 항목 중 우선순위 3가지를 한 장으로</span>
+  <div class="sec">START HERE · 먼저 볼 2가지</div>
+  <div class="hero-list">
+    <a class="hero gold" href="https://ctee.kr/item/store/130371">
+      <span class="hero-top">
+        <span class="hero-badge">대표 상품 · 2,900원</span>
+        <span class="hero-note">무료 샘플 1쪽 포함</span>
       </span>
-      <span class="go">열기 →</span>
+      <span class="hero-t">네이버 플레이스·AI 검색 노출<br>10분 자가진단</span>
+      <span class="hero-d">24항목 체크 + 복붙 문구 12개 + AI 인용 갭 체크표<br>A4 9쪽 워크북 · 무료 샘플 1쪽부터</span>
+      <span class="hero-cta">샘플·상품 보기 →</span>
     </a>
+    <a class="hero mint" href="https://terry-1667.github.io/today-card/work/">
+      <span class="hero-top">
+        <span class="hero-badge mint">무료</span>
+        <span class="hero-note">1:1 진단 문의</span>
+      </span>
+      <span class="hero-t">무료 1장 진단 요청</span>
+      <span class="hero-d">사이트·블로그 주소만 보내면 40개 항목 중<br>우선순위 3가지를 한 장으로</span>
+      <span class="hero-cta">무료 진단 요청 →</span>
+    </a>
+  </div>
+
+  <div class="sec">FREE · 무료 자료</div>
+  <div class="list">
     <a class="card free" href="https://seofixlab.gumroad.com/l/seo-self-check-kit">
       <span class="ico" aria-hidden="true">📋</span>
       <span class="txt">
@@ -117,7 +146,7 @@
       <span class="ico" aria-hidden="true">🗂️</span>
       <span class="txt">
         <span class="t">크티 — 1인 스튜디오 실무 키트</span>
-        <span class="d">문의 5분 응답 키트 · 급여·서식 세트 · 2027 신년 올인원 키트</span>
+        <span class="d">플레이스·AI 노출 자가진단(2,900원) · 배달앱 마진 엑셀 · 문의 5분 응답 키트</span>
       </span>
       <span class="go">보기 →</span>
     </a>
@@ -173,14 +202,14 @@
   var src = (p.get('utm_source') || 'instagram').toLowerCase();
   var med = (p.get('utm_medium') || 'social').toLowerCase();
   var q = '?utm_source=' + encodeURIComponent(src) + '&utm_medium=' + encodeURIComponent(med);
-  document.querySelectorAll('a.card').forEach(function(a){
+  document.querySelectorAll('a.card, a.hero').forEach(function(a){
     var u = a.getAttribute('href') || '';
-    if (u.indexOf('terry-1667.github.io') !== -1) return; // 내부 페이지는 utm 유지(아래에서 별도 처리)
+    if (u.indexOf('mailto:') === 0 || u.indexOf('#') === 0) return;
     a.setAttribute('href', u.replace(/\?.*$/, '') + q);
   });
   if (src === 'threads') {
     var lead = document.getElementById('lead');
-    if (lead) lead.textContent = '스레드에서 오셨어요. 소상공인·1인사업자를 위한 무료 자가진단과 실무 자료입니다 — 필요한 것부터 눌러 확인하세요 👇';
+    if (lead) lead.textContent = '스레드에서 오셨어요. 아래 대표 상품과 무료 1:1 진단부터 보세요 — 소상공인·1인 사업자용 실무 자료입니다 👇';
   }
 })();
 </script>
