@@ -668,7 +668,7 @@
     $('#sumNet').textContent = won(s.net);
     $('#sumCount').textContent = s.count ? ('이 달 ' + s.count + '건 · 지급 ' + s.count + '회 기준') : '이 달에는 저장한 내역이 없어요.';
     var due = $('#dueLine');
-    if (s.count) { due.hidden = false; due.textContent = '⏰ ' + monthLabel(state.listMonth) + '에 지급한 내역의 원천세 신고·납부: ' + nextDue(state.listMonth) + '까지 (주말·공휴일이면 다음 영업일)'; }
+    if (s.count) { due.hidden = false; due.textContent = '⏰ ' + monthLabel(state.listMonth) + '에 지급한 내역의 원천세 신고·납부: ' + nextDue(state.listMonth) + '까지 (10일이 주말·공휴일이면 다음 영업일 · 공휴일은 홈택스에서 확인)'; }
     else { due.hidden = true; }
 
     var listEl = $('#entryList');
