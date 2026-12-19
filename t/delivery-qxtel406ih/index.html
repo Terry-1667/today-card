@@ -1376,7 +1376,7 @@ function dmCalcVatByType(type, general, simple) {
     vatLine(box, "예상 마진 (고정비 빼기 전)", fmtWon(t.margin));
     vatLine(box, "오늘의 추가 +수입", fmtWon(t.extraIn));
     vatLine(box, "오늘의 추가 −지출", t.extraOut > 0 ? "-" + fmtWon(t.extraOut) : fmtWon(0));
-    vatLine(box, "오늘의 순수익 (예상 마진 + 추가 +/−)", fmtWon(t.net), "total");
+    vatLine(box, "오늘 순수익 (마진 + 추가 +/−)", fmtWon(t.net), "total");
   }
 
   var calQtyViews = [];
