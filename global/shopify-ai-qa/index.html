@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Shopify Product Data &amp; GA4 AI Traffic — Free 12-Point Checklist + JSON-LD &amp; Regex Generators</title>
+<meta name="description" content="Free 1-page checklist: 12 checks for Shopify Product/Offer JSON-LD, variants, SKU/GTIN, canonical, robots.txt AI crawler policy, sitemap and GA4 AI referral channels. Plus a working Product JSON-LD generator, a GA4 AI referral regex generator and a sample audit. No signup, nothing uploaded.">
+<link rel="canonical" href="https://terry-1667.github.io/today-card/global/shopify-ai-qa/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0E6B56">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1613">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://terry-1667.github.io/today-card/global/shopify-ai-qa/">
+<meta property="og:title" content="Shopify Product Data &amp; GA4 AI Traffic — Free 12-Point Checklist + Generators">
+<meta property="og:description" content="12-point Shopify product data checklist, a working Product/ProductGroup JSON-LD generator, a GA4 AI referral regex generator and a sample audit. Free, no signup.">
+<meta property="og:site_name" content="Terry Workroom">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://terry-1667.github.io/today-card/global/shopify-ai-qa/#page",
+      "url": "https://terry-1667.github.io/today-card/global/shopify-ai-qa/",
+      "name": "Shopify Product Data & GA4 AI Traffic — Free 12-Point Checklist + Generators",
+      "description": "Free 1-page checklist (12 checks), a Product/ProductGroup JSON-LD generator, a GA4 AI referral regex generator and an illustrative sample audit.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://terry-1667.github.io/today-card/global/shopify-ai-qa/#site" },
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": { "@type": "Organization", "name": "Terry Workroom", "url": "https://terry-1667.github.io/today-card/links/" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://terry-1667.github.io/today-card/global/shopify-ai-qa/#site",
+      "url": "https://terry-1667.github.io/today-card/global/shopify-ai-qa/",
+      "name": "Terry Workroom — Free Shopify + GA4 QA Tool",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Shopify Product Data & GA4 AI Traffic Checklist + Generators",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in your browser)",
+      "url": "https://terry-1667.github.io/today-card/global/shopify-ai-qa/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this tool really free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The 1-page PDF, the interactive checklist, the JSON-LD generator and the GA4 regex generator are free, with no email and no signup. Everything runs in your browser and nothing you type is uploaded." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you guarantee rankings, AI citations or Google Merchant Center approval?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Search engines, AI platforms and Merchant Center make those decisions. Structured data helps them read your product data consistently; it does not guarantee rich results, visibility or approval, and we make no claim that any rule becomes mandatory in 2026." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the GA4 channel show every visit from ChatGPT or Perplexity?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The channel separates the AI referrals that GA4 can see by Session source. Some AI apps open links without a referrer, so those visits show as Direct or another source. Treat the AI channel as a floor, not the total." }
+        },
+        {
+          "@type": "Question",
+          "name": "What access do you ask for?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GA4 Viewer to read and audit, or Editor only if you want the channel group created inside your property. For the Deep tier's template change, a Shopify collaborator request code with a theme export/backup first. Never a password, 2FA code or Shopify admin login, and never Owner." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is structured data mandatory in 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We make no such claim. Structured data is a recommendation from Google and schema.org, and Merchant Center requirements are set by Google and can change. Check Google's current documentation for your category." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the JSON-LD generator work for products with variants?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose the variants mode and you get a ProductGroup with one Product per variant (SKU, GTIN, price, availability, URL) in hasVariant, following the structure Google documents for product variants. Single-product mode outputs one Product with an Offer." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#F2F5F1; --card:#FFFFFF; --card2:#F7FAF8; --ink:#16302A; --muted:#5C6B65; --line:#D8E3DD;
+    --accent:#0E6B56; --accent-ink:#FFFFFF; --accent-soft:#E0F2EC; --accent-line:#A9D6C6; --accent-deep:#0A4F41;
+    --gold-soft:#FFF4D6; --gold-line:#D9A441; --gold-ink:#6B4A00;
+    --danger:#B42318; --danger-soft:#FDECEA; --good:#0E6B56; --good-soft:#E0F2EC;
+    --shadow:0 1px 2px rgba(18,59,52,.06), 0 8px 22px rgba(18,59,52,.05);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E1412; --card:#16211D; --card2:#1B2823; --ink:#EAF1EE; --muted:#9DB0A8; --line:#2A3B34;
+      --accent:#4FC3A1; --accent-ink:#07231C; --accent-soft:#16332A; --accent-line:#2E5C4D; --accent-deep:#8FE0C6;
+      --gold-soft:#33290F; --gold-line:#8A6A24; --gold-ink:#F3D48A;
+      --danger:#FF9B8A; --danger-soft:#3A1D16; --good:#6FD3B4; --good-soft:#16332A;
+      --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.5;padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header.top{padding:24px 0 6px}
+  .brand{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+  h1{margin:0 0 8px;font-size:clamp(26px,7.2vw,34px);line-height:1.15;letter-spacing:-.022em}
+  .lead{margin:0;font-size:14.5px;color:var(--muted)}
+  .lead b{color:var(--ink);font-weight:700}
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-deep);font-size:12.5px;font-weight:700}
+  main{padding-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .card h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16.5px;letter-spacing:-.01em}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:800;flex:0 0 auto}
+  .hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .hint b{color:var(--ink)}
+  .small{font-size:12px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:14px;
+    background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+  .btn:hover{filter:brightness(1.05)}
+  .btn.ghost{background:var(--card2);color:var(--accent-deep);border:1.5px solid var(--accent-line)}
+  .btn:focus-visible, label.chk:focus-within, textarea:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--accent-line);outline-offset:2px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .dl{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+  .dl .t{font-weight:800;font-size:15px}
+  .dl .d{font-size:13px;color:var(--muted)}
+  .prog{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+  .bar{flex:1;height:10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+  #progText{font-size:13px;font-weight:800;white-space:nowrap}
+  ul.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  label.chk{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);
+    background:var(--card2);cursor:pointer;min-height:44px}
+  label.chk input{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+  label.chk .n{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);
+    border-radius:8px;padding:2px 7px;margin-top:1px}
+  label.chk .hd2{display:flex;gap:8px;align-items:flex-start;min-width:0}
+  label.chk .tt{display:block;font-size:14px;font-weight:800;line-height:1.35;min-width:0}
+  label.chk .dd{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  label.chk:has(input:checked){border-color:var(--accent-line);background:var(--accent-soft)}
+  label.chk:has(input:checked) .tt{text-decoration:line-through;text-decoration-thickness:1px}
+  .status{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:13px}
+  .status.warn{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-ink)}
+  .status.err{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+  .status:empty{display:none}
+  .grid{display:grid;gap:10px;margin-top:6px}
+  @media (min-width:600px){ .grid.two{grid-template-columns:1fr 1fr} }
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:12.5px;font-weight:800}
+  .field .sub{font-weight:400;color:var(--muted)}
+  input[type=text], input[type=url], select, textarea{width:100%;min-height:46px;padding:11px 12px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px;font-family:inherit}
+  textarea{min-height:110px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+  textarea:focus, input:focus, select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  pre.out{margin:10px 0 0;padding:12px;border-radius:13px;border:1.5px solid var(--line);background:var(--card2);
+    color:var(--ink);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;max-height:340px}
+  pre.out:empty{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card2);font-size:12.5px;font-weight:700;cursor:pointer}
+  .chip input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+  .chip span.dm{font-weight:400;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
+  .chip:has(input:checked){border-color:var(--accent-line);background:var(--accent-soft)}
+  ol.steps{margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.6}
+  ol.steps b{color:var(--ink)}
+  .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .mini button{min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);
+    color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer}
+  .audit{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .au{display:flex;flex-direction:column;gap:4px;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card2)}
+  .au .hd{display:flex;align-items:flex-start;gap:8px}
+  .au .no{flex:none;font-size:12px;font-weight:800;color:var(--muted);padding-top:1px}
+  .au .nm{flex:1;min-width:0;font-size:13.5px;font-weight:800;line-height:1.35}
+  .au .fd{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .st{flex:none;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .st.pass{background:var(--good-soft);color:var(--good)}
+  .st.fix{background:var(--danger-soft);color:var(--danger)}
+  .st.rev{background:var(--gold-soft);color:var(--gold-ink)}
+  .tiers{display:grid;gap:10px;margin-top:10px}
+  @media (min-width:600px){ .tiers{grid-template-columns:repeat(3,1fr)} }
+  .tier{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--card2)}
+  .tier.hl{border-color:var(--accent-line);background:var(--accent-soft)}
+  .tier .n{font-weight:800;font-size:14px}
+  .tier .p{font-weight:800;font-size:20px;margin:2px 0 4px}
+  .tier .d{font-size:12px;color:var(--muted);line-height:1.45}
+  details.faq{border-top:1px dashed var(--line);padding:2px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;min-height:44px;font-size:14px;font-weight:800}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:700;line-height:1}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.55}
+  .foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  .foot a{color:var(--accent-deep)}
+  a{color:var(--accent-deep)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">TERRY WORKROOM · FREE SHOPIFY + GA4 TOOL</p>
+    <h1>Shopify product data &amp; GA4 AI traffic: 12-point checklist</h1>
+    <p class="lead">A free, hands-on toolkit: tick the <b>12-point checklist</b>, generate a <b>Product / ProductGroup JSON-LD</b> block, build a <b>GA4 AI referral regex</b>, and look through a <b>sample audit</b> of a demo store. No signup, and nothing you type leaves your browser.</p>
+    <span class="pill">Free · No signup · Runs in your browser</span>
+  </header>
+
+  <main>
+    <section class="card" id="checklist-pdf">
+      <h2><span class="step">1</span>Free checklist (PDF, 1 page)</h2>
+      <div class="dl">
+        <span class="t">Shopify Product Data &amp; GA4 AI Traffic — 12-Point Checklist</span>
+        <span class="d">One page: 12 checks with how to verify each one, print tick boxes, and the link to this page.</span>
+      </div>
+      <div class="btnrow">
+        <a class="btn" href="./shopify-product-data-ga4-ai-checklist.pdf" download id="pdfDownload">Download the free checklist (PDF)</a>
+        <a class="btn ghost" href="./shopify-product-data-ga4-ai-checklist.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+      </div>
+      <p class="hint"><b>Only have 5 minutes?</b> Open one product page, view the source, and search for <code>application/ld+json</code>. Then open <b>yoursite.com/robots.txt</b> and <b>yoursite.com/sitemap.xml</b>. Items 1, 2 and 9 below cover the most common gaps.</p>
+    </section>
+
+    <section class="card" id="checklist">
+      <h2><span class="step">2</span>Interactive 12-point checklist</h2>
+      <p class="hint" style="margin-top:0">Tick each box as you verify it. Ticks are saved only in this browser (localStorage) — nothing is sent anywhere.</p>
+      <div class="prog" aria-hidden="true">
+        <div class="bar"><i id="progBar"></i></div>
+        <span id="progText">0 / 12 checked</span>
+      </div>
+      <p class="sr" id="progLive" aria-live="polite"></p>
+      <ul class="check" id="checkItems"></ul>
+      <div class="status" id="checkMsg" hidden></div>
+      <div class="btnrow">
+        <button class="btn ghost" id="checkReset" type="button">Reset ticks</button>
+      </div>
+    </section>
+
+    <section class="card" id="jsonld">
+      <h2><span class="step">3</span>JSON-LD generator — Product / ProductGroup</h2>
+      <p class="hint" style="margin-top:0">Fill in your product, press <b>Generate</b>, then copy the <code>&lt;script type="application/ld+json"&gt;</code> block into your Shopify product template (or hand it to your developer). Validation messages tell you what is missing — nothing is uploaded.</p>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="jMode">Product type</label>
+          <select id="jMode">
+            <option value="single">Single product (one Offer)</option>
+            <option value="variants" selected>Product with variants (ProductGroup → hasVariant)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="jCurrency">Currency (ISO 4217)</label>
+          <select id="jCurrency">
+            <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+            <option value="CAD">CAD</option><option value="AUD">AUD</option><option value="JPY">JPY</option>
+            <option value="KRW">KRW</option><option value="INR">INR</option><option value="SEK">SEK</option>
+            <option value="CHF">CHF</option><option value="SGD">SGD</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="jUrl">Product URL <span class="sub">(required · https://…/products/handle)</span></label>
+          <input type="url" id="jUrl" inputmode="url" autocomplete="off" placeholder="https://www.example.com/products/classic-logo-tee">
+        </div>
+        <div class="field">
+          <label for="jName">Product name <span class="sub">(required)</span></label>
+          <input type="text" id="jName" autocomplete="off" placeholder="Classic Logo Tee">
+        </div>
+        <div class="grid two" style="margin-top:0">
+          <div class="field">
+            <label for="jBrand">Brand <span class="sub">(optional)</span></label>
+            <input type="text" id="jBrand" autocomplete="off" placeholder="Northwind Tees">
+          </div>
+          <div class="field" id="groupIdField">
+            <label for="jGroupId">Product group ID <span class="sub">(optional · parent SKU)</span></label>
+            <input type="text" id="jGroupId" autocomplete="off" placeholder="TEE-CLASSIC">
+          </div>
+        </div>
+        <div class="field">
+          <label for="jDesc">Description <span class="sub">(optional)</span></label>
+          <textarea id="jDesc" rows="2" placeholder="Heavyweight 100% cotton unisex tee with a chest logo."></textarea>
+        </div>
+        <div class="field">
+          <label for="jImages">Image URLs <span class="sub">(optional · one per line)</span></label>
+          <textarea id="jImages" rows="2" spellcheck="false" placeholder="https://www.example.com/cdn/shop/files/classic-logo-tee-front.jpg"></textarea>
+        </div>
+      </div>
+
+      <div id="singleFields" hidden>
+        <div class="grid two">
+          <div class="field">
+            <label for="jPrice">Price <span class="sub">(required · 29.00)</span></label>
+            <input type="text" id="jPrice" inputmode="decimal" autocomplete="off" placeholder="29.00">
+          </div>
+          <div class="field">
+            <label for="jAvail">Availability</label>
+            <select id="jAvail">
+              <option value="InStock">InStock</option><option value="OutOfStock">OutOfStock</option>
+              <option value="PreOrder">PreOrder</option><option value="BackOrder">BackOrder</option>
+              <option value="LimitedAvailability">LimitedAvailability</option><option value="SoldOut">SoldOut</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jSku">SKU <span class="sub">(optional)</span></label>
+            <input type="text" id="jSku" autocomplete="off" placeholder="TEE-CLASSIC-M">
+          </div>
+          <div class="field">
+            <label for="jGtin">GTIN <span class="sub">(optional · 8/12/13/14 digits)</span></label>
+            <input type="text" id="jGtin" inputmode="numeric" autocomplete="off" placeholder="0123456789012">
+          </div>
+        </div>
+      </div>
+
+      <div id="variantFields">
+        <div class="field">
+          <label for="jVariants">Variants <span class="sub">(one line per variant)</span></label>
+          <textarea id="jVariants" rows="4" spellcheck="false" placeholder="TEE-S | 0123456789012 | 29.00 | InStock | Classic Logo Tee — S | https://www.example.com/products/classic-logo-tee?variant=111"></textarea>
+          <span class="hint"><b>Line format:</b> <code>SKU | GTIN | Price | Availability | Variant name (optional) | Variant URL (optional)</code>. Availability: InStock, OutOfStock, PreOrder, BackOrder, LimitedAvailability, SoldOut. GTIN: 8, 12, 13 or 14 digits — leave blank if the product has none; never invent one.</span>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn" id="jGenerate" type="button">Generate JSON-LD</button>
+        <button class="btn ghost" id="jSample" type="button">Load sample product</button>
+      </div>
+      <div class="status" id="jMsg" hidden></div>
+      <pre class="out" id="jOut" aria-live="polite"></pre>
+      <div class="btnrow">
+        <button class="btn" id="jCopy" type="button">Copy &lt;script&gt; block</button>
+        <button class="btn ghost" id="jCopyJson" type="button">Copy JSON only</button>
+      </div>
+      <p class="hint" id="jCopyMsg" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="ga4">
+      <h2><span class="step">4</span>GA4 AI referral regex generator</h2>
+      <p class="hint" style="margin-top:0">GA4 puts visits from ChatGPT, Perplexity and Claude inside <b>Referral</b>. This builds a regex for a custom channel group so AI assistants get their own channel. Pick the assistants you want to include:</p>
+      <div class="chips" id="aiChips"></div>
+      <div class="grid">
+        <div class="field">
+          <label for="rCustom">Extra domains <span class="sub">(optional · comma-separated · e.g. chat.example.ai, copilot.com)</span></label>
+          <input type="text" id="rCustom" inputmode="url" autocomplete="off" placeholder="chat.example.ai">
+        </div>
+      </div>
+      <div class="status" id="rMsg" hidden></div>
+      <pre class="out" id="rOut" aria-live="polite"></pre>
+      <div class="btnrow">
+        <button class="btn" id="rCopy" type="button">Copy regex</button>
+      </div>
+      <p class="hint" id="rCopyMsg" aria-live="polite"></p>
+
+      <div class="grid two" style="margin-top:12px">
+        <div class="field">
+          <label for="rTest">Test a Session source <span class="sub">(optional)</span></label>
+          <input type="text" id="rTest" autocomplete="off" placeholder="chatgpt.com">
+        </div>
+      </div>
+      <div class="mini">
+        <button type="button" data-test="chatgpt.com">chatgpt.com</button>
+        <button type="button" data-test="www.perplexity.ai">www.perplexity.ai</button>
+        <button type="button" data-test="airbnb.com">airbnb.com</button>
+        <button type="button" data-test="notchatgpt.com">notchatgpt.com</button>
+      </div>
+      <div class="status" id="rTestOut" hidden></div>
+
+      <p class="hint" style="margin-top:12px"><b>Where to paste it (GA4, Editor role needed):</b></p>
+      <ol class="steps">
+        <li><b>Admin → Data display → Channel groups</b> → <b>Create new channel group</b> (it starts as a copy of the default group, so your existing channels keep working). Name it e.g. <b>AI Referrals</b>.</li>
+        <li><b>Add new channel</b> → name <b>AI assistants</b> → condition: <b>Session source</b> (shown as Source in some accounts) → <b>matches regex</b> → paste the regex above → Save channel.</li>
+        <li><b>Reorder</b>: move <b>AI assistants</b> above <b>Referral</b>. GA4 puts each session in the first channel it matches, so a channel below Referral stays empty.</li>
+        <li>Save the group, then open <b>Reports → Acquisition → Traffic acquisition</b> and choose <b>AI Referrals</b> as the primary dimension.</li>
+        <li>Custom channel groups apply to reports <b>retroactively</b> (past sessions are re-sorted), but making a group your property's <b>primary</b> channel group only applies going forward. Update the regex when assistants change.</li>
+      </ol>
+      <p class="hint"><b>How GA4 reads it:</b> channel-group regex is a <b>full match</b> and <b>not case-sensitive</b> (RE2 syntax). This pattern is anchored at both ends and allows a subdomain (<code>www.</code>), so it also behaves the same in tools that do a partial match. Google's own Help example regex (<code>^.*ai|…</code>) also catches domains like <code>airbnb.com</code> — this generator uses explicit domains instead. <b>Limit:</b> some AI apps open links without a referrer, so those visits show as Direct or another source. The channel shows the AI referrals GA4 can see — a floor, not the total.</p>
+    </section>
+
+    <section class="card" id="sample-audit">
+      <h2><span class="step">5</span>Sample audit — illustrative example</h2>
+      <p class="hint" style="margin-top:0">A 12-point audit of a made-up demo store — <b>Northwind Tees</b>, product “Classic Logo Tee” — so you can see the format: a status per point, what was found, and the fix. <b>Not a real client and not real measurements</b> — replace with your own store's findings.</p>
+      <div class="status" id="auditSummary"></div>
+      <ul class="audit" id="auditList"></ul>
+    </section>
+
+    <section class="card" id="next">
+      <h2><span class="step">6</span>Want it done for you?</h2>
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted)"><b style="color:var(--ink)">Do it yourself with the free tools above — or have it set up and documented.</b> Fixed-scope setup with a dated snapshot, the evidence for each checklist point, and copy-paste snippets for your theme.</p>
+      <div class="tiers">
+        <div class="tier hl"><div class="n">Starter</div><div class="p">$79</div><div class="d">GA4 AI Referral Channel Group setup + 12-point Product Schema Audit (1 product sample) + copy-paste JSON-LD for that product · PDF report · 3 business days</div></div>
+        <div class="tier"><div class="n">Standard</div><div class="p">$149</div><div class="d">Starter + JSON-LD / variant / SKU / GTIN cleanup for up to 10 key products + GA4 AI Traffic dashboard &amp; 28-day baseline · 5 business days</div></div>
+        <div class="tier"><div class="n">Deep</div><div class="p">$249</div><div class="d">Standard + storewide template schema fix + canonical / feed alignment + GA4 AI attribution &amp; 14-day re-check · up to 7 business days</div></div>
+      </div>
+      <div class="btnrow">
+        <a class="btn" href="https://contra.com/terry_workroom_2oi0elwe/services" id="contraLink" rel="noopener">See Shopify Product Data &amp; GA4 AI Traffic Setup on Contra — from $79</a>
+      </div>
+      <p class="hint"><b>You send:</b> your store URL; GA4 <b>Viewer</b> to audit, or <b>Editor</b> only if you want the channel group created inside your property (you can remove access after delivery). For the Deep tier's template change, a <b>Shopify collaborator request code</b> and your approval of each change — with a theme export/backup first. <b>Never a password, 2FA code or Shopify admin login; never Owner.</b> Prefer no access? Apply the steps and snippets yourself.<br><b>You get:</b> a dated snapshot (date, tool, what was read), a pass / fix / review status per checklist point with evidence, copy-paste JSON-LD or Liquid snippets, and a PDF report.<br><b>Not included:</b> no ranking, traffic, AI-citation or sales guarantee; no Google Merchant Center approval guarantee; no claim that any rule becomes mandatory in 2026; no ongoing monitoring (re-check only); no theme redesign, app development or product copywriting. Fixes for issues outside the agreed scope are quoted before any work (<b>Change Request</b>). Corrections of factual errors or missed items inside the agreed scope are fixed free (<b>Defect</b>).</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>Quick answers</h2>
+      <details class="faq" open>
+        <summary>Is this tool really free?</summary>
+        <p>Yes. The 1-page PDF, the interactive checklist, the JSON-LD generator and the GA4 regex generator are free, with no email and no signup. Everything runs in your browser and nothing you type is uploaded. The PDF is also linked from the service on Contra.</p>
+      </details>
+      <details class="faq">
+        <summary>Do you guarantee rankings, AI citations or Merchant Center approval?</summary>
+        <p>No. Search engines, AI platforms and Merchant Center make those decisions. Structured data helps them read your product data consistently; it does not guarantee rich results, visibility or approval, and we make no claim that any rule becomes mandatory in 2026.</p>
+      </details>
+      <details class="faq">
+        <summary>Will the GA4 channel show every visit from ChatGPT or Perplexity?</summary>
+        <p>No. The channel separates the AI referrals that GA4 can see by Session source. Some AI apps open links without a referrer, so those visits show as Direct or another source. Treat the AI channel as a floor, not the total.</p>
+      </details>
+      <details class="faq">
+        <summary>What access do you ask for?</summary>
+        <p>GA4 Viewer to read and audit, or Editor only if you want the channel group created inside your property. For the Deep tier's template change, a Shopify collaborator request code with a theme export/backup first. Never a password, 2FA code or Shopify admin login, and never Owner.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the JSON-LD generator work for products with variants?</summary>
+        <p>Yes. Variants mode gives you a <code>ProductGroup</code> with one <code>Product</code> per variant (SKU, GTIN, price, availability, URL) in <code>hasVariant</code>, following the structure Google documents for product variants. Single-product mode outputs one <code>Product</code> with an <code>Offer</code>.</p>
+      </details>
+      <details class="faq">
+        <summary>What is “feed alignment” in the Deep tier?</summary>
+        <p>Your Google Merchant Center feed export (price, currency, availability, GTIN, product URL) compared with what the product page and its JSON-LD say — mismatches are listed. Feed management and Merchant Center approval are not included.</p>
+      </details>
+    </section>
+
+    <div class="foot">
+      <p>Terry Workroom — small studio · Siheung-si, South Korea · <a href="https://contra.com/terry_workroom_2oi0elwe/services" rel="noopener">Contra services</a> · <a href="../launch-qa/">Free launch SEO QA tool</a> · <a href="../margin-calc/">Free seller profit calculator</a> · <a href="../../links/">Link hub (Korean)</a></p>
+      <p>Snapshot only — no ranking, traffic, AI-citation or sales guarantee. AI-assisted workflow with human verification.</p>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     1) 12-point checklist (interactive, localStorage)
+     --------------------------------------------------------------- */
+  var CHECKLIST = [
+    { t: 'Product JSON-LD is present and parses',
+      d: 'View the page source and search for application/ld+json. One Product block should contain name, image, description and offers. Paste it into a JSON validator or Google\'s Rich Results Test / Schema Markup Validator.' },
+    { t: 'Offer price & currency match what the shopper sees',
+      d: 'Open the product page logged out. Compare offers.price, priceCurrency and the price shown. A sale price must be the active price — stale or hard-coded prices are the most common mismatch.' },
+    { t: 'Only one Product block — no app duplicates',
+      d: 'Count "@type": "Product" in the source. Review, wishlist and upsell apps often add a second Product with a different price or availability. Keep one source of truth.' },
+    { t: 'Every variant is in the markup',
+      d: 'For multi-variant products use ProductGroup with hasVariant — one Product per variant, each with its own sku, price and availability — or at least one Offer per variant. Variant URLs should be the ?variant= URLs.' },
+    { t: 'SKU and GTIN/barcode filled — no invented numbers',
+      d: 'Shopify admin → Products → Variants: fill SKU and Barcode. Use the real GTIN-8/12/13/14 from the supplier; if a product has no GTIN, leave it out instead of guessing.' },
+    { t: 'Canonical points to the product itself',
+      d: 'View source: <link rel="canonical"> must be https, your own domain, the product handle — not a collection URL, a preview domain or a ?variant= URL.' },
+    { t: 'Image URLs in JSON-LD are absolute and load',
+      d: 'Copy one image URL from the JSON-LD and open it in a new tab. It should be https, return 200 OK, and be the main product image.' },
+    { t: 'Product pages are indexable',
+      d: 'curl -I the product URL: 200 OK, no X-Robots-Tag: noindex, not behind the store password page. View source for <meta name="robots" content="noindex">.' },
+    { t: 'robots.txt lets the crawlers you want',
+      d: 'Open yourdomain.com/robots.txt. Check /products/ and /cdn/ are not blocked for search crawlers, and decide on purpose for AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended). This is a declaration, not proof of access.' },
+    { t: 'Sitemap covers products and only canonical URLs',
+      d: 'Open /sitemap.xml → products_1.xml. It should return 200 OK and list the canonical product URLs — no ?variant= or tag-filter URLs.' },
+    { t: 'GA4: AI assistants get their own channel',
+      d: 'GA4 Admin → Data display → Channel groups → create a group from the default → add channel "AI assistants" → condition: Session source matches regex (use generator 4 below) → reorder above Referral → save. Custom channel groups apply to reports retroactively.' },
+    { t: 'Save a 28-day baseline before you change anything',
+      d: 'Export GA4 Traffic acquisition (sessions, engagement rate, key events) by Session source/medium and landing page for the last 28 days. Compare again 14 days after the change. Some AI apps strip the referrer, so some AI visits show as Direct — no setup captures 100%.' }
+  ];
+  var STORE_KEY = 'shopifyAiQaChecklistV1';
+  var itemsEl = document.getElementById('checkItems');
+  var progText = document.getElementById('progText');
+  var progBar = document.getElementById('progBar');
+  var progLive = document.getElementById('progLive');
+  var checkMsg = document.getElementById('checkMsg');
+
+  function loadState(){
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var a = JSON.parse(raw);
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function saveState(arr){
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  var state = loadState();
+
+  CHECKLIST.forEach(function(item, i){
+    var lab = document.createElement('label');
+    lab.className = 'chk';
+    lab.setAttribute('for', 'chk' + i);
+    var inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.id = 'chk' + i; inp.checked = !!state[i];
+    var box = document.createElement('span');
+    box.innerHTML = '<span class="hd2"><span class="n">' + (i + 1) + '</span><span class="tt"></span></span><span class="dd"></span>';
+    box.querySelector('.tt').textContent = item.t;
+    box.querySelector('.dd').textContent = item.d;
+    lab.appendChild(inp); lab.appendChild(box);
+    inp.addEventListener('change', function(){
+      state[i] = inp.checked;
+      saveState(state);
+      renderProgress();
+    });
+    itemsEl.appendChild(lab);
+  });
+
+  function renderProgress(){
+    var n = 0;
+    for (var i = 0; i < CHECKLIST.length; i++) if (state[i]) n++;
+    progText.textContent = n + ' / ' + CHECKLIST.length + ' checked';
+    progBar.style.width = Math.round(n * 100 / CHECKLIST.length) + '%';
+    progLive.textContent = n + ' of ' + CHECKLIST.length + ' checklist items checked.';
+    if (n === CHECKLIST.length) {
+      checkMsg.hidden = false;
+      checkMsg.className = 'status';
+      checkMsg.innerHTML = '<b>All 12 checked.</b> Keep the dated snapshot, re-check the same items in 14 days, and compare against your 28-day baseline.';
+    } else {
+      checkMsg.hidden = true;
+      checkMsg.textContent = '';
+    }
+  }
+  document.getElementById('checkReset').addEventListener('click', function(){
+    state = [];
+    saveState(state);
+    var boxes = itemsEl.querySelectorAll('input[type=checkbox]');
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    renderProgress();
+  });
+  renderProgress();
+
+  /* ---------------------------------------------------------------
+     2) JSON-LD generator
+     --------------------------------------------------------------- */
+  var AVAIL = ['InStock','OutOfStock','PreOrder','BackOrder','LimitedAvailability','SoldOut','Discontinued'];
+  var GTIN_PROP = { 8: 'gtin8', 12: 'gtin12', 13: 'gtin13', 14: 'gtin14' };
+
+  function availUrl(v){
+    v = String(v || '').trim();
+    if (!v) return 'https://schema.org/InStock';
+    if (/^https?:\/\//i.test(v)) v = v.replace(/^https?:\/\/(www\.)?schema\.org\//i, '');
+    for (var i = 0; i < AVAIL.length; i++) {
+      if (AVAIL[i].toLowerCase() === v.toLowerCase()) return 'https://schema.org/' + AVAIL[i];
+    }
+    return null;
+  }
+  function parsePrice(p){
+    p = String(p || '').trim().replace(/,/g, '');
+    if (!/^\d+(\.\d{1,2})?$/.test(p)) return null;
+    var n = Number(p);
+    if (!isFinite(n) || n <= 0) return null;
+    return n;
+  }
+  function gtinProp(raw, warn, where){
+    var g = String(raw || '').trim().replace(/[\s-]/g, '');
+    if (!g) return null;
+    if (!/^\d+$/.test(g) || !GTIN_PROP[g.length]) {
+      warn.push(where + ': GTIN "' + raw + '" is not 8, 12, 13 or 14 digits — skipped (do not invent a GTIN).');
+      return null;
+    }
+    return { prop: GTIN_PROP[g.length], val: g };
+  }
+  function cleanUrl(u){
+    u = String(u || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return u;
+  }
+
+  function buildJsonLd(){
+    var errors = [], warns = [];
+    var mode = document.getElementById('jMode').value;
+    var url = cleanUrl(document.getElementById('jUrl').value);
+    var name = document.getElementById('jName').value.trim();
+    var brand = document.getElementById('jBrand').value.trim();
+    var desc = document.getElementById('jDesc').value.trim();
+    var currency = document.getElementById('jCurrency').value;
+    var images = document.getElementById('jImages').value.split(/\r?\n/).map(function(s){ return cleanUrl(s.trim()); }).filter(Boolean);
+
+    if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(url)) errors.push('Product URL is required (e.g. https://www.example.com/products/handle).');
+    else if (!/^https:\/\//i.test(url)) warns.push('Product URL is not https — use your live https URL.');
+    if (!name) errors.push('Product name is required.');
+    images.forEach(function(im, i){ if (!/^https:\/\//i.test(im)) warns.push('Image ' + (i+1) + ' is not https.'); });
+
+    var obj = { '@context': 'https://schema.org' };
+    if (errors.length) return { errors: errors, warns: warns, obj: null, json: '', script: '' };
+
+    if (mode === 'single') {
+      var price = parsePrice(document.getElementById('jPrice').value);
+      if (price === null) errors.push('Price must be a number greater than 0, like 29.00.');
+      var av = availUrl(document.getElementById('jAvail').value);
+      if (!av) errors.push('Unknown availability.');
+      var sku = document.getElementById('jSku').value.trim();
+      var gp = gtinProp(document.getElementById('jGtin').value, warns, 'Product');
+      if (errors.length) return { errors: errors, warns: warns, obj: null, json: '', script: '' };
+      obj['@type'] = 'Product';
+      obj.name = name;
+      obj.url = url;
+      if (images.length) obj.image = images;
+      if (desc) obj.description = desc;
+      if (brand) obj.brand = { '@type': 'Brand', name: brand };
+      if (sku) obj.sku = sku;
+      if (gp) obj[gp.prop] = gp.val;
+      var offer = { '@type': 'Offer', url: url, price: price, priceCurrency: currency, availability: av, itemCondition: 'https://schema.org/NewCondition' };
+      obj.offers = offer;
+    } else {
+      var groupId = document.getElementById('jGroupId').value.trim();
+      var lines = document.getElementById('jVariants').value.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+      if (!lines.length) errors.push('Add at least one variant line (SKU | GTIN | Price | Availability | Variant name | Variant URL).');
+      if (errors.length) return { errors: errors, warns: warns, obj: null, json: '', script: '' };
+      if (!groupId) {
+        var seg = url.replace(/\/+$/, '').split('/').pop() || 'product';
+        groupId = seg;
+      }
+      var variants = [];
+      lines.forEach(function(line, idx){
+        var p = line.split('|').map(function(s){ return s.trim(); });
+        var where = 'Variant line ' + (idx + 1);
+        var vSku = p[0] || '';
+        var vGtin = p[1] || '';
+        var vPrice = parsePrice(p[2]);
+        var vAvail = availUrl(p[3]);
+        var vName = p[4] || '';
+        var vUrl = cleanUrl(p[5] || '');
+        if (!vSku) warns.push(where + ': SKU is empty — each variant should have a unique SKU.');
+        if (vPrice === null) { errors.push(where + ': price "' + (p[2] || '') + '" is not a valid number greater than 0.'); return; }
+        if (!vAvail) { warns.push(where + ': availability "' + (p[3] || '') + '" not recognised — using InStock.'); vAvail = 'https://schema.org/InStock'; }
+        var vgp = gtinProp(vGtin, warns, where);
+        var v = { '@type': 'Product', name: vName || (name + (vSku ? ' — ' + vSku : '')) };
+        if (vSku) v.sku = vSku;
+        if (vgp) v[vgp.prop] = vgp.val;
+        if (!vUrl) vUrl = url;
+        v.offers = { '@type': 'Offer', url: vUrl, price: vPrice, priceCurrency: currency, availability: vAvail, itemCondition: 'https://schema.org/NewCondition' };
+        if (!p[5]) warns.push(where + ': no variant URL — using the product URL. Add the Shopify ?variant= URL for best results.');
+        variants.push(v);
+      });
+      if (errors.length) return { errors: errors, warns: warns, obj: null, json: '', script: '' };
+      obj['@type'] = 'ProductGroup';
+      obj.name = name;
+      obj.url = url;
+      obj.productGroupID = groupId;
+      if (images.length) obj.image = images;
+      if (desc) obj.description = desc;
+      if (brand) obj.brand = { '@type': 'Brand', name: brand };
+      obj.hasVariant = variants;
+    }
+
+    var json = JSON.stringify(obj, null, 2);
+    var open = '<' + 'script type="application/ld+json">';
+    var close = '<' + '/script>';
+    return { errors: [], warns: warns, obj: obj, json: json, script: open + '\n' + json + '\n' + close };
+  }
+
+  var jOut = document.getElementById('jOut');
+  var jMsg = document.getElementById('jMsg');
+  var jCopyMsg = document.getElementById('jCopyMsg');
+  var lastJsonLd = { json: '', script: '' };
+
+  function renderJsonLd(res){
+    jMsg.hidden = false;
+    if (res.errors.length) {
+      jMsg.className = 'status err';
+      jMsg.innerHTML = '<b>Not generated — fix:</b> ' + res.errors.map(function(e){ return escapeHtml(e); }).join(' ');
+      jOut.textContent = '';
+      lastJsonLd = { json: '', script: '' };
+      return;
+    }
+    jMsg.className = res.warns.length ? 'status warn' : 'status';
+    var kind = res.obj['@type'] === 'ProductGroup'
+      ? ('ProductGroup with ' + res.obj.hasVariant.length + ' variant' + (res.obj.hasVariant.length === 1 ? '' : 's'))
+      : 'Product with 1 Offer';
+    var html = '<b>Generated:</b> ' + kind + ' · valid JSON · ' + res.script.length + ' characters.';
+    if (res.warns.length) html += '<br><b>Check:</b><br>• ' + res.warns.map(escapeHtml).join('<br>• ');
+    jMsg.innerHTML = html;
+    jOut.textContent = res.script;
+    lastJsonLd = { json: res.json, script: res.script };
+    jCopyMsg.textContent = '';
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; });
+  }
+  function syncMode(){
+    var m = document.getElementById('jMode').value;
+    document.getElementById('singleFields').hidden = (m !== 'single');
+    document.getElementById('variantFields').hidden = (m !== 'variants');
+    document.getElementById('groupIdField').style.visibility = (m === 'variants') ? 'visible' : 'hidden';
+  }
+  document.getElementById('jMode').addEventListener('change', function(){ syncMode(); jCopyMsg.textContent=''; });
+  document.getElementById('jGenerate').addEventListener('click', function(){ renderJsonLd(buildJsonLd()); });
+
+  document.getElementById('jSample').addEventListener('click', function(){
+    document.getElementById('jMode').value = 'variants';
+    syncMode();
+    document.getElementById('jUrl').value = 'https://www.example.com/products/classic-logo-tee';
+    document.getElementById('jName').value = 'Classic Logo Tee';
+    document.getElementById('jBrand').value = 'Northwind Tees';
+    document.getElementById('jGroupId').value = 'TEE-CLASSIC';
+    document.getElementById('jDesc').value = 'Heavyweight 100% cotton unisex tee with a chest logo.';
+    document.getElementById('jImages').value = 'https://www.example.com/cdn/shop/files/classic-logo-tee-front.jpg';
+    document.getElementById('jCurrency').value = 'USD';
+    document.getElementById('jVariants').value = [
+      'TEE-S | 0123456789012 | 29.00 | InStock | Classic Logo Tee — S | https://www.example.com/products/classic-logo-tee?variant=111',
+      'TEE-M | 0123456789029 | 29.00 | InStock | Classic Logo Tee — M | https://www.example.com/products/classic-logo-tee?variant=222',
+      'TEE-L | 0123456789036 | 29.00 | OutOfStock | Classic Logo Tee — L | https://www.example.com/products/classic-logo-tee?variant=333'
+    ].join('\n');
+    document.getElementById('jPrice').value = '29.00';
+    document.getElementById('jSku').value = 'TEE-CLASSIC-M';
+    document.getElementById('jGtin').value = '0123456789029';
+    renderJsonLd(buildJsonLd());
+  });
+
+  function copyText(text, okMsg, btn){
+    if (!text) { jCopyMsg.textContent = 'Nothing to copy yet — press Generate first.'; return; }
+    function done(ok){
+      if (btn) {
+        var old = btn.getAttribute('data-old') || btn.textContent;
+        btn.setAttribute('data-old', old);
+        btn.textContent = ok ? 'Copied ✓' : old;
+        if (ok) setTimeout(function(){ btn.textContent = old; }, 1800);
+      }
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+      if (!ok && okMsg === 'jcopy') jCopyMsg.textContent = 'Copy failed — select the text in the box and copy it manually.';
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+  }
+
+  document.getElementById('jCopy').addEventListener('click', function(){
+    if (!lastJsonLd.script) { jCopyMsg.textContent = 'Nothing to copy yet — press Generate first.'; return; }
+    copyText(lastJsonLd.script, 'jcopy', this);
+    jCopyMsg.textContent = 'Copied the <script type="application/ld+json"> block — paste it into your product template.';
+  });
+  document.getElementById('jCopyJson').addEventListener('click', function(){
+    if (!lastJsonLd.json) { jCopyMsg.textContent = 'Nothing to copy yet — press Generate first.'; return; }
+    copyText(lastJsonLd.json, 'jcopy', this);
+    jCopyMsg.textContent = 'Copied the JSON only.';
+  });
+
+  /* ---------------------------------------------------------------
+     3) GA4 AI referral regex generator
+     --------------------------------------------------------------- */
+  var AI_SERVICES = [
+    { id: 'chatgpt', name: 'ChatGPT', domains: ['chatgpt.com', 'chat.openai.com'], on: true },
+    { id: 'perplexity', name: 'Perplexity', domains: ['perplexity.ai'], on: true },
+    { id: 'claude', name: 'Claude', domains: ['claude.ai'], on: true },
+    { id: 'gemini', name: 'Gemini', domains: ['gemini.google.com', 'bard.google.com'], on: true },
+    { id: 'copilot', name: 'Microsoft Copilot', domains: ['copilot.microsoft.com'], on: true },
+    { id: 'grok', name: 'Grok', domains: ['grok.com'], on: true },
+    { id: 'deepseek', name: 'DeepSeek', domains: ['chat.deepseek.com'], on: true },
+    { id: 'mistral', name: 'Mistral Le Chat', domains: ['chat.mistral.ai'], on: true },
+    { id: 'metaai', name: 'Meta AI', domains: ['meta.ai'], on: true },
+    { id: 'poe', name: 'Poe', domains: ['poe.com'], on: true },
+    { id: 'you', name: 'You.com', domains: ['you.com'], on: true }
+  ];
+  var chipsEl = document.getElementById('aiChips');
+  AI_SERVICES.forEach(function(s, i){
+    var lab = document.createElement('label');
+    lab.className = 'chip';
+    var inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.checked = s.on; inp.id = 'ai' + i; inp.setAttribute('data-ai', s.id);
+    inp.addEventListener('change', function(){ s.on = inp.checked; renderRegex(); });
+    var txt = document.createElement('span');
+    txt.textContent = s.name + ' ';
+    var dm = document.createElement('span'); dm.className = 'dm'; dm.textContent = s.domains.join(' · ');
+    lab.appendChild(inp); lab.appendChild(txt); lab.appendChild(dm);
+    chipsEl.appendChild(lab);
+  });
+
+  function normalizeDomain(d){
+    return String(d).toLowerCase().trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '').replace(/[^a-z0-9.-]/g, '');
+  }
+  function escapeRegex(s){
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function buildRegex(){
+    var doms = [];
+    AI_SERVICES.forEach(function(s){ if (s.on) s.domains.forEach(function(d){ doms.push(d); }); });
+    var custom = document.getElementById('rCustom').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    custom.forEach(function(c){
+      var d = normalizeDomain(c);
+      if (d && doms.indexOf(d) === -1) doms.push(d);
+    });
+    var uniq = [];
+    doms.forEach(function(d){ if (d && uniq.indexOf(d) === -1) uniq.push(d); });
+    if (!uniq.length) return { regex: '', count: 0, empty: true };
+    var regex = '^(.*\\.)?(' + uniq.map(escapeRegex).join('|') + ')$';
+    return { regex: regex, count: uniq.length, empty: false };
+  }
+
+  var rOut = document.getElementById('rOut');
+  var rMsg = document.getElementById('rMsg');
+  var rTest = document.getElementById('rTest');
+  var rTestOut = document.getElementById('rTestOut');
+  var rCopyMsg = document.getElementById('rCopyMsg');
+  var currentRegex = '';
+
+  function renderRegex(){
+    var r = buildRegex();
+    currentRegex = r.regex;
+    rMsg.hidden = false;
+    if (r.empty) {
+      rMsg.className = 'status warn';
+      rMsg.innerHTML = 'Pick at least one assistant or add a custom domain.';
+      rOut.textContent = '';
+    } else {
+      rMsg.className = 'status';
+      rMsg.innerHTML = '<b>' + r.count + ' domain' + (r.count === 1 ? '' : 's') + '</b> · ' + r.regex.length + ' characters · paste into: <b>Session source → matches regex</b>';
+      rOut.textContent = r.regex;
+    }
+    rCopyMsg.textContent = '';
+    renderRegexTest();
+  }
+  function renderRegexTest(){
+    var v = rTest.value.trim();
+    if (!v) { rTestOut.hidden = true; rTestOut.textContent = ''; return; }
+    rTestOut.hidden = false;
+    if (!currentRegex) { rTestOut.className = 'status warn'; rTestOut.textContent = 'No regex to test — pick at least one assistant.'; return; }
+    var src = v.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
+    var ok = false;
+    try { ok = new RegExp(currentRegex, 'i').test(v.toLowerCase()) || new RegExp(currentRegex, 'i').test(src); } catch (e) { ok = false; }
+    if (ok) { rTestOut.className = 'status'; rTestOut.innerHTML = 'Match — <b>' + escapeHtml(v) + '</b> would land in the <b>AI assistants</b> channel.'; }
+    else { rTestOut.className = 'status warn'; rTestOut.innerHTML = 'No match — <b>' + escapeHtml(v) + '</b> stays in its regular channel (e.g. Referral).'; }
+  }
+  document.getElementById('rCustom').addEventListener('input', renderRegex);
+  rTest.addEventListener('input', renderRegexTest);
+  Array.prototype.forEach.call(document.querySelectorAll('.mini button[data-test]'), function(b){
+    b.addEventListener('click', function(){ rTest.value = b.getAttribute('data-test'); renderRegexTest(); });
+  });
+  document.getElementById('rCopy').addEventListener('click', function(){
+    if (!currentRegex) { rCopyMsg.textContent = 'Nothing to copy yet — pick at least one assistant.'; return; }
+    var btn = this;
+    function done(ok){
+      var old = btn.getAttribute('data-old') || btn.textContent;
+      btn.setAttribute('data-old', old);
+      btn.textContent = ok ? 'Copied ✓' : old;
+      if (ok) setTimeout(function(){ btn.textContent = old; }, 1800);
+      rCopyMsg.textContent = ok ? 'Copied — paste it into the GA4 channel condition.' : 'Copy failed — select the regex above and copy it manually.';
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = currentRegex; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentRegex).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+  });
+  renderRegex();
+
+  /* ---------------------------------------------------------------
+     4) Sample audit (illustrative)
+     --------------------------------------------------------------- */
+  var SAMPLE = [
+    { s: 'pass', f: 'One Product block in the page source; parses as valid JSON. name, image, description and offers present.' },
+    { s: 'fix',  f: 'JSON-LD says price 29.00, but the logged-out page shows $24.00 (sale). The template prints the compare-at price — output the current price (24.00) in offers.price.' },
+    { s: 'fix',  f: 'A review app adds a second Product block that still says availability InStock for a sold-out variant. Remove the app\'s Product block or turn off its schema output.' },
+    { s: 'fix',  f: '3 variants (S / M / L) exist, but the markup has one generic offer with no size. Rebuild as ProductGroup → hasVariant, one Product per variant with its own sku, price, availability and ?variant= URL.' },
+    { s: 'fix',  f: 'SKU filled on 2 of 3 variants; Barcode empty on all 3. Fill the real SKUs and supplier GTIN-13s; leave blank where no GTIN exists — never invent one.' },
+    { s: 'pass', f: 'Canonical is https://northwindtees.example/products/classic-logo-tee — self-referencing; variant links canonicalize to the product.' },
+    { s: 'pass', f: '3 image URLs in JSON-LD; all absolute https and return 200.' },
+    { s: 'pass', f: 'curl -I → 200 OK; no noindex meta or X-Robots-Tag; storefront not password-protected.' },
+    { s: 'rev',  f: 'robots.txt has only "User-agent: * / Allow: /" with no rule for AI crawlers. Decide per crawler on purpose (allow or block), then re-check — this is a declaration, not proof of access.' },
+    { s: 'pass', f: '/sitemap.xml returns 200 → products_1.xml lists the product once in canonical form.' },
+    { s: 'fix',  f: 'No custom channel group yet: AI referrals sit inside "Referral". Create the group "AI Referrals" → channel "AI assistants" → Session source matches regex → move it above Referral.' },
+    { s: 'fix',  f: 'No baseline saved. Export 28 days of Traffic acquisition by Session source/medium and landing page before editing anything.' }
+  ];
+  var STATUS_LABEL = { pass: 'PASS', fix: 'FIX', rev: 'REVIEW' };
+  var auditEl = document.getElementById('auditList');
+  var counts = { pass: 0, fix: 0, rev: 0 };
+  SAMPLE.forEach(function(row, i){
+    counts[row.s]++;
+    var li = document.createElement('li');
+    li.className = 'au';
+    var hd = document.createElement('div'); hd.className = 'hd';
+    var no = document.createElement('span'); no.className = 'no'; no.textContent = '#' + (i + 1);
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = CHECKLIST[i].t;
+    var st = document.createElement('span'); st.className = 'st ' + row.s; st.textContent = STATUS_LABEL[row.s];
+    hd.appendChild(no); hd.appendChild(nm); hd.appendChild(st);
+    var fd = document.createElement('div'); fd.className = 'fd'; fd.textContent = row.f;
+    li.appendChild(hd); li.appendChild(fd);
+    li.setAttribute('data-status', row.s);
+    auditEl.appendChild(li);
+  });
+  var as = document.getElementById('auditSummary');
+  as.innerHTML = '<b>Sample result:</b> ' + counts.pass + ' PASS · ' + counts.fix + ' FIX · ' + counts.rev + ' REVIEW (out of 12). Illustrative only.';
+
+  syncMode();
+
+  /* expose for tests */
+  window.__shopifyQa = {
+    CHECKLIST: CHECKLIST,
+    buildJsonLd: buildJsonLd,
+    buildRegex: buildRegex,
+    AI_SERVICES: AI_SERVICES,
+    SAMPLE: SAMPLE,
+    STORE_KEY: STORE_KEY
+  };
+})();
+</script>
+</body>
+</html>
