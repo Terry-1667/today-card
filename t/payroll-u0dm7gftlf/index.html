@@ -239,6 +239,26 @@ html.im-lock, html.im-lock body{overflow:hidden}
 .im-desk-list{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6}
 .im-desk-list li{margin:0 0 4px}
 @media print{ .installbar,.install-modal{display:none!important} }
+
+  /* ===== TW 퍼널 — 48시간 얼리버드 9,900원 ===== */
+  .funnel{background:var(--card);border:1.5px solid var(--accent);border-radius:var(--radius);padding:16px 14px 14px;margin:14px 0 12px}
+  .fn-kicker{display:inline-block;margin:0 0 6px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;letter-spacing:.01em}
+  .fn-title{margin:0 0 6px;font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:900;word-break:keep-all}
+  .fn-title b{color:var(--accent)}
+  .fn-sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .fn-shots{display:grid;gap:10px;margin:0 0 12px}
+  .fn-shots figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e9edf2}
+  .fn-shots img{display:block;width:100%;height:auto}
+  .fn-shots figcaption{padding:7px 10px;font-size:12px;font-weight:700;color:var(--muted);background:var(--card)}
+  .fn-ctas{display:grid;gap:8px}
+  .fn-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800;text-decoration:none;text-align:center;letter-spacing:-.01em}
+  .fn-btn.alt{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+  .fn-btn:active{transform:translateY(1px)}
+  .fn-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .fn-links{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+  .fn-links a{color:var(--accent);font-weight:700;text-decoration:none;margin:0 2px}
+  @media (min-width:620px){ .fn-ctas{grid-template-columns:1fr 1fr} }
+  @media print{ .funnel{display:none!important} }
 </style>
 <!-- TW-PWA HEAD END -->
 </head>
@@ -251,10 +271,10 @@ html.im-lock, html.im-lock body{overflow:hidden}
     <span class="privacy">설치·로그인 없음 · 이 기기에서만 계산<span class="offline-badge" id="offlineBadge" hidden></span></span>
     <p class="license">© 테리워크룸 · 구매자 본인·사업장 내부 사용 전용 · 무단 재배포/재판매 금지</p>
 
-    <a class="xlsxbar" id="xlsxDownload" href="./01_급여_주휴_연차_퇴직금_자동계산.xlsx" download="01_급여_주휴_연차_퇴직금_자동계산.xlsx" aria-label="최신 PC 엑셀 파일(.xlsx) 바로 받기">
+    <a class="xlsxbar" id="xlsxDownload" href="https://ctee.kr/item/store/129288?utm_source=calc&utm_medium=web&utm_campaign=earlybird_9900&utm_content=payroll" target="_blank" rel="noopener" aria-label="PC 엑셀 9,900원 얼리버드로 받기">
       <span class="xb-ic" aria-hidden="true">📥</span>
-      <span class="xb-txt"><span class="xb-t">최신 PC 엑셀(.xlsx) 바로 받기</span><span class="xb-s">급여·주휴·연차·퇴직금 자동계산 엑셀 · 무료</span></span>
-      <span class="xb-go">받기 ↓</span>
+      <span class="xb-txt"><span class="xb-t">PC 엑셀(.xlsx) 9,900원 얼리버드로 받기</span><span class="xb-s">급여·주휴·연차·퇴직금 자동계산 엑셀 · 48시간 한정(12/22 23:00까지)</span></span>
+      <span class="xb-go">받기 →</span>
     </a>
   </header>
 
@@ -471,7 +491,26 @@ html.im-lock, html.im-lock body{overflow:hidden}
         </ul>
       </div>
     </section>
-  </main>
+  
+  <!-- TW-FUNNEL START -->
+  <section class="funnel" id="excelEarlybird" aria-label="엑셀 2종 48시간 얼리버드 9,900원">
+    <p class="fn-kicker">⏰ 48시간 한정 얼리버드 · 2026-12-22(화) 23:00까지</p>
+    <h2 class="fn-title">이 계산 그대로, PC 엑셀(.xlsx)로도 써보세요 — 2종 각 <b>9,900원</b></h2>
+    <p class="fn-sub">위 무료 웹 계산기는 계속 0원이에요. PC에서 메뉴·직원을 한 표에 정리하거나 기록을 남기고 싶을 때만 엑셀을 받으시면 돼요. (매크로 없는 표준 함수)</p>
+    <div class="fn-shots">
+      <figure><img loading="lazy" src="../../assets/funnel/excel-preview-delivery-margin.png" width="1600" height="505" alt="배달앱 3사 마진 엑셀 미리보기 — 01_메뉴별 마진 시트"><figcaption>배달앱 마진 엑셀 · 01_메뉴별 마진</figcaption></figure>
+      <figure><img loading="lazy" src="../../assets/funnel/excel-preview-delivery-vat.png" width="1600" height="732" alt="배달앱 마진 엑셀 미리보기 — 03_부가세_예상 시트"><figcaption>배달앱 마진 엑셀 · 03_부가세_예상</figcaption></figure>
+      <figure><img loading="lazy" src="../../assets/funnel/excel-preview-payroll-calc.png" width="1600" height="988" alt="급여·주휴·퇴직금 엑셀 미리보기 — 01_급여계산 시트"><figcaption>급여·퇴직금 엑셀 · 01_급여계산</figcaption></figure>
+    </div>
+    <div class="fn-ctas">
+      <a class="fn-btn" href="https://ctee.kr/item/store/130155?utm_source=calc&utm_medium=web&utm_campaign=earlybird_9900&utm_content=payroll" target="_blank" rel="noopener">배달앱 마진 엑셀 9,900원 →</a>
+      <a class="fn-btn alt" href="https://ctee.kr/item/store/129288?utm_source=calc&utm_medium=web&utm_campaign=earlybird_9900&utm_content=payroll" target="_blank" rel="noopener">급여·퇴직금 엑셀 9,900원 →</a>
+    </div>
+    <p class="fn-note">48시간 얼리버드 종료 후 정상가 — 배달앱 마진 엑셀 14,900원 · 급여 세트 19,000원. 크티(ctee.kr)에서 결제·즉시 다운로드. 무료 웹 계산기는 계속 무료예요.</p>
+    <p class="fn-links">무료 계산기 더 보기: <a href="../delivery-qxtel406ih/">배달앱 마진 계산기</a> · <a href="../calc33-zvgd1d2ozl/">3.3% 계산기</a> · <a href="../../vat-calc/">부가세 계산기</a></p>
+  </section>
+  <!-- TW-FUNNEL END -->
+</main>
 
   <aside class="promo" aria-label="테리워크룸 문의 안내">
     <p class="p-kicker">테리워크룸 · 소상공인 실무 자료</p>
@@ -1403,7 +1442,7 @@ function prCalcSeverance(s) {
       <ul class="im-desk-list">
         <li>이 계산기는 <b>아이폰·갤럭시에서 링크를 열고 홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요. 안내서 PDF의 <b>QR 코드</b>를 휴대폰 카메라로 찍으면 바로 열려요.</li>
         <li>지금 PC라면 <b>Chrome·Edge 주소창 오른쪽의 설치 아이콘</b>(모니터↓ 또는 ⊕)을 누르고 <b>「설치」</b>를 누르면 앱 창으로 열려요.</li>
-        <li>PC에서는 동봉된 <b>엑셀(.xlsx)</b> 파일로도 똑같이 계산할 수 있어요.</li>
+        <li>PC에서는 <b>엑셀(.xlsx)</b>로도 똑같이 계산할 수 있어요. (위 「PC 엑셀 9,900원 얼리버드로 받기」 · 48시간 한정)</li>
       </ul>
       <button type="button" class="im-foot-btn im-close">확인했어요 · 닫기</button>
     </div>
