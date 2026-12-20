@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>부가세 계산기 — 1월에 낼 부가세 예상 계산 | 테리 워크룸</title>
+<meta name="description" content="매출과 매입만 넣으면 1월에 낼 부가세 예상액이 바로 나오는 부가세 계산기. 일반과세자·간이과세자를 고르고 매출·매입·카드 결제 매출을 넣으면 예상 납부세액을 계산해요.">
+<meta property="og:title" content="부가세 계산기 — 1월에 낼 부가세 예상 계산 | 테리 워크룸">
+<meta property="og:description" content="1월 신고 전에 대략 얼마인지 먼저 보세요. 일반·간이를 고르고 매출·매입만 넣으면 예상 납부액이 나와요.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1f5f8b">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10141a">
+<meta name="application-name" content="부가세 계산기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="부가세 계산기">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#14181f; --muted:#5b6472; --line:#dfe3ea;
+    --accent:#1f5f8b; --accent-ink:#ffffff; --accent-soft:#e1edf7; --accent-line:#b3cee5;
+    --warn:#a3381c; --warn-soft:#fbeae5; --good:#1f5f4a; --good-soft:#e7f1ed;
+    --neutral:#3a4250; --neutral-soft:#eef1f5;
+    --radius:16px; font-size:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#10141a; --card:#181e27; --ink:#edf1f6; --muted:#a3adbb; --line:#2b3442;
+      --accent:#7cb8e8; --accent-ink:#0c2032; --accent-soft:#17324a; --accent-line:#2c5a7f;
+      --warn:#ff9a80; --warn-soft:#3a1d16; --good:#7fd6b4; --good-soft:#173027;
+      --neutral:#c6cedb; --neutral-soft:#232c39; }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  header.top{padding:22px 0 8px}
+  .brand{margin:0 0 6px;font-size:12.5px;letter-spacing:.02em;color:var(--muted);font-weight:600}
+  h1{margin:0 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+  .subtitle{display:inline-block;margin:0 0 8px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700}
+  .lead{margin:0;color:var(--muted);font-size:14px}
+  .lead b{color:var(--ink)}
+  .privacy{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600}
+  .license{margin:8px 0 0;font-size:11px;color:var(--muted)}
+
+  /* 바로 쓰기 안내 */
+  .installbar{margin:12px 0 4px;padding:13px 14px 12px;border:1.5px solid var(--accent);border-radius:var(--radius);background:var(--accent-soft)}
+  .installbar .ib-kicker{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--accent)}
+  .installbar .ib-title{margin:0 0 3px;font-size:17px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+  .installbar .ib-sub{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:800;letter-spacing:-.01em;border-radius:12px;padding:12px 14px;min-height:50px;cursor:pointer;line-height:1.35;border:0}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);font-size:15.5px}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:13.5px;font-weight:700;min-height:46px}
+  .btn-block{width:100%}
+  .btn-small{min-height:44px;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+  details.installHelp{margin-top:8px}
+  details.installHelp summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--accent);padding:6px 0}
+  details.installHelp summary::-webkit-details-marker{display:none}
+  details.installHelp[open] summary{margin-bottom:6px}
+  .helpbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .helpbox p{margin:0 0 6px}
+  .helpbox p:last-child{margin-bottom:0}
+  .helpbox b{font-weight:800}
+
+  nav.tabs{background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .tabbar{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar button{flex:1 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:11px 14px;border-radius:999px;min-height:46px;cursor:pointer;white-space:nowrap}
+  .tabbar button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  @media (max-width:420px){ .tabbar button{flex:1 1 0;padding:10px 6px;font-size:13.5px} }
+
+  main{padding-top:14px}
+  .panel[hidden]{display:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 12px}
+  .card h2{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
+  .card h3{font-size:15px;margin:0 0 6px}
+  .hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .small{font-size:12.5px;color:var(--muted)}
+  .card p{margin:0}
+
+  /* 유형 선택 */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 0}
+  .modes button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:12px 8px;border-radius:12px;min-height:56px;cursor:pointer;line-height:1.3}
+  .modes button .arrow{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;letter-spacing:.02em}
+  .modes button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .modes button[aria-pressed="true"] .arrow{color:var(--accent)}
+
+  .amountbox{margin-top:12px}
+  .amountlabel{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+  .amountwrap{position:relative;display:flex;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:0 12px}
+  .amountwrap:focus-within{border-color:var(--accent)}
+  .amountwrap input{flex:1 1 auto;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:24px;font-weight:800;letter-spacing:-.01em;padding:10px 2px;min-height:56px;outline:none;text-align:right;font-variant-numeric:tabular-nums}
+  .amountwrap.small input{font-size:19px;min-height:50px}
+  .amountwrap input::placeholder{color:var(--muted);opacity:.55;font-size:18px;font-weight:700}
+  .won{flex:0 0 auto;font-size:16px;font-weight:800;color:var(--muted);margin-left:6px}
+  .clearamount{flex:0 0 auto;margin-left:6px;width:34px;height:34px;border-radius:50%;border:0;background:var(--neutral-soft);color:var(--muted);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+  .clearamount[hidden]{display:none}
+
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 2px;min-height:44px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .chips button:active{background:var(--accent-soft)}
+
+  label.field{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:700;min-width:0;margin-top:10px}
+  select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px;min-height:46px;appearance:none;-webkit-appearance:none;scroll-margin-top:24px;scroll-margin-bottom:120px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+  input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* 결과 */
+  .result{margin-top:14px;border-radius:14px;background:var(--accent-soft);border:1.5px solid var(--accent-line);padding:14px}
+  .res-label{margin:0;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.01em}
+  .res-value{margin:2px 0 0;font-size:38px;line-height:1.15;font-weight:900;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;word-break:break-all}
+  .res-sub{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .res-value.placeholder{color:var(--muted);opacity:.6}
+  .breakdown{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .kv{background:var(--card);border-radius:10px;padding:8px 10px;min-width:0}
+  .kv .k{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+  .kv .v{display:block;font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kv.wide{grid-column:1 / -1}
+  .kv.accent .v{color:var(--accent)}
+  .notice{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.5}
+  .notice[hidden]{display:none}
+  .notice.warn{background:var(--warn-soft);color:var(--warn)}
+  .notice.good{background:var(--good-soft);color:var(--good)}
+  .resfoot{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  /* 안내 표 */
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.tbl th{font-size:11.5px;color:var(--muted);font-weight:700;text-align:left;padding:4px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.tbl td{padding:6px 5px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  table.tbl tr:last-child td{border-bottom:0}
+  .tablescroll{overflow-x:auto}
+
+  .refsec{margin:0 0 14px}
+  .refsec h2{font-size:16px;margin:0 0 6px}
+  .refsec p{margin:0 0 6px;font-size:13.5px}
+  .refsec ul{margin:0;padding-left:18px;font-size:13px}
+  .refsec li{margin:0 0 4px}
+  .refsec .law{font-size:11.5px;color:var(--muted);line-height:1.55}
+  .examplebox{background:var(--neutral-soft);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.6}
+  .examplebox b{font-variant-numeric:tabular-nums}
+  details.faq{border-top:1px solid var(--line);padding:8px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{cursor:pointer;font-size:13.5px;font-weight:800;padding:4px 0}
+  details.faq p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .disclaimer{border-radius:12px;padding:10px 12px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:700;line-height:1.55;margin:0 0 12px}
+  ul.plain{margin:0;padding-left:18px;font-size:13px}
+  ul.plain li{margin:0 0 5px}
+
+  /* 토스트 */
+  #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:calc(100% - 28px);background:#1c222c;color:#fff;font-size:13.5px;font-weight:700;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;text-align:center;line-height:1.4}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){ #toast{background:#f0f3f8;color:#14181f} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">테리 워크룸 · 소상공인 계산기</p>
+    <h1>부가세 계산기</h1>
+    <p class="subtitle">1월에 낼 부가세 미리 계산 — 일반과세자·간이과세자</p>
+    <p class="lead"><b>부가세, 얼마나 나올까요?</b><br>1월 신고 전에 대략 얼마인지 먼저 보세요. 일반·간이를 고르고 매출·매입만 넣으면 예상 납부액이 나와요. 실제 신고액과는 다를 수 있어요.</p>
+    <span class="privacy">설치·로그인 없음 · 입력한 숫자는 이 기기 브라우저에만 저장</span>
+    <p class="license">© 테리워크룸 · 구매자 본인·구매한 사업장 내부 사용 전용 · 무단 재배포/재판매 금지</p>
+  </header>
+
+  <section class="installbar" aria-label="바로 쓰기 안내">
+    <p class="ib-kicker">1단계 — 이 화면에서 바로 쓰기</p>
+    <p class="ib-title">링크 한 번 누르면 끝, 설치·로그인 없이 바로 계산</p>
+    <p class="ib-sub">다시 열기 편하게 — 이 페이지 주소를 카톡 <b>'나에게 보내기'</b>로 보내 두는 걸 추천해요. 홈 화면 아이콘은 원하실 때만 만드세요(선택).</p>
+    <button type="button" class="btn btn-primary btn-block" id="copyBtn">🔗 이 페이지 주소 복사 — 카톡 '나에게 보내기'에 붙여넣기</button>
+    <a class="btn btn-ghost btn-block" id="xlsxBtn" href="./vat-calc.xlsx" download="부가세_계산기.xlsx" style="margin-top:8px">📥 최신 PC 엑셀(.xlsx) 바로 받기</a>
+    <p class="ib-sub" style="margin:6px 0 0">PC 정산·보관용 · 5시트(사용법·부가세 계산기·신고 일정·기준·예시) · 표준 함수만, 매크로 없음</p>
+    <details class="installHelp" id="installHelp">
+      <summary>📲 홈 화면에 아이콘 추가하는 법 보기 (선택)</summary>
+      <div class="helpbox">
+        <p><b>아이폰(Safari):</b> 아래 공유 버튼 <b>□↑</b> → 목록을 내려 <b>「홈 화면에 추가」</b> → 오른쪽 위 <b>「추가」</b>.<br>⚠ 숫자를 넣기 <b>전에</b> 먼저 추가하세요. Safari와 홈 화면 아이콘은 저장된 값이 서로 따로예요.</p>
+        <p><b>갤럭시(Chrome):</b> 오른쪽 위 <b>⋮</b> 메뉴 → <b>「홈 화면에 추가」</b> → <b>「추가」</b>.</p>
+        <p>안 만들어도 괜찮아요 — 카톡 「나에게 보내기」에 보내 둔 링크를 누르면 언제든 똑같이 열려요.</p>
+      </div>
+    </details>
+  </section>
+
+  <nav class="tabs" aria-label="계산기 메뉴">
+    <div class="tabbar" role="tablist">
+      <button type="button" role="tab" id="tabbtn-calc" aria-controls="panel-calc" aria-selected="true" data-tab="calc">계산기</button>
+      <button type="button" role="tab" id="tabbtn-due" aria-controls="panel-due" aria-selected="false" data-tab="due">1월 신고 체크</button>
+      <button type="button" role="tab" id="tabbtn-ref" aria-controls="panel-ref" aria-selected="false" data-tab="ref">기준·안내</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ══════════════ 계산기 ══════════════ -->
+    <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tabbtn-calc">
+      <div class="card">
+        <h2>어느 사업 유형인가요?</h2>
+        <div class="modes" role="group" aria-label="사업 유형">
+          <button type="button" id="typeGeneral" aria-pressed="true" data-type="general"><span class="arrow">매출세액 − 매입세액</span>일반과세자</button>
+          <button type="button" id="typeSimple" aria-pressed="false" data-type="simple"><span class="arrow">공급대가 × 부가가치율</span>간이과세자</button>
+        </div>
+        <p class="hint">일반과세자와 간이과세자 입력칸은 서로 따로 저장돼요. 두 유형을 번갈아 넣어도 섞이지 않아요.</p>
+      </div>
+
+      <!-- 일반과세자 입력 -->
+      <div class="card" id="panelGen">
+        <h2>① 일반과세자 — 매출·매입 넣기</h2>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="gSales">과세기간 매출 (부가세 포함 · 일반과세자 6개월 기준)</label>
+          <div class="amountwrap">
+            <input id="gSales" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 60000000">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="gSales" aria-label="매출 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">1월 신고면 <b>2026년 7~12월</b> 매출이에요(일반과세자 과세기간 6개월). 고객이 결제한 금액 합계이고, 통장에 들어온 정산금이 아니에요.</p>
+          <div class="chips" id="gSalesChips" role="group" aria-label="빠른 매출 금액">
+            <button type="button" data-target="gSales" data-amt="10000000">1,000만</button>
+            <button type="button" data-target="gSales" data-amt="30000000">3,000만</button>
+            <button type="button" data-target="gSales" data-amt="50000000">5,000만</button>
+            <button type="button" data-target="gSales" data-amt="100000000">1억</button>
+          </div>
+        </div>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="gPurchase">매입 — 세금계산서 받은 금액 (부가세 포함)</label>
+          <div class="amountwrap small">
+            <input id="gPurchase" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 12000000">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="gPurchase" aria-label="매입 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">같은 과세기간(6개월)에 홈택스 '매입세금계산서'에서 확인한 금액만이에요. 증빙 없는 금액은 빼세요.</p>
+        </div>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="gCard">카드·현금영수증 결제 매출 (부가세 포함)</label>
+          <div class="amountwrap small">
+            <input id="gCard" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 40000000">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="gCard" aria-label="카드 매출 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">같은 과세기간(6개월) 카드·현금영수증 결제 금액이에요. 카드매출세액공제 대상(주로 소비자에게 공급하는 개인사업자·간이과세자, 법인 제외)일 때만 넣으세요. 대상이 아니면 비워 두세요(0원으로 계산돼요).</p>
+        </div>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="gOther">기타 매입세액 (선택 · 원)</label>
+          <div class="amountwrap small">
+            <input id="gOther" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="gOther" aria-label="기타 매입세액 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">세금계산서를 받은 다른 매입의 부가세만 적어요. 없으면 비워 두세요.</p>
+        </div>
+
+        <label class="field">적용 연도 (카드 매출 세액공제)
+          <select id="gYear">
+            <option value="2026년 공급분">2026년 공급분 (1.3% · 연 1,000만 원)</option>
+            <option value="2027년 공급분">2027년 공급분 (1.3% · 연 1,000만 원 — 공포 전)</option>
+            <option value="2028년 이후 공급분">2028년 이후 공급분 (1% · 연 500만 원)</option>
+          </select>
+        </label>
+        <p class="hint">2026년 공급분은 1.3%·연 1,000만 원이에요(2026-12-31까지 공급분은 2027-01-25 신고 때도 1.3% · 공급시기 기준). 2027년 공급분 1.3%는 연장 개정 통과(2026-12-02 본회의·12-11 정부 이송)·공포 전 기준이고, 2028년 이후는 현행 법문 1%·연 500만 원이에요.</p>
+      </div>
+
+      <!-- 간이과세자 입력 -->
+      <div class="card" id="panelSim" hidden>
+        <h2>② 간이과세자 — 공급대가·매입 넣기</h2>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="sSales">과세기간 공급대가 (부가세 포함 · 간이과세자 1년 기준)</label>
+          <div class="amountwrap">
+            <input id="sSales" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 60000000">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="sSales" aria-label="공급대가 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">간이과세자 과세기간은 <b>1년(1~12월)</b>이에요. 1월 신고면 2026년 1~12월 매출 합계이고, 부가세가 포함된 금액이에요.</p>
+          <div class="chips" id="sSalesChips" role="group" aria-label="빠른 공급대가">
+            <button type="button" data-target="sSales" data-amt="10000000">1,000만</button>
+            <button type="button" data-target="sSales" data-amt="30000000">3,000만</button>
+            <button type="button" data-target="sSales" data-amt="50000000">5,000만</button>
+            <button type="button" data-target="sSales" data-amt="100000000">1억</button>
+          </div>
+        </div>
+
+        <label class="field">업종 (부가가치율 자동)
+          <select id="sIndustry">
+            <option value="소매·음식점">소매·음식점 — 15%</option>
+            <option value="제조·농림어업">제조·농림어업 — 20%</option>
+            <option value="숙박">숙박 — 25%</option>
+            <option value="건설·운수·정보통신">건설·운수·정보통신 — 30%</option>
+            <option value="그 밖의 서비스">그 밖의 서비스 — 30%</option>
+            <option value="금융·보험·전문서비스·부동산임대">금융·보험·전문서비스·부동산임대 — 40%</option>
+          </select>
+        </label>
+        <p class="hint">업종 부가가치율은 국세청 세율 안내(2021.7.1. 이후)·부가가치세법 시행령 제111조 제2항 기준이에요.</p>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="sPurchase">세금계산서 등 매입 공급대가</label>
+          <div class="amountwrap small">
+            <input id="sPurchase" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 12000000">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="sPurchase" aria-label="매입 공급대가 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">같은 과세기간(1년) 세금계산서·카드전표 등 적격증빙을 받은 매입의 공급대가예요. 0.5%를 공제해요.</p>
+        </div>
+
+        <div class="amountbox">
+          <label class="amountlabel" for="sCard">카드·현금영수증 결제 매출 (부가세 포함)</label>
+          <div class="amountwrap small">
+            <input id="sCard" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 40000000">
+            <span class="won">원</span>
+            <button type="button" class="clearamount" data-clear="sCard" aria-label="카드 매출 지우기" hidden>✕</button>
+          </div>
+          <p class="hint">같은 과세기간(1년) 카드·현금영수증 결제 금액이에요. 카드매출세액공제 대상(주로 소비자에게 공급하는 개인사업자·간이과세자, 법인 제외)일 때만 넣으세요. 대상이 아니면 비워 두세요(0원으로 계산돼요).</p>
+        </div>
+
+        <label class="field">적용 연도 (카드 매출 세액공제)
+          <select id="sYear">
+            <option value="2026년 공급분">2026년 공급분 (1.3% · 연 1,000만 원)</option>
+            <option value="2027년 공급분">2027년 공급분 (1.3% · 연 1,000만 원 — 공포 전)</option>
+            <option value="2028년 이후 공급분">2028년 이후 공급분 (1% · 연 500만 원)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 결과 -->
+      <div class="card" aria-live="polite">
+        <div class="result">
+          <p class="res-label" id="resLabel">예상 납부세액</p>
+          <p class="res-value placeholder" id="resValue">—</p>
+          <p class="res-sub" id="resSub">매출을 넣으면 바로 계산돼요.</p>
+
+          <!-- 일반과세자 내역 -->
+          <div class="breakdown" id="bdGeneral">
+            <div class="kv"><span class="k">매출세액 (매출 × 10/110)</span><span class="v" id="gvSalesTax">—</span></div>
+            <div class="kv"><span class="k">매입세액</span><span class="v" id="gvInputTax">—</span></div>
+            <div class="kv"><span class="k">차감 전 납부세액</span><span class="v" id="gvBefore">—</span></div>
+            <div class="kv"><span class="k">카드 매출 세액공제</span><span class="v" id="gvCard">—</span></div>
+            <div class="kv"><span class="k">매출 공급가액 (참고)</span><span class="v" id="gvSupply">—</span></div>
+            <div class="kv"><span class="k">환급·이월 가능액 (참고)</span><span class="v" id="gvRefund">—</span></div>
+          </div>
+
+          <!-- 간이과세자 내역 -->
+          <div class="breakdown" id="bdSimple" hidden>
+            <div class="kv"><span class="k">산출세액 (공급대가 × 부가가치율 × 10%)</span><span class="v" id="svOutput">—</span></div>
+            <div class="kv"><span class="k">매입 공제 (0.5%)</span><span class="v" id="svInput">—</span></div>
+            <div class="kv"><span class="k">카드 매출 세액공제</span><span class="v" id="svCard">—</span></div>
+            <div class="kv"><span class="k">업종 부가가치율</span><span class="v" id="svRatio">—</span></div>
+          </div>
+
+          <p class="notice warn" id="noticeExempt" hidden>공급대가 4,800만 원 미만이면 <b>납부의무 면제 대상</b>이에요(직전 연도 공급대가 기준). 다만 세금계산서를 발급한 부분은 납부 대상이고, 신고는 필요할 수 있어요(홈택스·세무사 확인).</p>
+          <p class="notice warn" id="noticeOver" hidden>공급대가가 <b>1억 400만 원 이상</b>이에요. 직전 연도 공급대가 기준으로 일반과세자로 전환될 수 있어요(세무사 확인).</p>
+          <p class="resfoot">※ 이 금액은 참고용 예상액이에요. 세무 자문·신고 대행이 아니에요. 실제 신고 전에 홈택스 또는 세무 전문가와 확인하세요.<br>※ 음식점 의제매입세액공제·예정고지·기납부세액 등은 반영되지 않은 예상액이에요. 카드공제 대상이 아니면 카드 결제 매출을 비워 두세요(0원으로 계산돼요).<br>※ 2027년 공급분 카드공제 1.3%·연 1,000만 원은 연장 개정안 통과·공포 전 기준이에요. 공포본이 나오면 이 안내를 갱신합니다.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="copyResultBtn" style="margin-top:10px">📋 계산 결과 복사하기</button>
+      </div>
+
+      <div class="card">
+        <h3>처음이신가요? 이렇게만 하세요 (3단계)</h3>
+        <p style="font-size:13.5px">① 위에서 <b>일반과세자</b> 또는 <b>간이과세자</b>를 고릅니다.<br>② 파란 입력칸에 <b>매출(부가세 포함)</b>과 <b>매입</b>을 넣습니다.<br>③ <b>예상 납부세액</b>이 바로 나옵니다. 매출 공급가액·환급 가능액도 함께 보여드려요.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 1월 신고 체크 ══════════════ -->
+    <section class="panel" id="panel-due" role="tabpanel" aria-labelledby="tabbtn-due" hidden>
+      <div class="card">
+        <h2>2027년 1월 확정신고 — 2027-01-25(월)</h2>
+        <p style="font-size:13.5px">일반과세자는 <b>2026년 7~12월</b>, 간이과세자는 <b>2026년 1~12월</b> 기간을 신고해요. 기한이 주말·공휴일이면 다음 영업일이고, 공휴일은 홈택스에서 확인하세요.</p>
+        <div class="tablescroll">
+          <table class="tbl">
+            <thead><tr><th>구분</th><th>과세기간</th><th>신고·납부 기한</th></tr></thead>
+            <tbody>
+              <tr><td><b>일반과세자 1기 예정</b></td><td>2027-01-01 ~ 2027-03-31</td><td>2027-04-26 (월)</td></tr>
+              <tr><td><b>일반과세자 1기 확정</b></td><td>2027-04-01 ~ 2027-06-30</td><td>2027-07-26 (월)</td></tr>
+              <tr><td><b>일반과세자 2기 예정</b></td><td>2027-07-01 ~ 2027-09-30</td><td>2027-10-25 (월)</td></tr>
+              <tr><td><b>일반과세자 2기 확정</b></td><td>2027-10-01 ~ 2027-12-31</td><td>2028-01-25 (화)</td></tr>
+              <tr><td><b>간이과세자 (1년 1회)</b></td><td>2027-01-01 ~ 2027-12-31</td><td>2028-01-25 (화)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">4/25·7/25가 일요일이라 다음 영업일(월)로 적었어요. 세부 일정은 국세청 세무일정·홈택스에서 확인하세요.</p>
+      </div>
+
+      <div class="card">
+        <h2>✅ 1월 확정신고 체크리스트</h2>
+        <ul class="plain">
+          <li>□ 2027-01-25(월)까지 부가가치세 확정신고 — 일반과세자: 2026년 7~12월 / 간이과세자: 2026년 1~12월</li>
+          <li>□ 매출은 통장에 들어온 정산금이 아니라 <b>고객이 결제한 금액(부가세 포함)</b>으로 신고 — 카드·현금·배달앱 결제분 합산</li>
+          <li>□ 세금계산서·신용카드매출전표 등 적격증빙을 받은 매입만 매입세액 공제 — 홈택스 '매입세금계산서'에서 확인</li>
+          <li>□ 신용카드매출전표·현금영수증 결제분은 '신용카드매출전표등 발행금액 집계표'로 세액공제 (2026·2027년 1.3%·연 1,000만 원 — 공포 전 개정안)</li>
+          <li>□ 매출·매입·카드 전표 자료를 과세기간별로 모아 보관</li>
+          <li>□ 신고는 홈택스(PC·손택스)에서 — 최종 숫자는 세무사·홈택스 상담으로 확인</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>자주 헷갈리는 것</h2>
+        <details class="faq" open><summary>Q. 부가세는 매출의 10%인가요?</summary><p>부가세 포함 금액에서 부가세를 뺄 때는 × 10/110입니다. 예: 1,100,000원 → 공급가액 1,000,000원 + 부가세 100,000원.</p></details>
+        <details class="faq"><summary>Q. 간이과세자는 매입세액을 얼마나 빼나요?</summary><p>세금계산서 등 적격증빙을 받은 매입의 공급대가 × 0.5%를 공제합니다.</p></details>
+        <details class="faq"><summary>Q. 카드매출세액공제는 누구나 받나요?</summary><p>아니요. 주로 소비자에게 공급하는 개인사업자(법인·직전 연도 공급가액 초과 개인사업자 제외)와 간이과세자만 받을 수 있습니다. 대상이 아니면 카드 결제 매출 칸을 비워 두세요. 납부세액을 넘는 공제는 없는 것으로 계산해요.</p></details>
+        <details class="faq"><summary>Q. 간이과세자는 언제까지 신고하나요?</summary><p>1년에 1번, 다음 해 1월 25일까지입니다(2027년 1월 25일(월)이 2026년분 기한). 일반과세자는 1년에 4번(예정·확정) 신고합니다.</p></details>
+      </div>
+    </section>
+
+    <!-- ══════════════ 기준·안내 ══════════════ -->
+    <section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tabbtn-ref" hidden>
+      <div class="disclaimer">이 계산기는 참고용 예상액을 보여주는 도구예요. 세무 자문·신고 대행이 아니에요. 실제 신고 전에 홈택스 또는 세무 전문가와 확인하세요.</div>
+
+      <div class="card">
+        <div class="refsec">
+          <h2>계산 순서</h2>
+          <p><b>일반과세자</b></p>
+          <ul>
+            <li>매출세액 = 매출(부가세 포함) × 10/110 → 원 단위 반올림</li>
+            <li>매입세액 = 매입(부가세 포함) × 10/110 + 기타 매입세액</li>
+            <li>차감 전 납부세액 = 매출세액 − 매입세액</li>
+            <li>카드 매출 세액공제 = 카드 결제 매출 × 공제율 (연 한도·납부세액 한도 적용)</li>
+            <li>예상 납부세액 = 차감 전 납부세액 − 카드 매출 세액공제 (0보다 작으면 0, 환급·이월 가능액은 따로 표시)</li>
+          </ul>
+          <p style="margin-top:8px"><b>간이과세자</b></p>
+          <ul>
+            <li>산출세액 = 공급대가 × 업종 부가가치율 × 10% → 원 단위 반올림</li>
+            <li>매입 공제 = 세금계산서 등 매입 공급대가 × 0.5%</li>
+            <li>카드 매출 세액공제 = 카드 결제 매출 × 공제율 (연 한도·납부세액 한도 적용)</li>
+            <li>예상 납부세액 = 산출세액 − 매입 공제 − 카드 매출 세액공제</li>
+          </ul>
+        </div>
+
+        <div class="refsec">
+          <h2>계산 예시</h2>
+          <div class="examplebox">
+            <b>일반과세자</b> · 매출 60,000,000원 · 매입 12,000,000원 · 카드 40,000,000원 → 매출세액 5,454,545원 − 매입세액 1,090,909원 − 카드공제 520,000원 = <b>3,843,636원</b><br>
+            <b>간이과세자</b> · 공급대가 60,000,000원 · 음식점 15% · 매입 12,000,000원 · 카드 40,000,000원 → 산출세액 900,000원 − 매입공제 60,000원 − 카드공제 520,000원 = <b>320,000원</b>
+          </div>
+        </div>
+
+        <div class="refsec">
+          <h2>업종별 부가가치율 (간이과세자)</h2>
+          <ul>
+            <li>소매·음식점 15% · 제조·농림어업 20% · 숙박 25%</li>
+            <li>건설·운수·정보통신 30% · 그 밖의 서비스 30% · 금융·보험·전문서비스·부동산임대 40%</li>
+          </ul>
+          <p class="law">국세청 세율 안내(2021.7.1. 이후) · 부가가치세법 시행령 제111조 제2항</p>
+        </div>
+
+        <div class="refsec">
+          <h2>지금 쓰는 비율·기준 (2026-12-20 기준)</h2>
+          <ul>
+            <li>부가가치세율 10% · 부가가치세법 제30조</li>
+            <li>1월 확정신고 2027-01-25 · 국세청 세무일정</li>
+            <li>신용카드 등 발행세액공제: 2026년 공급분 <b>1.3%·연 1,000만 원</b>(2026-12-31까지 공급분은 2027-01-25 신고 때도 1.3% · 공급시기 기준) / 2027년 공급분 1.3%·연 1,000만 원은 <b>연장 개정 통과(2026-12-02 본회의·12-11 정부 이송)·공포 전</b> / 2028년 이후 현행 법문 <b>1%·연 500만 원</b> — 대상: 주로 소비자에게 공급하는 개인사업자(법인·직전 연도 공급가액 초과 개인사업자 제외)와 간이과세자</li>
+            <li>납부세액을 넘는 공제는 없는 것으로 계산 (부가가치세법 제46조 제2항·제63조 제6항)</li>
+            <li>간이과세 기준: 직전 연도 공급대가 1억 400만 원 미만 (부가가치세법 제61조 제1항·시행령 제109조 제1항)</li>
+            <li>납부의무 면제: 직전 연도 공급대가 4,800만 원 미만 (부가가치세법 제69조 제1항 — 세금계산서를 발급한 부분은 납부 대상, 신고는 필요할 수 있음)</li>
+            <li>간이과세자 매입 공제: 세금계산서 등 공급대가의 0.5% (부가가치세법 제63조 제3항)</li>
+            <li>신고 기한: 과세기간 종료 후 25일 (부가가치세법 제49조 제1항·제67조 제1항 — 2026년 2기·2026 귀속분 2027-01-25(월))</li>
+            <li>매출 신고: 정산금이 아니라 고객 결제 금액 (부가가치세법 제29조)</li>
+          </ul>
+        </div>
+
+        <div class="refsec">
+          <h2>사용 범위 · 한계</h2>
+          <ul>
+            <li>입력하는 금액은 모두 <b>부가세 포함</b> 금액이에요. 부가세 = 금액 × 10/110 (원 단위 반올림).</li>
+            <li>개인사업자(개인) 일반·간이과세자 예상 계산용이에요. 법인·면세사업자·영세율·복수 업종·부가세 수정신고(경정청구)에는 쓰지 마세요.</li>
+            <li><b>음식점 의제매입세액공제</b>·재활용매입세액공제·신용카드매출세액공제 외의 세액공제는 계산하지 않아요.</li>
+            <li>신용카드매출세액공제는 대상 요건(주로 소비자에게 공급하는 개인사업자·간이과세자, 법인 제외)을 확인해야 하며, 대상이 아니면 카드 결제 매출을 비워 두세요. 납부세액을 넘는 공제는 없는 것으로 계산해요.</li>
+          </ul>
+        </div>
+
+        <details class="faq"><summary>Q. 3.3% 원천징수 계산기와 뭐가 다른가요?</summary><p>3.3% 계산기는 프리랜서·외주에게 사업소득으로 지급할 때 떼는 세금(원천징수)을 계산해요. 이 부가세 계산기는 내 사업장이 1월에 부가가치세로 낼 세금을 계산해요.</p></details>
+        <details class="faq"><summary>Q. 이 숫자 그대로 신고하면 되나요?</summary><p>아니요. 참고용 예상액이에요. 실제 신고는 홈택스에서 매출·매입 자료(세금계산서, 카드 전표 등)로 확인하고 제출하세요. 세무사 상담을 권해드려요.</p></details>
+        <details class="faq"><summary>Q. 통장에 들어온 정산금으로 넣었는데요?</summary><p>매출은 통장 입금액이 아니라 고객이 결제한 금액(부가세 포함)이에요. 예를 들어 카드로 110만 원을 결제받았으면 110만 원으로 넣으세요.</p></details>
+        <details class="faq"><summary>Q. 계산 결과가 실제 신고액과 달라요.</summary><p>증빙 없는 매입, 의제매입세액공제, 복수 업종, 수정신고 등에 따라 달라질 수 있어요. 정확한 금액은 홈택스·세무 전문가에게 확인하세요.</p></details>
+
+        <a class="btn btn-ghost btn-block" id="xlsxBtnRef" href="./vat-calc.xlsx" download="부가세_계산기.xlsx" style="margin-top:12px">📥 최신 PC 엑셀(.xlsx) 바로 받기 — 5시트</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var STORE_KEY = 'tw-vatcalc-v1';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var RATIOS = {
+    '소매·음식점': 0.15,
+    '제조·농림어업': 0.20,
+    '숙박': 0.25,
+    '건설·운수·정보통신': 0.30,
+    '그 밖의 서비스': 0.30,
+    '금융·보험·전문서비스·부동산임대': 0.40
+  };
+  var YEAR_PARAMS = {
+    '2026년 공급분': [0.013, 10000000],
+    '2027년 공급분': [0.013, 10000000],
+    '2028년 이후 공급분': [0.010, 5000000]
+  };
+
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function pct(r){ return (Math.round(r * 1000) / 10) + '%'; }
+  function digitsOf(v){
+    return String(v == null ? '' : v).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 13);
+  }
+  function n(v){ var d = digitsOf(v); return d ? Number(d) : 0; }
+
+  /* ───────── 계산 핵심 (엑셀 수식과 동일) ───────── */
+  function calcGeneral(sales, purchase, other, card, year){
+    var p = YEAR_PARAMS[year] || YEAR_PARAMS['2026년 공급분'];
+    var rate = p[0], cap = p[1];
+    var salesTax = Math.round(sales * 10 / 110);
+    var inputTax = Math.round(purchase * 10 / 110) + other;
+    var before = salesTax - inputTax;
+    var cardCredit = Math.min(Math.round(card * rate), cap, Math.max(0, before));
+    var payable = Math.max(0, before - cardCredit);
+    return {
+      salesTax: salesTax, inputTax: inputTax, before: before,
+      cardCredit: cardCredit, payable: payable,
+      supplyAmount: sales - salesTax, refundable: Math.max(0, -before)
+    };
+  }
+  function calcSimple(grand, ratio, purchase, card, year){
+    var p = YEAR_PARAMS[year] || YEAR_PARAMS['2026년 공급분'];
+    var rate = p[0], cap = p[1];
+    var output = Math.round(grand * ratio * 0.1);
+    var inputCredit = Math.round(purchase * 0.005);
+    var afterInput = output - inputCredit;
+    var cardCredit = Math.min(Math.round(card * rate), cap, Math.max(0, afterInput));
+    var payable = Math.max(0, afterInput - cardCredit);
+    return {
+      output: output, inputCredit: inputCredit, cardCredit: cardCredit,
+      payable: payable, exempt: grand < 48000000, overLimit: grand >= 104000000,
+      ratio: ratio
+    };
+  }
+
+  /* ───────── 상태 ───────── */
+  var state = {
+    tab: 'calc',
+    type: 'general',
+    g: { sales: '', purchase: '', other: '', card: '', year: '2026년 공급분' },
+    s: { sales: '', purchase: '', card: '', industry: '소매·음식점', year: '2026년 공급분' }
+  };
+
+  function persist(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, type: state.type, g: state.g, s: state.s })); } catch (e) {}
+  }
+  function load(){
+    try {
+      var d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (d && typeof d === 'object') {
+        if (d.g && typeof d.g === 'object') {
+          state.g.sales = digitsOf(d.g.sales);
+          state.g.purchase = digitsOf(d.g.purchase);
+          state.g.other = digitsOf(d.g.other);
+          state.g.card = digitsOf(d.g.card);
+          state.g.year = YEAR_PARAMS[d.g.year] ? d.g.year : '2026년 공급분';
+        }
+        if (d.s && typeof d.s === 'object') {
+          state.s.sales = digitsOf(d.s.sales);
+          state.s.purchase = digitsOf(d.s.purchase);
+          state.s.card = digitsOf(d.s.card);
+          state.s.industry = RATIOS[d.s.industry] ? d.s.industry : '소매·음식점';
+          state.s.year = YEAR_PARAMS[d.s.year] ? d.s.year : '2026년 공급분';
+        }
+        if (d.type === 'simple' || d.type === 'general') state.type = d.type;
+      }
+    } catch (e) {}
+  }
+
+  function setAmtInput(id, digits){
+    var el = document.getElementById(id);
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    var b = document.querySelector('[data-clear="' + id + '"]');
+    if (b) b.hidden = !digits;
+  }
+
+  /* ───────── 입력 이벤트 ───────── */
+  var INPUTS = {
+    gSales: ['g', 'sales'], gPurchase: ['g', 'purchase'], gCard: ['g', 'card'], gOther: ['g', 'other'],
+    sSales: ['s', 'sales'], sPurchase: ['s', 'purchase'], sCard: ['s', 'card']
+  };
+  Object.keys(INPUTS).forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){
+      var d = digitsOf(el.value);
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+      var b = document.querySelector('[data-clear="' + id + '"]');
+      if (b) b.hidden = !d;
+      var key = INPUTS[id];
+      state[key[0]][key[1]] = d;
+      persist();
+      update();
+    });
+  });
+
+  $$('[data-clear]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-clear');
+      var key = INPUTS[id];
+      state[key[0]][key[1]] = '';
+      setAmtInput(id, '');
+      persist(); update();
+    });
+  });
+
+  $$('.chips button[data-target]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-target');
+      var amt = b.getAttribute('data-amt');
+      var key = INPUTS[id];
+      state[key[0]][key[1]] = amt;
+      setAmtInput(id, amt);
+      persist(); update();
+    });
+  });
+
+  $('#gYear').addEventListener('change', function(e){ state.g.year = e.target.value; persist(); update(); });
+  $('#sYear').addEventListener('change', function(e){ state.s.year = e.target.value; persist(); update(); });
+  $('#sIndustry').addEventListener('change', function(e){ state.s.industry = e.target.value; persist(); update(); });
+
+  $$('.modes button').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.type = b.getAttribute('data-type');
+      persist(); updateTypeUI(); update();
+    });
+  });
+
+  /* ───────── 탭 ───────── */
+  function showTab(name){
+    state.tab = name;
+    $$('.tabbar button').forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById('panel-' + b.getAttribute('data-tab'));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  $$('.tabbar button').forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ───────── 표시 갱신 ───────── */
+  function updateTypeUI(){
+    $('#typeGeneral').setAttribute('aria-pressed', state.type === 'general' ? 'true' : 'false');
+    $('#typeSimple').setAttribute('aria-pressed', state.type === 'simple' ? 'true' : 'false');
+    $('#panelGen').hidden = state.type !== 'general';
+    $('#panelSim').hidden = state.type !== 'simple';
+    $('#bdGeneral').hidden = state.type !== 'general';
+    $('#bdSimple').hidden = state.type !== 'simple';
+  }
+
+  function update(){
+    if (state.type === 'general') {
+      var has = state.g.sales !== '' || state.g.purchase !== '' || state.g.card !== '' || state.g.other !== '';
+      if (!has) {
+        $('#resValue').textContent = '—';
+        $('#resValue').classList.add('placeholder');
+        $('#resSub').textContent = '매출을 넣으면 바로 계산돼요.';
+        ['gvSalesTax','gvInputTax','gvBefore','gvCard','gvSupply','gvRefund'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
+        $('#noticeExempt').hidden = true; $('#noticeOver').hidden = true;
+        return;
+      }
+      var r = calcGeneral(n(state.g.sales), n(state.g.purchase), n(state.g.other), n(state.g.card), state.g.year);
+      $('#resValue').classList.remove('placeholder');
+      $('#resValue').textContent = won(r.payable);
+      $('#resSub').textContent = '일반과세자 · 매출세액 ' + won(r.salesTax) + ' − 매입세액 ' + won(r.inputTax) + ' − 카드공제 ' + won(r.cardCredit);
+      $('#gvSalesTax').textContent = won(r.salesTax);
+      $('#gvInputTax').textContent = won(r.inputTax);
+      $('#gvBefore').textContent = won(r.before);
+      $('#gvCard').textContent = won(r.cardCredit);
+      $('#gvSupply').textContent = won(r.supplyAmount);
+      $('#gvRefund').textContent = won(r.refundable);
+      $('#noticeExempt').hidden = true; $('#noticeOver').hidden = true;
+    } else {
+      var hasS = state.s.sales !== '' || state.s.purchase !== '' || state.s.card !== '';
+      var ratio = RATIOS[state.s.industry] || 0.15;
+      if (!hasS) {
+        $('#resValue').textContent = '—';
+        $('#resValue').classList.add('placeholder');
+        $('#resSub').textContent = '공급대가를 넣으면 바로 계산돼요.';
+        ['svOutput','svInput','svCard'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
+        $('#svRatio').textContent = pct(ratio);
+        $('#noticeExempt').hidden = true; $('#noticeOver').hidden = true;
+        return;
+      }
+      var s = calcSimple(n(state.s.sales), ratio, n(state.s.purchase), n(state.s.card), state.s.year);
+      $('#resValue').classList.remove('placeholder');
+      $('#resValue').textContent = won(s.payable);
+      $('#resSub').textContent = '간이과세자 · 산출세액 ' + won(s.output) + ' − 매입공제 ' + won(s.inputCredit) + ' − 카드공제 ' + won(s.cardCredit);
+      $('#svOutput').textContent = won(s.output);
+      $('#svInput').textContent = won(s.inputCredit);
+      $('#svCard').textContent = won(s.cardCredit);
+      $('#svRatio').textContent = pct(ratio);
+      $('#noticeExempt').hidden = !s.exempt;
+      $('#noticeOver').hidden = !s.overLimit;
+    }
+  }
+
+  /* ───────── 복사 ───────── */
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  function copyText(text, okMsg, failMsg){
+    function done(){ toast(okMsg); }
+    function fail(){
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        if (ok) done(); else toast(failMsg);
+      } catch (e) { toast(failMsg); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fail);
+    else fail();
+  }
+  $('#copyBtn').addEventListener('click', function(){
+    copyText(location.href, '주소를 복사했어요 — 카톡 나에게 보내기에 붙여넣어 두세요', '복사가 안 됐어요. 주소창의 주소를 길게 눌러 복사해 주세요.');
+  });
+  $('#copyResultBtn').addEventListener('click', function(){
+    var txt;
+    if (state.type === 'general') {
+      var r = calcGeneral(n(state.g.sales), n(state.g.purchase), n(state.g.other), n(state.g.card), state.g.year);
+      txt = '[부가세 계산기 · 일반과세자]\n매출 ' + won(n(state.g.sales)) + ' · 매입 ' + won(n(state.g.purchase)) + ' · 카드 ' + won(n(state.g.card)) +
+        '\n매출세액 ' + won(r.salesTax) + ' − 매입세액 ' + won(r.inputTax) + ' − 카드공제 ' + won(r.cardCredit) +
+        ' = 예상 납부세액 ' + won(r.payable) + '\n(참고용 예상액 · 실제 신고 전 홈택스·세무사 확인)';
+    } else {
+      var ratio = RATIOS[state.s.industry] || 0.15;
+      var s = calcSimple(n(state.s.sales), ratio, n(state.s.purchase), n(state.s.card), state.s.year);
+      txt = '[부가세 계산기 · 간이과세자]\n공급대가 ' + won(n(state.s.sales)) + ' · ' + state.s.industry + ' ' + pct(ratio) +
+        '\n산출세액 ' + won(s.output) + ' − 매입공제 ' + won(s.inputCredit) + ' − 카드공제 ' + won(s.cardCredit) +
+        ' = 예상 납부세액 ' + won(s.payable) + (s.exempt ? ' (납부의무 면제 대상)' : '') +
+        '\n(참고용 예상액 · 실제 신고 전 홈택스·세무사 확인)';
+    }
+    copyText(txt, '계산 결과를 복사했어요', '복사가 안 됐어요.');
+  });
+
+  /* ───────── 시작 ───────── */
+  load();
+  setAmtInput('gSales', state.g.sales); setAmtInput('gPurchase', state.g.purchase);
+  setAmtInput('gCard', state.g.card); setAmtInput('gOther', state.g.other);
+  setAmtInput('sSales', state.s.sales); setAmtInput('sPurchase', state.s.purchase); setAmtInput('sCard', state.s.card);
+  $('#gYear').value = state.g.year;
+  $('#sYear').value = state.s.year;
+  $('#sIndustry').value = state.s.industry;
+  updateTypeUI();
+  update();
+  showTab('calc');
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+  }
+})();
+</script>
+
+<script>
+/* iOS 인앱 브라우저 입력칸 포커스 시 상단으로 튀는 현상 방지 */
+(function(){
+  if (!/iPhone|iPad|iPod/i.test(navigator.userAgent || "")) return;
+  document.addEventListener("focusin", function(e){
+    var t = e.target;
+    if (!t || (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA")) return;
+    var y0 = window.scrollY || window.pageYOffset || 0;
+    if (y0 < 80) return;
+    [120, 320].forEach(function(ms){
+      setTimeout(function(){
+        var r = t.getBoundingClientRect();
+        var vh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+        if (r.top < 12 || r.bottom > vh - 12 || (window.scrollY || 0) < y0 - 150) {
+          try { t.scrollIntoView({ block: "center", behavior: "auto" }); } catch (err) {}
+        }
+      }, ms);
+    });
+  }, true);
+})();
+</script>
+</body>
+</html>

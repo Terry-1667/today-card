@@ -13,11 +13,12 @@ Base URL: https://terry-1667.github.io/today-card/
 ## 3가지
 
 - [검색·AI 노출 진단·수정 (SEO·GEO/AEO)](https://terry-1667.github.io/today-card/work/#svc-seo): 사이트 주소 하나만 보내세요. 40항목 진단·AI 검색 인용 실측·JSON-LD·robots.txt·sitemap 정비·재측정. 매달 광고비 없는 1회 세팅.
-- [모바일 웹 계산기·표준 엑셀(.xlsx) — 오픈 기념 0원 무료 배포](https://ctee.kr/place/terryworkroom): 지금은 3종 모두 0원 무료 배포 중. 모바일은 1초 클릭 웹 링크 기본(카톡 링크만 누르면 바로 계산, 홈 화면 추가는 선택) + PC는 매크로 없는 표준 함수 엑셀(.xlsx) 포함. 배달앱 마진·부가세, 5인 미만 급여·주휴·약정연차·퇴직금, 프리랜서·외주 3.3% 원천징수·실지급 역산. 맞춤 제작(39,000원~) 문의 환영.
+- [모바일 웹 계산기·표준 엑셀(.xlsx) — 오픈 기념 0원 무료 배포](https://ctee.kr/place/terryworkroom): 지금은 4종 모두 0원 무료 배포 중. 모바일은 1초 클릭 웹 링크 기본(카톡 링크만 누르면 바로 계산, 홈 화면 추가는 선택) + PC는 매크로 없는 표준 함수 엑셀(.xlsx) 포함. 배달앱 마진·부가세, 5인 미만 급여·주휴·약정연차·퇴직금, 프리랜서·외주 3.3% 원천징수·실지급 역산, 1월 부가세(일반과세자·간이과세자 예상 납부세액). 맞춤 제작(39,000원~) 문의 환영.
 - [PPT·매장 홍보물·배너 디자인 파일](https://terry-1667.github.io/today-card/work/#svc-design): 초안 없어도 메모·사진만 주시면 기획+디자인. 인쇄소에 바로 넘길 인쇄용 PDF로 납품(인쇄 발주 ❌).
 
 ## 페이지
 
-- [테리워크룸 링크 허브](https://terry-1667.github.io/today-card/links/): 3가지 링크와 0원 무료 배포 중인 모바일 웹 계산기 바로 열기, 유료 맞춤 제작·SEO/GEO·홍보물 문의.
+- [테리워크룸 링크 허브](https://terry-1667.github.io/today-card/links/): 3가지 링크와 0원 무료 배포 중인 모바일 웹 계산기 4종 바로 열기, 유료 맞춤 제작·SEO/GEO·홍보물 문의.
+- [부가세 계산기 (0원 무료)](https://terry-1667.github.io/today-card/t/vat-cgb685o3zm/): 1월에 낼 부가세 예상 계산 — 일반과세자·간이과세자, 매출·매입만 넣으면 예상 납부세액과 신고 일정·체크리스트.
 - [검색·AI 노출 세팅·계산기·엑셀·PPT·홍보물 디자인 문의](https://terry-1667.github.io/today-card/work/): 3가지 상세 안내·진행 순서·자주 묻는 질문·문의처.
 - [Seller Profit & Margin Calculator (free, English)](https://terry-1667.github.io/today-card/global/margin-calc/): Shopify·Etsy·Amazon FBA·eBay·Walmart·TikTok Shop·Stripe·PayPal 수수료를 반영한 주문당 순이익·목표 마진 가격·손익분기 계산기. 이메일 입력 없음. 전체 Excel(.xlsx) 버전은 Gumroad에서 $14.90.
