@@ -186,6 +186,8 @@
   gtag('js', new Date());
   gtag('config', 'G-FF7R070VSZ');
 </script>
+<!-- GSAP 3.15.1 — 결과 강조·숫자 카운트업·탭 피드백 (장식용 · CDN 실패·오프라인·모션 감소 시 계산·표시는 그대로 동작) -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -533,6 +535,95 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- GSAP 장식 모션 도우미 — CDN 실패·오프라인·모션 감소(prefers-reduced-motion)에서는 아무 것도 하지 않고 계산·표시를 그대로 둡니다. -->
+<script>
+window.TWAnim = (function(){
+  'use strict';
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var store = (typeof WeakMap === 'function') ? new WeakMap() : null;
+  function has(){ return typeof gsap !== 'undefined' && !reduce; }
+  function ready(fn){ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  function fmtNum(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function killState(st){ if (st && st.tw) { try { st.tw.kill(); } catch (e) {} st.tw = null; } }
+  function reset(el){
+    if (!el || !store) return;
+    var st = store.get(el); killState(st);
+    store.set(el, { tw: null, val: null });
+  }
+  /* 핵심 숫자 빠른 카운트업 (0.35초, power2.out) — 실패 시 최종값만 표시 */
+  function count(el, finalText, opts){
+    if (!el) return;
+    finalText = String(finalText);
+    if (!has() || !store) { el.textContent = finalText; return; }
+    var m = /^([^\d-]*)(-?[\d,]+(?:\.[\d]+)?)([\s\S]*)$/.exec(finalText);
+    if (!m) { el.textContent = finalText; reset(el); return; }
+    var pre = m[1] || '', post = m[3] || '';
+    var target = Number(m[2].replace(/,/g, ''));
+    if (!isFinite(target)) { el.textContent = finalText; reset(el); return; }
+    var st = store.get(el);
+    if (!st) { st = { tw: null, val: null }; store.set(el, st); }
+    killState(st);
+    var live = (el.closest && el.closest('[aria-live]')) || null;
+    var liveVal = live ? live.getAttribute('aria-live') : null;
+    function restoreLive(){ if (live && liveVal) { try { live.setAttribute('aria-live', liveVal); } catch (e) {} } }
+    var start = (st.val === null || st.val === undefined || !isFinite(st.val)) ? 0 : st.val;
+    if (Math.round(start) === Math.round(target)) { st.val = target; el.textContent = finalText; restoreLive(); return; }
+    if (live && liveVal) { try { live.setAttribute('aria-live', 'off'); } catch (e) {} }
+    var proxy = { v: start };
+    function paint(){ el.textContent = pre + fmtNum(proxy.v) + post; }
+    try {
+      st.tw = gsap.to(proxy, {
+        v: target, duration: (opts && opts.duration) || 0.35, ease: 'power2.out',
+        onUpdate: function(){ st.val = proxy.v; paint(); },
+        onComplete: function(){ st.val = target; st.tw = null; el.textContent = finalText; restoreLive(); },
+        onInterrupt: restoreLive
+      });
+    } catch (e) { st.tw = null; st.val = target; el.textContent = finalText; restoreLive(); return; }
+    st.val = start;
+    paint();
+  }
+  /* 결과 카드 부드러운 강조 (과한 바운스·흔들림 없이 0.32초) */
+  function pulse(el){
+    if (!el || !has()) return;
+    if (el._twPulse) { try { el._twPulse.kill(); } catch (e) {} }
+    try {
+      el._twPulse = gsap.fromTo(el,
+        { scale: 0.992, boxShadow: '0 8px 22px rgba(0,0,0,0.10)' },
+        { scale: 1, boxShadow: '0 0 0 0 rgba(0,0,0,0)', duration: 0.32, ease: 'power2.out', clearProps: 'transform,boxShadow',
+          onComplete: function(){ el._twPulse = null; } });
+    } catch (e) { el._twPulse = null; }
+  }
+  /* 탭 전환 패널 은은한 페이드 */
+  function fadeIn(el){
+    if (!el || !has()) return;
+    try { gsap.fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'opacity,transform' }); } catch (e) {}
+  }
+  /* 버튼·카드 탭 피드백 */
+  function tap(selector){
+    if (!has()) return;
+    var active = null;
+    function release(){
+      if (!active) return;
+      var t = active; active = null;
+      try { gsap.to(t, { scale: 1, duration: 0.2, ease: 'power2.out', overwrite: 'auto', clearProps: 'transform' }); } catch (e) {}
+    }
+    document.addEventListener('pointerdown', function(e){
+      var el = e.target && e.target.nodeType === 1 && e.target.closest ? e.target.closest(selector) : null;
+      if (!el || el.disabled) return;
+      if (active && active !== el) release();
+      active = el;
+      try { gsap.to(el, { scale: 0.97, duration: 0.09, ease: 'power2.out', overwrite: 'auto' }); } catch (err) {}
+    }, { passive: true });
+    document.addEventListener('pointerup', release, { passive: true });
+    document.addEventListener('pointercancel', release, { passive: true });
+  }
+  return { has: has, ready: ready, reset: reset, count: count, pulse: pulse, fadeIn: fadeIn, tap: tap };
+})();
+TWAnim.ready(function(){
+  TWAnim.tap('button, a.btn, a.fn-btn, a.card, a.hero');
+});
+</script>
 <script>
 (function(){
   'use strict';
@@ -693,6 +784,8 @@
       var panel = document.getElementById('panel-' + b.getAttribute('data-tab'));
       if (panel) panel.hidden = !on;
     });
+    var activePanel = document.getElementById('panel-' + name);
+    if (activePanel) TWAnim.fadeIn(activePanel);
   }
   $$('.tabbar button').forEach(function(b){
     b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
@@ -709,19 +802,22 @@
   }
 
   function update(){
+    var resValueEl = $('#resValue');
     if (state.type === 'general') {
       var has = state.g.sales !== '' || state.g.purchase !== '' || state.g.card !== '' || state.g.other !== '';
       if (!has) {
-        $('#resValue').textContent = '—';
-        $('#resValue').classList.add('placeholder');
+        resValueEl.textContent = '—';
+        resValueEl.classList.add('placeholder');
+        TWAnim.reset(resValueEl);
         $('#resSub').textContent = '매출을 넣으면 바로 계산돼요.';
         ['gvSalesTax','gvInputTax','gvBefore','gvCard','gvSupply','gvRefund'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
         $('#noticeExempt').hidden = true; $('#noticeOver').hidden = true;
         return;
       }
       var r = calcGeneral(n(state.g.sales), n(state.g.purchase), n(state.g.other), n(state.g.card), state.g.year);
-      $('#resValue').classList.remove('placeholder');
-      $('#resValue').textContent = won(r.payable);
+      resValueEl.classList.remove('placeholder');
+      TWAnim.count(resValueEl, won(r.payable));
+      TWAnim.pulse(resValueEl.closest('.result'));
       $('#resSub').textContent = '일반과세자 · 매출세액 ' + won(r.salesTax) + ' − 매입세액 ' + won(r.inputTax) + ' − 카드공제 ' + won(r.cardCredit);
       $('#gvSalesTax').textContent = won(r.salesTax);
       $('#gvInputTax').textContent = won(r.inputTax);
@@ -734,8 +830,9 @@
       var hasS = state.s.sales !== '' || state.s.purchase !== '' || state.s.card !== '';
       var ratio = RATIOS[state.s.industry] || 0.15;
       if (!hasS) {
-        $('#resValue').textContent = '—';
-        $('#resValue').classList.add('placeholder');
+        resValueEl.textContent = '—';
+        resValueEl.classList.add('placeholder');
+        TWAnim.reset(resValueEl);
         $('#resSub').textContent = '공급대가를 넣으면 바로 계산돼요.';
         ['svOutput','svInput','svCard'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
         $('#svRatio').textContent = pct(ratio);
@@ -743,8 +840,9 @@
         return;
       }
       var s = calcSimple(n(state.s.sales), ratio, n(state.s.purchase), n(state.s.card), state.s.year);
-      $('#resValue').classList.remove('placeholder');
-      $('#resValue').textContent = won(s.payable);
+      resValueEl.classList.remove('placeholder');
+      TWAnim.count(resValueEl, won(s.payable));
+      TWAnim.pulse(resValueEl.closest('.result'));
       $('#resSub').textContent = '간이과세자 · 산출세액 ' + won(s.output) + ' − 매입공제 ' + won(s.inputCredit) + ' − 카드공제 ' + won(s.cardCredit);
       $('#svOutput').textContent = won(s.output);
       $('#svInput').textContent = won(s.inputCredit);

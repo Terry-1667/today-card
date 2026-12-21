@@ -148,6 +148,8 @@
   .note b{color:var(--gold2)}
   footer{margin-top:22px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.7}
   footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  /* GSAP 첫 화면 등장 준비 상태 — 스크립트 로드 실패·모션 감소·JS 꺼짐에서는 붙지 않음 */
+  html.tw-motion .brand,html.tw-motion .wrap>h1,html.tw-motion #lead,html.tw-motion .wrap>h2.sec:first-of-type,html.tw-motion .hero-list .hero{opacity:0}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF7R070VSZ"></script>
@@ -157,6 +159,10 @@
   gtag('js', new Date());
   gtag('config', 'G-FF7R070VSZ');
 </script>
+<!-- GSAP 3.15.1 — 첫 화면 스태거 등장·탭 피드백 (장식용 · CDN 실패·오프라인·모션 감소 시 콘텐츠는 그대로 보임) -->
+<script>(function(){try{if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' tw-motion';}catch(e){}})();</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" onerror="document.documentElement.className=document.documentElement.className.replace(/\btw-motion\b/g,'')"></script>
+<script>setTimeout(function(){if(typeof gsap==='undefined')document.documentElement.className=document.documentElement.className.replace(/\btw-motion\b/g,'');},1500);</script>
 </head>
 <body>
 <div class="wrap">
@@ -362,6 +368,144 @@
     var lead = document.getElementById('lead');
     if (lead) lead.textContent = '스레드에서 오셨어요. 매달 광고비 내는 대행이 아니라 딱 3가지만 합니다 — 검색·AI 노출 세팅, 모바일 계산기·엑셀, PPT·현수막·매장 배너 디자인·인쇄·배송 원스톱. 사이트 주소 하나만 보내세요.';
   }
+})();
+</script>
+<!-- GSAP 장식 모션 도우미 — CDN 실패·오프라인·모션 감소(prefers-reduced-motion)에서는 아무 것도 하지 않고 계산·표시를 그대로 둡니다. -->
+<script>
+window.TWAnim = (function(){
+  'use strict';
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var store = (typeof WeakMap === 'function') ? new WeakMap() : null;
+  function has(){ return typeof gsap !== 'undefined' && !reduce; }
+  function ready(fn){ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  function fmtNum(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function killState(st){ if (st && st.tw) { try { st.tw.kill(); } catch (e) {} st.tw = null; } }
+  function reset(el){
+    if (!el || !store) return;
+    var st = store.get(el); killState(st);
+    store.set(el, { tw: null, val: null });
+  }
+  /* 핵심 숫자 빠른 카운트업 (0.35초, power2.out) — 실패 시 최종값만 표시 */
+  function count(el, finalText, opts){
+    if (!el) return;
+    finalText = String(finalText);
+    if (!has() || !store) { el.textContent = finalText; return; }
+    var m = /^([^\d-]*)(-?[\d,]+(?:\.[\d]+)?)([\s\S]*)$/.exec(finalText);
+    if (!m) { el.textContent = finalText; reset(el); return; }
+    var pre = m[1] || '', post = m[3] || '';
+    var target = Number(m[2].replace(/,/g, ''));
+    if (!isFinite(target)) { el.textContent = finalText; reset(el); return; }
+    var st = store.get(el);
+    if (!st) { st = { tw: null, val: null }; store.set(el, st); }
+    killState(st);
+    var live = (el.closest && el.closest('[aria-live]')) || null;
+    var liveVal = live ? live.getAttribute('aria-live') : null;
+    function restoreLive(){ if (live && liveVal) { try { live.setAttribute('aria-live', liveVal); } catch (e) {} } }
+    var start = (st.val === null || st.val === undefined || !isFinite(st.val)) ? 0 : st.val;
+    if (Math.round(start) === Math.round(target)) { st.val = target; el.textContent = finalText; restoreLive(); return; }
+    if (live && liveVal) { try { live.setAttribute('aria-live', 'off'); } catch (e) {} }
+    var proxy = { v: start };
+    function paint(){ el.textContent = pre + fmtNum(proxy.v) + post; }
+    try {
+      st.tw = gsap.to(proxy, {
+        v: target, duration: (opts && opts.duration) || 0.35, ease: 'power2.out',
+        onUpdate: function(){ st.val = proxy.v; paint(); },
+        onComplete: function(){ st.val = target; st.tw = null; el.textContent = finalText; restoreLive(); },
+        onInterrupt: restoreLive
+      });
+    } catch (e) { st.tw = null; st.val = target; el.textContent = finalText; restoreLive(); return; }
+    st.val = start;
+    paint();
+  }
+  /* 결과 카드 부드러운 강조 (과한 바운스·흔들림 없이 0.32초) */
+  function pulse(el){
+    if (!el || !has()) return;
+    if (el._twPulse) { try { el._twPulse.kill(); } catch (e) {} }
+    try {
+      el._twPulse = gsap.fromTo(el,
+        { scale: 0.992, boxShadow: '0 8px 22px rgba(0,0,0,0.10)' },
+        { scale: 1, boxShadow: '0 0 0 0 rgba(0,0,0,0)', duration: 0.32, ease: 'power2.out', clearProps: 'transform,boxShadow',
+          onComplete: function(){ el._twPulse = null; } });
+    } catch (e) { el._twPulse = null; }
+  }
+  /* 탭 전환 패널 은은한 페이드 */
+  function fadeIn(el){
+    if (!el || !has()) return;
+    try { gsap.fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'opacity,transform' }); } catch (e) {}
+  }
+  /* 버튼·카드 탭 피드백 */
+  function tap(selector){
+    if (!has()) return;
+    var active = null;
+    function release(){
+      if (!active) return;
+      var t = active; active = null;
+      try { gsap.to(t, { scale: 1, duration: 0.2, ease: 'power2.out', overwrite: 'auto', clearProps: 'transform' }); } catch (e) {}
+    }
+    document.addEventListener('pointerdown', function(e){
+      var el = e.target && e.target.nodeType === 1 && e.target.closest ? e.target.closest(selector) : null;
+      if (!el || el.disabled) return;
+      if (active && active !== el) release();
+      active = el;
+      try { gsap.to(el, { scale: 0.97, duration: 0.09, ease: 'power2.out', overwrite: 'auto' }); } catch (err) {}
+    }, { passive: true });
+    document.addEventListener('pointerup', release, { passive: true });
+    document.addEventListener('pointercancel', release, { passive: true });
+  }
+  return { has: has, ready: ready, reset: reset, count: count, pulse: pulse, fadeIn: fadeIn, tap: tap };
+})();
+TWAnim.ready(function(){
+  TWAnim.tap('button, a.btn, a.fn-btn, a.card, a.hero');
+});
+</script>
+<script>
+/* 첫 화면 스태거 등장 + 아래쪽 카드 스크롤 등장 — CDN 실패·오프라인·모션 감소 시에는 아무 것도 하지 않습니다. */
+(function(){
+  function disarm(){
+    var r = document.documentElement;
+    r.className = r.className.replace(/\btw-motion\b/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function revealNow(els){
+    for (var i = 0; i < els.length; i++){ els[i].style.opacity = ''; els[i].style.transform = ''; }
+  }
+  TWAnim.ready(function(){
+    var root = document.documentElement;
+    var armed = /\btw-motion\b/.test(root.className);
+    if (!TWAnim.has() || !armed) { disarm(); return; }
+    var head = Array.prototype.slice.call(document.querySelectorAll('.brand, .wrap > h1, #lead, .wrap > h2.sec:first-of-type'));
+    var heroes = Array.prototype.slice.call(document.querySelectorAll('.hero-list .hero'));
+    try {
+      disarm(); /* CSS 초기 숨김을 떼는 것과 같은 작업에서 GSAP 시작값을 잡아 깜빡임 없음 */
+      if (head.length) gsap.set(head, { opacity: 0, y: 8 });
+      if (heroes.length) gsap.set(heroes, { opacity: 0, y: 14 });
+      var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      if (head.length) tl.to(head, { opacity: 1, y: 0, duration: 0.22, stagger: 0.03, clearProps: 'opacity,transform' }, 0);
+      if (heroes.length) tl.to(heroes, { opacity: 1, y: 0, duration: 0.28, stagger: 0.05, clearProps: 'opacity,transform' }, 0.03);
+    } catch (e) {
+      revealNow(head); revealNow(heroes); disarm();
+      return;
+    }
+    /* 화면 아래 카드·안내 박스: 처음 보일 때 한 번만 은은하게 (처음부터 화면에 있던 것은 건드리지 않음) */
+    try {
+      if ('IntersectionObserver' in window) {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        var items = Array.prototype.slice.call(document.querySelectorAll('.guide, .list .card, .note'));
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (!en.isIntersecting) return;
+            io.unobserve(en.target);
+            try { gsap.fromTo(en.target, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,transform' }); }
+            catch (err) { en.target.style.opacity = ''; en.target.style.transform = ''; }
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+        items.forEach(function(el){
+          var r = el.getBoundingClientRect();
+          if (r.top > vh * 0.96) io.observe(el);
+        });
+      }
+    } catch (e) {}
+  });
 })();
 </script>
 </body>

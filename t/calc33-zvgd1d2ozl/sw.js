@@ -1,5 +1,5 @@
 /* 테리 워크룸 · 3.3% 계산기 — 오프라인 캐시 서비스워커 */
-var CACHE = "tw-33calc-pwa-v5";
+var CACHE = "tw-33calc-pwa-v6";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {
