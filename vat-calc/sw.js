@@ -1,5 +1,5 @@
 /* 테리 워크룸 · 부가세 계산기 — 오프라인 캐시 서비스워커 */
-var CACHE = "tw-vatcalc-public-v2";
+var CACHE = "tw-vatcalc-public-v3";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {
