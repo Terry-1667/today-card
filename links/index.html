@@ -63,7 +63,7 @@
         "height": 630
       },
       "datePublished": "2026-12-18T20:41:59+09:00",
-      "dateModified": "2026-12-23T16:45:00+09:00",
+      "dateModified": "2026-12-31T22:00:00+09:00",
       "mainEntity": {
         "@type": "ItemList",
         "name": "테리워크룸 3가지",
@@ -127,6 +127,14 @@
   .card.free .go{color:var(--accent);border-color:rgba(150,205,176,.45)}
   .free-tag{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:800;color:#0d2b25;
     background:var(--accent);border-radius:999px;padding:1px 7px;vertical-align:1px}
+  /* 유료 상품 카드 — 무료(초록)와 확실히 갈리는 선명한 주황·금색 강조 · 가격 배지 크게 */
+  .card.paid{background:linear-gradient(135deg,rgba(255,164,64,.24),rgba(255,255,255,.05) 62%);
+    border:1.6px solid rgba(255,176,84,.82);box-shadow:0 12px 30px rgba(255,140,40,.16)}
+  .card.paid .ico{background:rgba(255,176,84,.2);border-color:rgba(255,176,84,.68)}
+  .card.paid .go{color:#1d1100;background:#ffb14d;border-color:#ffb14d;font-weight:900}
+  .card.paid:active{background:linear-gradient(135deg,rgba(255,164,64,.32),rgba(255,255,255,.07) 62%)}
+  .price-badge{display:inline-block;margin-left:6px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#1d1100;
+    background:#ffb14d;border-radius:999px;padding:3px 11px;vertical-align:1px;line-height:1.35}
   .hero-list{display:flex;flex-direction:column;gap:14px}
   .hero{display:block;text-decoration:none;border-radius:20px;padding:18px 18px 16px;border:1px solid var(--line);
     background:var(--surface);transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
@@ -171,7 +179,6 @@
   <header class="brand">
     <span class="mark">T</span>
     <div><b>TERRY WORKROOM</b><small>광고대행 ❌ · 1회 세팅·제작 · 인쇄·매장 배송 원스톱</small></div>
-    <a class="en" href="https://terry-1667.github.io/today-card/en/" hreflang="en" lang="en">EN</a>
   </header>
 
   <h1>딱 3가지만 합니다<br><em>광고대행 ❌ · 1회 세팅·제작</em></h1>
@@ -179,7 +186,7 @@
 
   <h2 class="sec">3가지 · 이게 전부입니다</h2>
   <div class="hero-list">
-    <a class="hero gold" href="https://terry-1667.github.io/today-card/work/#svc-seo">
+    <a class="hero gold" href="https://terry-1667.github.io/today-card/work/#svc-seo" data-cta="hero-seo">
       <span class="hero-top">
         <span class="hero-badge">① 검색·AI 노출</span>
         <span class="hero-note">네이버 · 구글 · 챗GPT</span>
@@ -188,16 +195,16 @@
       <span class="hero-d">사이트 주소 하나만 보내주세요. 네이버·구글 검색과 챗GPT에 우리 가게·회사가 잘 나오도록 1번에 깔끔하게 정리해 드립니다. (매달 광고비 ❌)<br>잘 모르셔도 캡처 2장 쉬운 안내서대로 초대만 해 주시면 나머지는 다 저희가 합니다.</span>
       <span class="hero-cta">무료 1장 점검 보기 →</span>
     </a>
-    <a class="hero mint" href="#sec-calc">
+    <a class="hero mint" href="#sec-excel" data-cta="hero-calc">
       <span class="hero-top">
         <span class="hero-badge mint">② 계산기·엑셀</span>
         <span class="hero-note">PC 엑셀 정상가 판매 중</span>
       </span>
-      <span class="hero-t">모바일 웹 계산기 무료 ·<br>PC 엑셀 <span class="free-tag">9,000원~</span></span>
-      <span class="hero-d">모바일 웹 계산기 5종은 계속 0원 무료예요. (배달앱 마진 · 알바/직원 급여 · 프리랜서 3.3% 세금 · 1월 부가세 · 셀러 실마진)<br>PC 엑셀 2종(배달앱 마진 · 급여)은 정상가로 판매 중이에요. (배달앱 마진 엑셀 14,900원 · 급여 세트 9,000원~ · ★추천 급여 세트 19,000원)</span>
-      <span class="hero-cta">계산기·엑셀 보기 →</span>
+      <span class="hero-t">PC 엑셀 2종 <span class="price-badge">9,000원~</span> ·<br>모바일 웹 계산기 5종 무료</span>
+      <span class="hero-d">PC 엑셀 2종(배달앱 마진 · 급여)은 정상가로 판매 중이에요. (배달앱 마진 엑셀 14,900원 · 급여 세트 9,000원~ · ★추천 급여 세트 19,000원)<br>모바일 웹 계산기 5종은 계속 0원 무료예요. (배달앱 마진 · 알바/직원 급여 · 프리랜서 3.3% 세금 · 1월 부가세 · 셀러 실마진)</span>
+      <span class="hero-cta">PC 엑셀 바로 받기 →</span>
     </a>
-    <a class="hero blue" href="https://terry-1667.github.io/today-card/work/#svc-design">
+    <a class="hero blue" href="https://terry-1667.github.io/today-card/work/#svc-design" data-cta="hero-design">
       <span class="hero-top">
         <span class="hero-badge blue">③ PPT·현수막·배너 디자인</span>
         <span class="hero-note">인쇄·매장 배송 원스톱(59,000원~)</span>
@@ -208,16 +215,29 @@
     </a>
   </div>
 
-  <section class="guide" aria-label="이렇게 쓰세요">
-    <p><b>테리워크룸은</b> 꼭 필요한 3가지 일만 깔끔하게 해결해 드리는 곳입니다. 매달 광고비를 받는 대행은 하지 않습니다.</p>
-    <p><b>① 검색·AI 노출</b> — 사이트 주소만 주시면 어디가 막혀 있는지 먼저 점검해 드리고, 쉬운 안내서대로 관리자 초대만 주시면 나머지는 다 저희가 고쳐 드립니다.</p>
-    <p><b>② 계산기·엑셀</b> — <b>모바일 웹 계산기 5종은 0원 무료</b>이고, <b>PC 엑셀 2종(배달앱 마진·급여)은 정상가</b>입니다(배달앱 마진 엑셀 14,900원 · 급여 세트 9,000원~ · ★추천 급여 세트 19,000원). 폰에서는 앱 설치 없이 링크 눌러 1초 계산, 컴퓨터에서는 엑셀 파일로 편하게 쓰시면 됩니다.</p>
-    <p><b>③ PPT·현수막·매장 배너 디자인</b> — 초안이 없어도 메모·사진만 주시면 기획+디자인까지 마쳐, 인쇄소에 바로 맡길 완성 파일(19,000원~)은 물론 인쇄해서 매장으로 받는 <b>인쇄·배송 원스톱(59,000원~)</b>까지 해드립니다.</p>
-  </section>
-
-  <h2 class="sec" id="sec-calc">🎁 0원 무료 — 모바일 웹 계산기 5종</h2>
+  <h2 class="sec" id="sec-excel">📥 바로 받기 — PC 엑셀 2종 (정상가)</h2>
   <div class="list">
-    <a class="card free" href="https://terry-1667.github.io/today-card/t/delivery-qxtel406ih/">
+    <a class="card paid" href="https://ctee.kr/item/store/130155?utm_source=links&utm_medium=hub&utm_campaign=normal_price&utm_content=delivery" data-cta="paid-delivery">
+      <span class="ico" aria-hidden="true">📥</span>
+      <span class="txt">
+        <span class="t">배달앱 마진 엑셀 + 안내서<span class="price-badge">14,900원</span></span>
+        <span class="d">배달앱 3사 마진·부가세 엑셀 + 안내서 PDF + 1초 웹 링크 · 정상가 14,900원</span>
+      </span>
+      <span class="go">바로 받기 →</span>
+    </a>
+    <a class="card paid" href="https://ctee.kr/item/store/129288?utm_source=links&utm_medium=hub&utm_campaign=normal_price&utm_content=payroll" data-cta="paid-payroll">
+      <span class="ico" aria-hidden="true">📥</span>
+      <span class="txt">
+        <span class="t">알바·직원 급여 엑셀 + 근로계약서<span class="price-badge">9,000원~</span></span>
+        <span class="d">5인 미만 급여·주휴·연차·퇴직금 엑셀 + 근로계약서·급여명세서 + 1초 웹 링크 · 정상가 9,000원~ (서식 2종 9,000원 / 엑셀 단품 12,000원 / ★추천 세트 19,000원)</span>
+      </span>
+      <span class="go">바로 받기 →</span>
+    </a>
+  </div>
+
+  <h2 class="sec" id="sec-calc">🎁 0원 — 먼저 무료로 써 보기 · 모바일 웹 계산기 5종</h2>
+  <div class="list">
+    <a class="card free" href="https://terry-1667.github.io/today-card/t/delivery-qxtel406ih/" data-cta="free-calc-delivery">
       <span class="ico" aria-hidden="true">🧮</span>
       <span class="txt">
         <span class="t">배달앱 마진 계산기<span class="free-tag">0원 무료</span></span>
@@ -225,7 +245,7 @@
       </span>
       <span class="go">열기 →</span>
     </a>
-    <a class="card free" href="https://terry-1667.github.io/today-card/t/payroll-u0dm7gftlf/">
+    <a class="card free" href="https://terry-1667.github.io/today-card/t/payroll-u0dm7gftlf/" data-cta="free-calc-payroll">
       <span class="ico" aria-hidden="true">🧮</span>
       <span class="txt">
         <span class="t">알바·직원 급여 계산기<span class="free-tag">0원 무료</span></span>
@@ -233,7 +253,7 @@
       </span>
       <span class="go">열기 →</span>
     </a>
-    <a class="card free" href="https://terry-1667.github.io/today-card/t/calc33-zvgd1d2ozl/">
+    <a class="card free" href="https://terry-1667.github.io/today-card/t/calc33-zvgd1d2ozl/" data-cta="free-calc-33">
       <span class="ico" aria-hidden="true">🧮</span>
       <span class="txt">
         <span class="t">3.3% 세금 계산기<span class="free-tag">0원 무료</span></span>
@@ -241,7 +261,7 @@
       </span>
       <span class="go">열기 →</span>
     </a>
-    <a class="card free" href="https://terry-1667.github.io/today-card/vat-calc/">
+    <a class="card free" href="https://terry-1667.github.io/today-card/vat-calc/" data-cta="free-calc-vat">
       <span class="ico" aria-hidden="true">🧮</span>
       <span class="txt">
         <span class="t">부가세 계산기<span class="free-tag">0원 무료</span></span>
@@ -249,7 +269,7 @@
       </span>
       <span class="go">열기 →</span>
     </a>
-    <a class="card free" href="https://terry-1667.github.io/today-card/t/seller-margin-sg26mrgk01/">
+    <a class="card free" href="https://terry-1667.github.io/today-card/t/seller-margin-sg26mrgk01/" data-cta="free-calc-seller">
       <span class="ico" aria-hidden="true">🧮</span>
       <span class="txt">
         <span class="t">셀러 실마진 계산기<span class="free-tag">0원 무료</span></span>
@@ -259,29 +279,9 @@
     </a>
   </div>
 
-  <h2 class="sec" id="sec-excel">📥 PC 엑셀 2종 — 정상가 판매 중</h2>
-  <div class="list">
-    <a class="card free" href="https://ctee.kr/item/store/130155?utm_source=links&utm_medium=hub&utm_campaign=normal_price&utm_content=delivery">
-      <span class="ico" aria-hidden="true">📥</span>
-      <span class="txt">
-        <span class="t">배달앱 마진 엑셀 + 안내서<span class="free-tag">14,900원</span></span>
-        <span class="d">배달앱 3사 마진·부가세 엑셀 + 안내서 PDF + 1초 웹 링크 · 정상가 14,900원</span>
-      </span>
-      <span class="go">받기 →</span>
-    </a>
-    <a class="card free" href="https://ctee.kr/item/store/129288?utm_source=links&utm_medium=hub&utm_campaign=normal_price&utm_content=payroll">
-      <span class="ico" aria-hidden="true">📥</span>
-      <span class="txt">
-        <span class="t">알바·직원 급여 엑셀 + 근로계약서<span class="free-tag">9,000원~</span></span>
-        <span class="d">5인 미만 급여·주휴·연차·퇴직금 엑셀 + 근로계약서·급여명세서 + 1초 웹 링크 · 정상가 9,000원~ (서식 2종 9,000원 / 엑셀 단품 12,000원 / ★추천 세트 19,000원)</span>
-      </span>
-      <span class="go">받기 →</span>
-    </a>
-  </div>
-
   <h2 class="sec">🎁 0원 무료 — PC 엑셀 + 안내서 받기 2종</h2>
   <div class="list">
-    <a class="card free" href="https://ctee.kr/item/store/130935?utm_source=links&utm_medium=hub&utm_campaign=free_0won&utm_content=calc33">
+    <a class="card free" href="https://ctee.kr/item/store/130935?utm_source=links&utm_medium=hub&utm_campaign=free_0won&utm_content=calc33" data-cta="free-excel-33">
       <span class="ico" aria-hidden="true">📥</span>
       <span class="txt">
         <span class="t">3.3% 세금 계산 엑셀 + 안내서<span class="free-tag">0원</span></span>
@@ -289,7 +289,7 @@
       </span>
       <span class="go">받기 →</span>
     </a>
-    <a class="card free" href="https://ctee.kr/item/store/131394?utm_source=links&utm_medium=hub&utm_campaign=free_0won&utm_content=vat">
+    <a class="card free" href="https://ctee.kr/item/store/131394?utm_source=links&utm_medium=hub&utm_campaign=free_0won&utm_content=vat" data-cta="free-excel-vat">
       <span class="ico" aria-hidden="true">📥</span>
       <span class="txt">
         <span class="t">부가세 계산기 PC 엑셀(.xlsx) + 안내서 PDF 받기<span class="free-tag">0원</span></span>
@@ -303,9 +303,16 @@
     <p><b>모바일은 링크 눌러 1초 계산</b>이 기본이고 홈 화면 추가는 원하실 때만 하시면 돼요. <b>모바일 웹 계산기 5종은 계속 0원 무료</b>이고, <b>PC 엑셀 2종(배달앱 마진·급여)은 정상가로 판매 중</b>이에요. (배달앱 마진 엑셀 14,900원 · 급여 세트 9,000원~ · ★추천 세트 19,000원) <b>PC 엑셀 2종(3.3%·부가세)은 0원 무료</b>입니다.</p>
   </div>
 
-  <h2 class="sec">우리 가게에 맞게 더 필요하신가요? — 유료 맞춤 제작·진단</h2>
+  <section class="guide" aria-label="이렇게 쓰세요">
+    <p><b>테리워크룸은</b> 꼭 필요한 3가지 일만 깔끔하게 해결해 드리는 곳입니다. 매달 광고비를 받는 대행은 하지 않습니다.</p>
+    <p><b>① 검색·AI 노출</b> — 사이트 주소만 주시면 어디가 막혀 있는지 먼저 점검해 드리고, 쉬운 안내서대로 관리자 초대만 주시면 나머지는 다 저희가 고쳐 드립니다.</p>
+    <p><b>② 계산기·엑셀</b> — <b>모바일 웹 계산기 5종은 0원 무료</b>이고, <b>PC 엑셀 2종(배달앱 마진·급여)은 정상가</b>입니다(배달앱 마진 엑셀 14,900원 · 급여 세트 9,000원~ · ★추천 급여 세트 19,000원). 폰에서는 앱 설치 없이 링크 눌러 1초 계산, 컴퓨터에서는 엑셀 파일로 편하게 쓰시면 됩니다.</p>
+    <p><b>③ PPT·현수막·매장 배너 디자인</b> — 초안이 없어도 메모·사진만 주시면 기획+디자인까지 마쳐, 인쇄소에 바로 맡길 완성 파일(19,000원~)은 물론 인쇄해서 매장으로 받는 <b>인쇄·배송 원스톱(59,000원~)</b>까지 해드립니다.</p>
+  </section>
+
+  <h2 class="sec">🛠 맞춤 제작·진단 문의</h2>
   <div class="list">
-    <a class="card" href="https://terry-1667.github.io/today-card/work/#svc-calc">
+    <a class="card" href="https://terry-1667.github.io/today-card/work/#svc-calc" data-cta="custom-excel">
       <span class="ico" aria-hidden="true">🛠️</span>
       <span class="txt">
         <span class="t">맞춤 엑셀·계산기 제작 문의</span>
@@ -313,7 +320,7 @@
       </span>
       <span class="go">문의 →</span>
     </a>
-    <a class="card" href="https://terry-1667.github.io/today-card/work/#svc-seo">
+    <a class="card" href="https://terry-1667.github.io/today-card/work/#svc-seo" data-cta="seo-check">
       <span class="ico" aria-hidden="true">🔎</span>
       <span class="txt">
         <span class="t">검색·AI 노출 무료 1장 점검</span>
@@ -321,39 +328,7 @@
       </span>
       <span class="go">진단 →</span>
     </a>
-    <a class="card" href="https://terry-1667.github.io/today-card/global/launch-qa/">
-      <span class="ico" aria-hidden="true">🌐</span>
-      <span class="txt">
-        <span class="t">출시·이전·트래픽 급락? 무료 체크리스트 (영문)</span>
-        <span class="d">출시 전 15항목 + 급락 20문항 PDF · robots.txt AI 봇 확인 도구 · Contra 유료 진단($79~) 연결</span>
-      </span>
-      <span class="go">보기 →</span>
-    </a>
-    <a class="card" href="https://terry-1667.github.io/today-card/global/shopify-ai-qa/">
-      <span class="ico" aria-hidden="true">🛍️</span>
-      <span class="txt">
-        <span class="t">Shopify 상품 데이터·GA4 AI 유입? 무료 체크리스트 (영문)</span>
-        <span class="d">12항목 체크리스트 PDF · Product/ProductGroup JSON-LD 생성기 · GA4 AI 추천 정규식 생성기 · 샘플 감사 · Contra 유료 세팅($79~) 연결</span>
-      </span>
-      <span class="go">보기 →</span>
-    </a>
-    <a class="card" href="https://terry-1667.github.io/today-card/gmc-49/">
-      <span class="ico" aria-hidden="true">🛒</span>
-      <span class="txt">
-        <span class="t">구글 쇼핑 관리자(GMC) 피드·상품 페이지 불일치? 무료 1-URL O/X 점검 (영문)</span>
-        <span class="d">상품 URL 1개만 보내면 로그아웃 상태(View Source)로 읽고 가격·재고·배송일·JSON-LD·이미지·제목/설명 한 줄 O/X 회신 · $49 본검사(Gumroad) 연결</span>
-      </span>
-      <span class="go">보기 →</span>
-    </a>
-    <a class="card" href="https://contra.com/s/73kqLLqo-shopify-product-data-integrity-and-ga4-ai-traffic-setup">
-      <span class="ico" aria-hidden="true">🛍️</span>
-      <span class="txt">
-        <span class="t">Shopify 상품 데이터·GA4 AI 유입 세팅 (Contra · 영문)</span>
-        <span class="d">Starter $79 / Standard $149 / Deep $249 · GA4 AI Referral 채널 + Product JSON-LD·variant·SKU/GTIN 정리</span>
-      </span>
-      <span class="go">보기 →</span>
-    </a>
-    <a class="card" href="https://terry-1667.github.io/today-card/work/#svc-design">
+    <a class="card" href="https://terry-1667.github.io/today-card/work/#svc-design" data-cta="design-inquiry">
       <span class="ico" aria-hidden="true">🎨</span>
       <span class="txt">
         <span class="t">PPT·현수막·매장 배너 디자인 + 인쇄·배송 원스톱</span>
@@ -363,26 +338,116 @@
     </a>
   </div>
 
+  <h2 class="sec">🌐 English · 글로벌 서비스</h2>
+  <div class="list">
+    <a class="card" href="https://terry-1667.github.io/today-card/global/launch-qa/" data-cta="global-launch-qa">
+      <span class="ico" aria-hidden="true">🌐</span>
+      <span class="txt">
+        <span class="t">출시·이전·트래픽 급락? 무료 체크리스트 (영문)</span>
+        <span class="d">출시 전 15항목 + 급락 20문항 PDF · robots.txt AI 봇 확인 도구 · Contra 유료 진단($79~) 연결</span>
+      </span>
+      <span class="go">보기 →</span>
+    </a>
+    <a class="card" href="https://terry-1667.github.io/today-card/global/shopify-ai-qa/" data-cta="global-shopify">
+      <span class="ico" aria-hidden="true">🛍️</span>
+      <span class="txt">
+        <span class="t">Shopify 상품 데이터·GA4 AI 유입? 무료 체크리스트 (영문)</span>
+        <span class="d">12항목 체크리스트 PDF · Product/ProductGroup JSON-LD 생성기 · GA4 AI 추천 정규식 생성기 · 샘플 감사 · Contra 유료 세팅($79~) 연결</span>
+      </span>
+      <span class="go">보기 →</span>
+    </a>
+    <a class="card" href="https://terry-1667.github.io/today-card/gmc-49/" data-cta="global-gmc">
+      <span class="ico" aria-hidden="true">🛒</span>
+      <span class="txt">
+        <span class="t">구글 쇼핑 관리자(GMC) 피드·상품 페이지 불일치? 무료 1-URL O/X 점검 (영문)</span>
+        <span class="d">상품 URL 1개만 보내면 로그아웃 상태(View Source)로 읽고 가격·재고·배송일·JSON-LD·이미지·제목/설명 한 줄 O/X 회신 · $49 본검사(Gumroad) 연결</span>
+      </span>
+      <span class="go">보기 →</span>
+    </a>
+    <a class="card" href="https://contra.com/s/73kqLLqo-shopify-product-data-integrity-and-ga4-ai-traffic-setup" data-cta="global-contra">
+      <span class="ico" aria-hidden="true">🛍️</span>
+      <span class="txt">
+        <span class="t">Shopify 상품 데이터·GA4 AI 유입 세팅 (Contra · 영문)</span>
+        <span class="d">Starter $79 / Standard $149 / Deep $249 · GA4 AI Referral 채널 + Product JSON-LD·variant·SKU/GTIN 정리</span>
+      </span>
+      <span class="go">보기 →</span>
+    </a>
+    <a class="card" href="https://terry-1667.github.io/today-card/en/" hreflang="en" lang="en" data-cta="global-en">
+      <span class="ico" aria-hidden="true">🌍</span>
+      <span class="txt">
+        <span class="t">Terry Workroom — English page</span>
+        <span class="d">무료 계산기 5종 · 영문 도구 4종 · 엑셀 템플릿 · AWS 로드맵 · 스튜디오 소개 (English)</span>
+      </span>
+      <span class="go">EN →</span>
+    </a>
+  </div>
+
   <div class="note" id="note">
     📌 모바일 웹 계산기 5종과 PC 엑셀 2종(3.3%·부가세)은 <b>0원 무료</b>, PC 엑셀 2종(배달앱 마진·급여)은 <b>정상가</b>(배달앱 마진 14,900원 · 급여 세트 9,000원~)예요. <b>진단·상담은 무료</b>이고, 결과는 사실과 체크리스트 기준으로만 정리합니다. 순위·매출·조회수를 보장하지 않습니다. 매달 나가는 광고비는 없습니다. 현수막·X배너는 디자인 파일(19,000원~)은 물론 인쇄·매장 배송 원스톱(59,000원~)까지 가능합니다.
   </div>
 
   <footer>
-    © 2026 테리 워크룸 · <a href="https://www.instagram.com/terryworkroom" rel="noopener">인스타 @terryworkroom</a> · <a href="https://www.threads.com/@terryworkroom" rel="noopener">스레드 @terryworkroom</a>
+    © 2026 테리 워크룸 · <a href="https://www.instagram.com/terryworkroom" rel="noopener" data-cta="social-instagram">인스타 @terryworkroom</a> · <a href="https://www.threads.com/@terryworkroom" rel="noopener" data-cta="social-threads">스레드 @terryworkroom</a>
   </footer>
 </div>
 <script>
 (function(){
-  var p = new URLSearchParams(location.search);
-  var src = (p.get('utm_source') || 'instagram').toLowerCase();
-  var med = (p.get('utm_medium') || 'social').toLowerCase();
-  var q = '?utm_source=' + encodeURIComponent(src) + '&utm_medium=' + encodeURIComponent(med);
+  var p;
+  try { p = new URLSearchParams(location.search); } catch (e) { p = null; }
+  var hasSrc = !!(p && p.get('utm_source'));
+  var src = ((p && p.get('utm_source')) || 'direct').toLowerCase();
+  var med = ((p && p.get('utm_medium')) || (hasSrc ? 'social' : 'none')).toLowerCase();
+
+  function addUtm(u){
+    var hash = '', base = u, hi = u.indexOf('#');
+    if (hi > -1) { hash = u.slice(hi); base = u.slice(0, hi); }
+    var qi = base.indexOf('?'), path = base, qs = '';
+    if (qi > -1) { path = base.slice(0, qi); qs = base.slice(qi + 1); }
+    var params = {}, order = [];
+    qs.split('&').forEach(function(kv){
+      if (!kv) return;
+      var i = kv.indexOf('='), k = i > -1 ? kv.slice(0, i) : kv, v = i > -1 ? kv.slice(i + 1) : '';
+      if (k === 'utm_source' || k === 'utm_medium') return;
+      params[k] = v; order.push(k);
+    });
+    params['utm_source'] = encodeURIComponent(src);
+    params['utm_medium'] = encodeURIComponent(med);
+    order.push('utm_source'); order.push('utm_medium');
+    var out = [];
+    for (var i = 0; i < order.length; i++) { out.push(order[i] + '=' + params[order[i]]); }
+    return path + '?' + out.join('&') + hash;
+  }
+  function destOf(u){
+    var s = String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '');
+    s = s.replace(/^terry-1667\.github\.io\/today-card/, '');
+    var qi = s.indexOf('?');
+    if (qi > -1) { var hi = s.indexOf('#'); s = s.slice(0, qi) + (hi > -1 ? s.slice(hi) : ''); }
+    return s.slice(0, 100);
+  }
+
+  /* 외부 링크 + work/·en/ 이동 링크에 현재 채널(utm_source)을 그대로 넘김. utm_campaign·utm_content는 보존, utm_source·utm_medium만 채널 값으로 교체 */
   document.querySelectorAll('a.card, a.hero').forEach(function(a){
     var u = a.getAttribute('href') || '';
-    if (u.indexOf('mailto:') === 0 || u.indexOf('#') === 0 || u.indexOf('https://terry-1667.github.io/') === 0) return;
-    if (u.indexOf('utm_campaign=') > -1) return;
-    a.setAttribute('href', u.replace(/\?.*$/, '') + q);
+    if (u.indexOf('mailto:') === 0 || u.indexOf('#') === 0) return;
+    var isExternal = u.indexOf('http') === 0 && u.indexOf('terry-1667.github.io/') === -1;
+    var isTrackedPage = /^https:\/\/terry-1667\.github\.io\/today-card\/(work|en)\//.test(u);
+    if (!isExternal && !isTrackedPage) return;
+    try { a.setAttribute('href', addUtm(u)); } catch (e) {}
   });
+
+  /* hub_click — CTA별 클릭·유입 채널·도착지를 GA4 이벤트로 기록 (페이지를 떠나기 전에 beacon 전송) */
+  document.querySelectorAll('a[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var cta = a.getAttribute('data-cta') || '';
+      var dest = destOf(a.getAttribute('href') || '');
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', 'hub_click', { cta: cta, channel: src, dest: dest, transport_type: 'beacon' });
+        }
+      } catch (e) {}
+    });
+  });
+
   if (src === 'threads') {
     var lead = document.getElementById('lead');
     if (lead) lead.textContent = '스레드에서 오셨어요. 매달 광고비 내는 대행이 아니라 딱 3가지만 합니다 — 검색·AI 노출 세팅, 모바일 계산기·엑셀, PPT·현수막·매장 배너 디자인·인쇄·배송 원스톱. 사이트 주소 하나만 보내세요.';

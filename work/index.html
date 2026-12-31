@@ -250,6 +250,8 @@
   .svc .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
   .svc .mini a{text-decoration:none;font-size:12px;font-weight:800;color:var(--ink);border:1px solid rgba(46,155,255,.55);
     border-radius:999px;padding:7px 12px;background:rgba(46,155,255,.12)}
+  /* 크몽 의뢰 버튼 — 각 서비스 카드 안에서만, 크몽 노란색으로 구분 */
+  .svc .mini a.kmong{color:#1a1500;background:#FFD43B;border-color:#FFD43B;font-weight:900}
   ol.steps{margin:0;padding:0 0 0 20px;color:var(--muted);font-size:13.5px;line-height:1.75}
   ol.steps b{color:var(--ink)}
   .proof{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65}
@@ -294,6 +296,9 @@
           직접 하실 일은 딱 하나예요. 모르셔도 괜찮습니다 — 캡처 2장짜리 1분 가이드를 드리거나, 5분 화면 공유로 함께 클릭해 임시 편집자 권한만 넘겨주시면 나머지는 저희가 다 합니다. 비밀번호는 받지 않습니다. 순위·AI 인용·노출을 보장하지는 않습니다.</p>
           <p style="font-size:13px;color:var(--quiet)"><b>새 사이트를 열었거나 리뉴얼·이전한 뒤 트래픽이 떨어졌나요?</b> 그런 경우만 짧게 보는 <a href="https://terry-1667.github.io/today-card/global/launch-qa/">출시·이전·트래픽 급락 점검 키트(영문·무료 체크리스트 15+20항목 · robots.txt AI 봇 확인)</a>가 있어요. 같은 도구를 해외 서비스 <a href="https://contra.com/s/vXggPNgP-launch-and-migration-seo-qa-redirects-indexing-drops" rel="noopener">Contra</a>(Launch &amp; Migration SEO QA, $79~)에서도 받습니다.</p>
           <p style="font-size:13px;color:var(--quiet)"><b>Shopify 스토어를 운영 중인가요?</b> 상품 페이지의 Product/Offer JSON-LD·variant·SKU/GTIN·canonical·robots.txt AI 크롤러·sitemap 12항목 <a href="https://terry-1667.github.io/today-card/global/shopify-ai-qa/">무료 체크리스트(영문 · JSON-LD·GA4 AI 유입 정규식 생성기 포함)</a>가 있어요. 같은 도구를 해외 서비스 <a href="https://contra.com/s/73kqLLqo-shopify-product-data-integrity-and-ga4-ai-traffic-setup" rel="noopener">Contra</a>(Shopify Product Data Integrity &amp; GA4 AI Traffic Setup, Starter $79~)에서도 받습니다.</p>
+          <div class="mini">
+            <a class="kmong" href="https://kmong.com/gig/934722" rel="noopener" data-cta="kmong-seo">크몽에서 의뢰하기 — 인스타/블로그 SEO 진단+검색 노출+글/피드 수정 (49,000원~) →</a>
+          </div>
         </section>
         <section class="svc" id="svc-calc" aria-labelledby="svc-calc-t">
           <h3 class="t" id="svc-calc-t">② 📊 모바일 웹 계산기·표준 엑셀(.xlsx) <span>웹 계산기 무료 · PC 엑셀 정상가</span></h3>
@@ -306,10 +311,11 @@
             <a href="https://terry-1667.github.io/today-card/t/calc33-zvgd1d2ozl/">3.3% 계산기 (0원 무료) →</a>
             <a href="https://terry-1667.github.io/today-card/vat-calc/">부가세 계산기 (0원 무료 · PDF 저장) →</a>
             <a href="https://terry-1667.github.io/today-card/t/seller-margin-sg26mrgk01/">셀러 실마진 계산기 (0원 무료) →</a>
-            <a href="https://ctee.kr/item/store/130155?utm_source=work&utm_medium=web&utm_campaign=normal_price&utm_content=delivery" rel="noopener">배달앱 마진 엑셀 14,900원 →</a>
-            <a href="https://ctee.kr/item/store/129288?utm_source=work&utm_medium=web&utm_campaign=normal_price&utm_content=payroll" rel="noopener">급여·퇴직금 엑셀 9,000원~ →</a>
-            <a href="https://ctee.kr/place/terryworkroom" rel="noopener">3.3%·부가세 엑셀 0원으로 받기 (크티) →</a>
-            <a href="mailto:realgun1617@gmail.com?subject=%EB%A7%9E%EC%B6%A4%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">맞춤 제작(39,000원~) 문의 →</a>
+            <a href="https://ctee.kr/item/store/130155?utm_source=work&utm_medium=web&utm_campaign=normal_price&utm_content=delivery" rel="noopener" data-cta="work-ctee-delivery">배달앱 마진 엑셀 14,900원 →</a>
+            <a href="https://ctee.kr/item/store/129288?utm_source=work&utm_medium=web&utm_campaign=normal_price&utm_content=payroll" rel="noopener" data-cta="work-ctee-payroll">급여·퇴직금 엑셀 9,000원~ →</a>
+            <a href="https://ctee.kr/place/terryworkroom" rel="noopener" data-cta="work-ctee-free">3.3%·부가세 엑셀 0원으로 받기 (크티) →</a>
+            <a class="kmong" href="https://kmong.com/gig/954095" rel="noopener" data-cta="kmong-excel">크몽에서 의뢰하기 — 엑셀·구글시트 수식 정리·정산표 자동계산 대시보드 (29,000원~) →</a>
+            <a href="mailto:realgun1617@gmail.com?subject=%EB%A7%9E%EC%B6%A4%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98" data-cta="work-mail">맞춤 제작(39,000원~) 문의 →</a>
           </div>
         </section>
         <section class="svc" id="svc-design" aria-labelledby="svc-design-t">
@@ -317,6 +323,10 @@
           <p><b>초안이 없어도 됩니다. 메모·사진만 주시면 기획+디자인까지 합니다.</b> 발표용 PPT, 매장 홍보물·메뉴판·포스터·현수막·X배너·미니배너·휴무 안내문. 초안을 이미 갖고 계시면 디자인만 하는 실속형, 없으면 메모·링크·폰카만 주시면 리서치·목차 기획·카피·연출까지 하는 기획 올인원형이 있습니다.<br><br>
           <b>현수막·X배너는 인쇄·매장 배송 원스톱(59,000원~)까지 됩니다.</b> 사장님 실제 사진을 밝기·색감 보정·누끼로 톤에 맞게 다듬어, 인쇄소에 바로 넘길 인쇄용 PDF(CMYK·300dpi·도련 3mm·서체 아웃라인)로 24시간 안에 만들어 드립니다. 파일만 필요하시면 인쇄소에 직접 맡기시면 되고, 원하시면 500×90cm 기본 출력 1장 + 매장 직배송까지 맡아 드립니다(최종 시안 확인 후 인쇄 발주 · 사이즈·수량 추가는 실비 안내 후 진행). AI 가짜 음식 사진 대신 사장님 실제 사진을 씁니다. 한 디자인을 매장 인쇄용 PDF + 인스타 4:5 + 가게 메뉴·소식 게시용 이미지로 만드는 매장 3용도 세트도 있습니다.<br><br>
           현수막·X배너: 파일 전용 19,000원~(첫 3곳 한정 런칭 특가 · 정상가 39,000원) · 한 벌 세트(현수막+X배너) 39,000원 · <b>인쇄·매장 배송 원스톱 59,000원~</b> (수정 1회 무료). PPT·기타 매장 홍보물: 정상가 1종 39,000원~ · 세트 79,000원~ / 출시 기념 첫 5곳 한정 체험가 1종 29,000원~ · 세트 59,000원~ (리뷰 조건 없음·수정 1회 무료). 무료 미리보기 시안 1종(완성본 아님) → 자료·규격·결제 확정 후 24시간 이내 완성본. 고지: 사진 화질·사용권 고객 확인 · 인쇄 색차 가능 · 옥외광고물 표시 규정은 고객 확인.</p>
+          <div class="mini">
+            <a class="kmong" href="https://kmong.com/gig/957978" rel="noopener" data-cta="kmong-banner">크몽에서 의뢰하기 — 매장 현수막·X배너 사진보정+인쇄용 PDF (19,000원~) →</a>
+            <a class="kmong" href="https://kmong.com/gig/954172" rel="noopener" data-cta="kmong-ppt">크몽에서 의뢰하기 — 발표용 PPT·사업계획서 IR·프레젠테이션 디자인 (39,000원~) →</a>
+          </div>
         </section>
       </div>
     </section>
@@ -376,7 +386,7 @@
     <section aria-labelledby="contact-title">
       <h2 id="contact-title">문의하기</h2>
       <div class="list">
-        <a class="card" href="mailto:realgun1617@gmail.com?subject=%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">
+        <a class="card" href="mailto:realgun1617@gmail.com?subject=%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98" data-cta="work-mail-card">
           <span class="ico" aria-hidden="true">✉️</span>
           <span class="txt">
             <span class="t">이메일 문의</span>
@@ -384,7 +394,7 @@
           </span>
           <span class="go">메일 →</span>
         </a>
-        <a class="card" href="https://soomgo.com/profile/users/19622339" rel="noopener">
+        <a class="card" href="https://soomgo.com/profile/users/19622339" rel="noopener" data-cta="work-soomgo">
           <span class="ico" aria-hidden="true">🛠️</span>
           <span class="txt">
             <span class="t">숨고 프로필 — 견적 요청</span>
@@ -392,7 +402,7 @@
           </span>
           <span class="go">열기 →</span>
         </a>
-        <a class="card" href="https://terry-1667.github.io/today-card/links/">
+        <a class="card" href="https://terry-1667.github.io/today-card/links/" data-cta="work-links-hub">
           <span class="ico" aria-hidden="true">🔗</span>
           <span class="txt">
             <span class="t">테리워크룸 링크 허브</span>
@@ -417,5 +427,63 @@
     © 테리워크룸 · 문의 <a href="mailto:realgun1617@gmail.com">realgun1617@gmail.com</a> · <a href="https://terry-1667.github.io/today-card/links/">링크 허브</a> · <a href="https://www.instagram.com/terryworkroom" rel="noopener">인스타 @terryworkroom</a> · <a href="https://www.threads.com/@terryworkroom" rel="noopener">스레드 @terryworkroom</a>
   </footer>
 </div>
+<script>
+(function(){
+  var p;
+  try { p = new URLSearchParams(location.search); } catch (e) { p = null; }
+  var hasSrc = !!(p && p.get('utm_source'));
+  var src = ((p && p.get('utm_source')) || 'direct').toLowerCase();
+  var med = ((p && p.get('utm_medium')) || (hasSrc ? 'social' : 'none')).toLowerCase();
+
+  function addUtm(u){
+    var hash = '', base = u, hi = u.indexOf('#');
+    if (hi > -1) { hash = u.slice(hi); base = u.slice(0, hi); }
+    var qi = base.indexOf('?'), path = base, qs = '';
+    if (qi > -1) { path = base.slice(0, qi); qs = base.slice(qi + 1); }
+    var params = {}, order = [];
+    qs.split('&').forEach(function(kv){
+      if (!kv) return;
+      var i = kv.indexOf('='), k = i > -1 ? kv.slice(0, i) : kv, v = i > -1 ? kv.slice(i + 1) : '';
+      if (k === 'utm_source' || k === 'utm_medium') return;
+      params[k] = v; order.push(k);
+    });
+    params['utm_source'] = encodeURIComponent(src);
+    params['utm_medium'] = encodeURIComponent(med);
+    order.push('utm_source'); order.push('utm_medium');
+    var out = [];
+    for (var i = 0; i < order.length; i++) { out.push(order[i] + '=' + params[order[i]]); }
+    return path + '?' + out.join('&') + hash;
+  }
+  function destOf(u){
+    var s = String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '');
+    s = s.replace(/^terry-1667\.github\.io\/today-card/, '');
+    var qi = s.indexOf('?');
+    if (qi > -1) { var hi = s.indexOf('#'); s = s.slice(0, qi) + (hi > -1 ? s.slice(hi) : ''); }
+    return s.slice(0, 100);
+  }
+
+  /* 허브에서 채널(utm_source)을 달고 들어온 경우에만 크티 링크의 utm_source·utm_medium을 그 채널로 바꿔 넘김 (직접 들어오면 기존 utm_source=work 유지) */
+  if (hasSrc) {
+    document.querySelectorAll('.mini a').forEach(function(a){
+      var u = a.getAttribute('href') || '';
+      if (u.indexOf('https://ctee.kr/') !== 0) return;
+      try { a.setAttribute('href', addUtm(u)); } catch (e) {}
+    });
+  }
+
+  /* hub_click — CTA별 클릭·유입 채널·도착지를 GA4 이벤트로 기록 */
+  document.querySelectorAll('a[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var cta = a.getAttribute('data-cta') || '';
+      var dest = destOf(a.getAttribute('href') || '');
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', 'hub_click', { cta: cta, channel: src, dest: dest, transport_type: 'beacon' });
+        }
+      } catch (e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>
